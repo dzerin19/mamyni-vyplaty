@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Мамині виплати: виплати на дитину для українських мам за кордоном</title>
-<meta name="claude:search" content="Сайт сервісу виплат на дитину для українських мам за кордоном. Відео мами з немовлям рухається разом зі скролом, далі суми виплат, квіз і ціни супроводу з переходом у Telegram. Ніжний кремово-рожевий з кораловим акцентом, шрифт Nunito.">
+<meta name="claude:search" content="Сайт сервісу виплат на дитину для українських мам за кордоном. Великі фото мам з немовлятами плавно змінюються на першому екрані, далі суми виплат, квіз і ціни супроводу з переходом у Telegram. Ніжний кремово-рожевий з кораловим акцентом, шрифт Nunito.">
 <meta name="description" content="50 000 при народженні, 7 000 щомісяця до року, Пакунок малюка. Дізнайтесь за 2 хвилини, що вам належить, і оформіть з юристом, не повертаючись в Україну.">
 <meta property="og:title" content="Мамині виплати">
 <meta property="og:description" content="Українські виплати на дитину, не повертаючись додому. Перевірка безкоштовна.">
 <meta property="og:image" content="media/og.jpg">
 <meta name="theme-color" content="#FFF8F4">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -21,22 +23,29 @@ body{background:var(--bg);font-family:'Nunito',system-ui,sans-serif;overflow-x:h
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* scroll engine (з курсу) */
-#scroll-container{position:relative;height:calc(var(--vh,100vh)*3)}
-#hero{position:sticky;top:0;height:var(--vh,100vh);width:100%;overflow:hidden;background:#E9C9BE url(media/hero.jpg) center/cover;z-index:1}
-#bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:contents;transform-origin:center center}
-#hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(61,44,51,.25) 0%,rgba(61,44,51,0) 35%,rgba(61,44,51,.62) 100%);pointer-events:none;z-index:1}
-
+/* перший екран: слайди з плавним наближенням */
+#hero{position:relative;height:100svh;min-height:560px;width:100%;overflow:hidden;background:#E9C9BE}
+.slides,.slide{position:absolute;inset:0}
+.slide{background:center/cover no-repeat;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 7s ease-out}
+.slide.on{opacity:1;transform:scale(1)}
+#hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(61,44,51,.35) 0%,rgba(61,44,51,.05) 30%,rgba(61,44,51,.7) 100%);pointer-events:none;z-index:1}
+.dots{position:absolute;right:48px;bottom:80px;z-index:6;display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:5px;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:width .3s,background .3s}
+.dots button.on{width:28px;background:#fff}
+#hero-content>*{animation:rise .9s ease both}
+#hero-content>*:nth-child(2){animation-delay:.12s}#hero-content>*:nth-child(3){animation-delay:.24s}#hero-content>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 #hero-nav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:26px 48px}
-.nav-logo{font-size:18px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.nav-logo{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.01em}
 .nav-logo span{color:var(--accent)}
 .nav-links{display:flex;gap:36px;list-style:none}
 .nav-links a{font-size:14px;color:rgba(255,255,255,.75);text-decoration:none;transition:color .2s}
 .nav-links a:hover{color:#fff}
-.nav-cta a{font-size:14px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:11px 22px;border-radius:100px;backdrop-filter:blur(10px);transition:background .2s}
+.nav-cta .short{display:none}
+.nav-cta a{white-space:nowrap;font-size:14px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:11px 22px;border-radius:100px;backdrop-filter:blur(10px);transition:background .2s}
 .nav-cta a:hover{background:rgba(255,255,255,.26)}
 
-#hero-content{position:absolute;bottom:72px;left:48px;right:48px;z-index:5;will-change:transform,opacity}
+#hero-content{position:absolute;bottom:72px;left:48px;right:48px;z-index:5}
 .hero-label{font-size:15px;font-weight:700;color:#FFE1D2;margin-bottom:14px}
 .hero-title{font-size:clamp(40px,6vw,84px);font-weight:900;line-height:1.04;letter-spacing:-.02em;color:#fff;max-width:820px}
 .hero-title em{font-style:normal;color:#FFD3C4}
@@ -51,7 +60,7 @@ a{color:inherit}
 .hero-overlay-label{font-size:16px;font-weight:700;color:#FFE1D2;margin-bottom:18px}
 .hero-overlay-title{font-size:clamp(36px,5.6vw,80px);font-weight:800;line-height:1.04;letter-spacing:-.03em;color:#fff}
 
-#section-2{position:sticky;top:0;height:var(--vh,100vh);z-index:20;will-change:transform;box-shadow:0 -32px 80px rgba(61,44,51,.25);border-radius:48px 48px 0 0;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center}
+#section-2{position:relative;z-index:2;margin-top:-40px;border-radius:40px 40px 0 0;background:var(--bg);display:flex;align-items:center;justify-content:center}
 .section-2-inner{max-width:1080px;width:100%;padding:72px 48px;text-align:center}
 .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--accent-d);background:var(--warm);padding:6px 14px;border-radius:100px;margin-bottom:22px}
 .section-title{font-size:clamp(30px,4.4vw,58px);font-weight:800;color:var(--ink);line-height:1.08;letter-spacing:-.025em;margin-bottom:14px}
@@ -145,11 +154,16 @@ footer b{color:var(--ink)}
 @media (max-width:768px){
  #hero-nav{padding:20px 22px}
  .nav-links{display:none}
- #scroll-hint{display:none}
+ .nav-cta .long{display:none}.nav-cta .short{display:inline}
+ .nav-cta a{padding:9px 16px;font-size:13px}
+ .nav-logo{font-size:16px}
+ .dots{right:20px;bottom:auto;top:84px}
+ .hero-btns .btn{width:100%}
+ #section-2{margin-top:-24px;border-radius:28px 28px 0 0}
  #hero-content{bottom:max(28px,env(safe-area-inset-bottom,28px));left:20px;right:20px}
- .hero-title{font-size:clamp(32px,9vw,52px)}
+ .hero-title{font-size:clamp(30px,8.4vw,46px)}
+ .hero-label{font-size:13px}
  .hero-sub{font-size:15px;margin-top:14px}
- #hero-overlay{padding:24px}
  .section-2-inner{padding:40px 20px}
  .sums{margin-top:24px;gap:10px}
  .sum{padding:18px 20px}
@@ -163,18 +177,17 @@ footer b{color:var(--ink)}
 </head>
 <body>
 
-<div id="scroll-container">
- <section id="hero">
-  <video id="bg-video" src="media/hero.mp4" poster="media/hero.jpg" muted playsinline preload="auto"></video>
+<section id="hero">
+  <div class="slides" aria-hidden="true"><div class="slide on" style="background-image:url(media/s1.jpg),url(media/hero.jpg)"></div></div>
   <nav id="hero-nav">
-   <a href="#" class="nav-logo">Мамині <span>виплати</span></a>
+   <a href="#" class="nav-logo"><img src="media/logo-512.jpg" alt="" width="36" height="36" style="border-radius:10px"><span style="color:#fff">Мамині <span>виплати</span></span></a>
    <ul class="nav-links">
     <li><a href="#yak">Як це працює</a></li>
     <li><a href="#test">Перевірка</a></li>
     <li><a href="#tsiny">Ціни</a></li>
     <li><a href="#pytannia">Питання</a></li>
    </ul>
-   <div class="nav-cta"><a href="#test">Перевірити безкоштовно</a></div>
+   <div class="nav-cta"><a href="#test"><span class="long">Перевірити безкоштовно</span><span class="short">Перевірити</span></a></div>
   </nav>
   <div id="hero-content">
    <p class="hero-label">Для українських мам за кордоном</p>
@@ -184,11 +197,6 @@ footer b{color:var(--ink)}
     <a class="btn" href="#test">Що належить саме мені?</a>
     <a class="btn glass" data-tg="Вітаю! Хочу дізнатися про виплати на дитину." href="#">Написати в Telegram</a>
    </div>
-  </div>
-  <div id="scroll-hint"><span>гортайте</span><div class="scroll-line"></div></div>
-  <div id="hero-overlay">
-   <p class="hero-overlay-label">Народили за кордоном?</p>
-   <h2 class="hero-overlay-title">Виплати від України<br>вам все одно<br>належать</h2>
   </div>
  </section>
 
@@ -205,7 +213,6 @@ footer b{color:var(--ink)}
    <p class="fine">Суми на 2026 рік. Рішення про кожну виплату ухвалює Пенсійний фонд України.</p>
   </div>
  </section>
-</div>
 
 <section class="sec" id="yak"><div class="wrap split">
  <div class="photo reveal" style="background-image:url(media/docs.jpg)" role="img" aria-label="Мама тримає ніжки малюка"></div>
@@ -270,169 +277,21 @@ footer b{color:var(--ink)}
  <p>Суми виплат на 2026 рік: Закон № 4681, постанова КМУ № 1805. Зображення на сайті створено ШІ.</p>
 </footer>
 
-<script>
 
-  // -- vh фікс --
-  function setVh() {
-    // visualViewport враховує адресний рядок браузера на мобілі
-    const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    document.documentElement.style.setProperty('--vh', h + 'px');
-  }
-  setVh();
-  let resizeTimer;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(setVh, 150);
-  });
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(setVh, 150);
-    });
-  }
-
-  // -- Елементи --
-  const video           = document.getElementById('bg-video');
-  const heroContent     = document.getElementById('hero-content');
-  const heroOverlay     = document.getElementById('hero-overlay');
-  const section2        = document.getElementById('section-2');
-  const scrollContainer = document.getElementById('scroll-container');
-
-  // -- Відео стан --
-  let videoReady   = false;
-  let targetTime   = 0;
-  let currentTime  = 0;
-  let seekLocked   = false;
-  let lastProgress = -1;
-
-  video.addEventListener('loadedmetadata', () => { videoReady = true; });
-  video.load();
-
-  // -- Seek engine --
-  function doSeek() {
-    if (!videoReady || !video.duration) return;
-    if (Math.abs(targetTime - currentTime) < 0.05) { seekLocked = false; return; }
-    seekLocked  = true;
-    currentTime = targetTime;
-    if ('requestVideoFrameCallback' in video) {
-      video.requestVideoFrameCallback(() => { seekLocked = false; doSeek(); });
-    } else {
-      video.addEventListener('seeked', function onSeeked() {
-        video.removeEventListener('seeked', onSeeked);
-        seekLocked = false;
-        doSeek();
-      }, { once: true });
-    }
-    video.currentTime = currentTime;
-  }
-
-  // ============================================================
-  // SCROLL ENGINE
-  // Desktop: custom momentum wheel scroll
-  // Mobile: повністю нативний скрол iOS/Android
-  // ============================================================
-
-  const isMobile = () => window.matchMedia('(pointer: coarse)').matches;
-
-  const EASE = 0.09;
-  let targetScrollY = 0;
-  let smoothScrollY = 0;
-
-  function maxScroll() {
-    return Math.max(0, document.body.scrollHeight - window.innerHeight);
-  }
-
-  // -- Анімація hero (спільна для обох режимів) --
-  function updateHeroAnimation(scrollY) {
-    const trackH = scrollContainer.offsetHeight - window.innerHeight;
-    if (trackH <= 0) return;
-    const progress = Math.max(0, Math.min(1, scrollY / trackH));
-
-    if (Math.abs(progress - lastProgress) < 0.0001) return;
-    lastProgress = progress;
-
-    // Відео: 0% → 60%
-    const videoP = Math.min(1, progress / 0.60);
-    if (videoReady && video.duration) {
-      targetTime = videoP * video.duration;
-      if (!seekLocked) doSeek();
-    }
-
-    // Текст: 0% → 30%
-    const textP = Math.min(1, progress / 0.30);
-    const ease  = textP < 0.5 ? 2*textP*textP : 1 - Math.pow(-2*textP+2, 2) / 2;
-    heroContent.style.transform = `translateY(${ease * -90}px)`;
-    heroContent.style.opacity   = (1 - ease).toFixed(3);
-
-    // Overlay: 30%→45% in, 50%→62% out
-    const ovIn  = Math.max(0, Math.min(1, (progress - 0.30) / 0.15));
-    const ovOut = Math.max(0, Math.min(1, (progress - 0.50) / 0.12));
-    const ovEaseIn  = ovIn  < 0.5 ? 2*ovIn*ovIn   : 1 - Math.pow(-2*ovIn+2,  2)/2;
-    const ovEaseOut = ovOut < 0.5 ? 2*ovOut*ovOut  : 1 - Math.pow(-2*ovOut+2, 2)/2;
-    const ovOpacity = ovEaseIn * (1 - ovEaseOut);
-    const ovY = (1 - ovEaseIn) * 30 + ovEaseOut * -30;
-    heroOverlay.style.opacity   = ovOpacity.toFixed(3);
-    heroOverlay.style.transform = isMobile() ? 'none' : `translateY(${ovY}px)`;
-
-    // Секція 2: наїзд 55% → 100%
-    const s2P    = Math.max(0, Math.min(1, (progress - 0.55) / 0.45));
-    const s2Ease = s2P < 0.5 ? 2*s2P*s2P : 1 - Math.pow(-2*s2P+2, 2) / 2;
-    const vhPx   = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh'));
-    section2.style.transform = `translateY(${(1 - s2Ease) * vhPx}px)`;
-  }
-
-  if (isMobile()) {
-    // ── MOBILE: нативний скрол ──
-    document.documentElement.style.overflow = '';
-    document.body.style.overflow = '';
-
-    window.addEventListener('scroll', () => {
-      updateHeroAnimation(window.scrollY);
-    }, { passive: true });
-
-    updateHeroAnimation(window.scrollY);
-
-  } else {
-    // ── DESKTOP: momentum wheel ──
-    window.scrollTo(0, 0);
-    targetScrollY = 0;
-    smoothScrollY = 0;
-
-    window.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      targetScrollY += e.deltaY * 1.2;
-      targetScrollY = Math.max(0, Math.min(targetScrollY, maxScroll()));
-    }, { passive: false });
-
-    function tick() {
-      requestAnimationFrame(tick);
-
-      targetScrollY = Math.max(0, Math.min(targetScrollY, maxScroll()));
-      smoothScrollY += (targetScrollY - smoothScrollY) * EASE;
-
-      if (Math.abs(targetScrollY - smoothScrollY) < 0.5) {
-        smoothScrollY = targetScrollY;
-      }
-
-      if (Math.abs(smoothScrollY - window.scrollY) > 0.5) {
-        window.scrollTo(0, smoothScrollY);
-      }
-
-      updateHeroAnimation(smoothScrollY);
-    }
-
-    tick();
-  }
-
-</script>
 <script>
 {
 const TG='mamynivyplaty';
 const tgLink=t=>'https://t.me/'+TG+'?text='+encodeURIComponent(t);
 document.querySelectorAll('[data-tg]').forEach(a=>{a.href=tgLink(a.dataset.tg);a.target='_blank';a.rel='noopener'});
 
-/* якорі працюють і з momentum-скролом шаблону */
-document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);if(!id)return;a.addEventListener('click',e=>{const el=document.getElementById(id);if(!el)return;e.preventDefault();const y=el.getBoundingClientRect().top+window.scrollY;if(typeof targetScrollY!=='undefined'&&!isMobile()){targetScrollY=y}else{window.scrollTo({top:y,behavior:'smooth'})}})});
+/* слайди першого екрана */
+const slides=[...document.querySelectorAll('.slide')],dotsBox=document.createElement('div');dotsBox.className='dots';
+let cur=0,timer;const go=n=>{slides[cur].classList.remove('on');dotsBox.children[cur].classList.remove('on');cur=(n+slides.length)%slides.length;slides[cur].classList.add('on');dotsBox.children[cur].classList.add('on')};
+slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Фото '+(i+1));if(!i)b.className='on';b.onclick=()=>{go(i);clearInterval(timer);timer=setInterval(()=>go(cur+1),6000)};dotsBox.appendChild(b)});
+if(slides.length>1)document.getElementById('hero').appendChild(dotsBox);
+if(slides.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>go(cur+1),6000);
+/* якорі */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.getAttribute('href').slice(1);if(!id)return;a.addEventListener('click',e=>{const el=document.getElementById(id);if(!el)return;e.preventDefault();const y=el.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:y,behavior:'smooth'})})});
 
 /* reveal, stagger, count up */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
@@ -441,7 +300,7 @@ const fmt=n=>Math.round(n).toLocaleString('uk-UA').replace(/\s/g,' ');
 let counted=false;
 const s2=document.getElementById('section-2');
 const countIO=new IntersectionObserver(es=>{if(counted)return;if(es.some(e=>e.isIntersecting)){counted=true;document.querySelectorAll('[data-count]').forEach(b=>{const end=+b.dataset.count,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1500),k=1-Math.pow(1-p,3);b.textContent=fmt(end*k);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}},{threshold:.4});
-setTimeout(()=>countIO.observe(s2.querySelector('.sums')),400);
+countIO.observe(s2.querySelector('.sums'));
 
 /* квіз */
 const Q=[
