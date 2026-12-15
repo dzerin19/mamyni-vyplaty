@@ -22,4 +22,4 @@ Allow: /
 User-agent: bingbot
 Allow: /
 
-Sitemap: https://mamynivyplaty.com.ua/sitemap.xml
+Sitemap: https://www.mamynivyplaty.com.ua/sitemap.xml
