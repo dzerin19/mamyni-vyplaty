@@ -72,6 +72,8 @@ a{color:inherit}
 .sum span{font-size:15px;color:var(--muted)}
 .sum.main span{color:#7A5A55}
 .fine{font-size:13px;color:var(--muted);margin-top:18px}
+.agree{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13.5px;line-height:1.5;color:var(--muted);margin:0 0 16px;cursor:pointer}.agree input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--accent)}.agree a{color:var(--accent-d)}
+.btn.off{opacity:.45;box-shadow:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:100px;background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(224,122,107,.28);font:800 16px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
 .btn:hover{background:var(--accent-d);transform:translateY(-2px)}
 .btn.glass{box-shadow:none;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(10px)}
@@ -262,7 +264,9 @@ footer b{color:var(--ink)}
  <details><summary>Ви гарантуєте виплату?</summary><p>Ні, рішення ухвалює Пенсійний фонд України. Ми відповідаємо за перевірку права, правильні документи і заяви та супроводжуємо розгляд.</p></details>
  <details><summary>Дитина народилась за кордоном. Це проблема?</summary><p>Ні, але знадобиться свідоцтво про народження, часто з апостилем, і переклад українською. Що саме потрібно для вашої країни, скажемо на перевірці.</p></details>
  <details><summary>Я не працювала в Україні. Мені щось належить?</summary><p>Так. 50 000 при народженні, допомога до року і Пакунок малюка не залежать від офіційної роботи. Від роботи залежить розмір декретних.</p></details>
- <details><summary>Коли платити?</summary><p>Перевірка безкоштовна. Оплата перед початком роботи над заявою, лише за ті виплати, які ви обрали.</p></details>
+ <details><summary>Коли платити?</summary><p>Перевірка безкоштовна. Оплата перед початком роботи над заявою, лише за ті виплати, які ви обрали. Усі умови в <a href="umovy.html#oferta">публічній оферті</a>.</p></details>
+ <details><summary>Що потрібно, щоб подати заяву?</summary><p>Ваш кваліфікований електронний підпис (КЕП). Його можна безкоштовно зробити в банківському застосунку. Заяви ви підписуєте самі, ключ і паролі нам не передаєте. Якщо зробити підпис не вийде, підкажемо, як подати за довіреністю.</p></details>
+ <details><summary>Чи можна повернути гроші?</summary><p>Так, протягом 14 днів з дня оплати. Якщо ми ще не почали готувати заяви, повертаємо всю суму. Якщо вже почали за вашою згодою, повертаємо половину ціни відповідної послуги.</p></details>
 </div></section>
 
 <section class="sec dark cta-final"><div class="wrap">
@@ -275,6 +279,7 @@ footer b{color:var(--ink)}
  <p><b>Мамині виплати</b>. ФОП Дзерин Володимир Володимирович.</p>
  <p>Сервіс допомагає підготувати документи і заяви. Рішення про призначення виплат ухвалює Пенсійний фонд України.</p>
  <p>Суми виплат на 2026 рік: Закон № 4681, постанова КМУ № 1805. Зображення на сайті створено ШІ.</p>
+ <p><a href="umovy.html#oferta">Публічна оферта</a> · <a href="umovy.html#zgoda">Згода на обробку персональних даних</a> · <a href="umovy.html#privacy">Політика конфіденційності</a></p>
 </footer>
 
 
@@ -337,7 +342,10 @@ function result(){
  if(ans.diia==='refused')tips.push(['warn','Була відмова: надішліть її текст, юрист подивиться, чи можна оскаржити або подати повторно.']);
  if(!tips.length)tips.push(['','Схоже, документів достатньо, щоб почати. Перевіримо їх у чаті.']);
  const sum='Вітаю! Пройшла перевірку на сайті: '+L.status[ans.status]+', малюк '+L.age[ans.age]+', '+L.cert[ans.cert]+', '+L.ua[ans.ua]+', заяви: '+L.diia[ans.diia]+'. Хочу оформити виплати.';
- box.innerHTML='<div class="q"><h3>Вам, ймовірно, належить</h3>'+items.map(x=>'<div class="res"><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div><b class="v">'+x[2]+'</b></div>').join('')+tips.map(t=>'<div class="tip '+t[0]+'">'+esc(t[1])+'</div>').join('')+'<p class="fine" style="margin:0 0 16px">Остаточно право на кожну виплату перевіряє юрист, рішення ухвалює ПФУ.</p><a class="btn" target="_blank" rel="noopener" href="'+tgLink(sum)+'">Надіслати відповіді в Telegram</a><br><button class="back" id="restart">Пройти ще раз</button></div>';
+ box.innerHTML='<div class="q"><h3>Вам, ймовірно, належить</h3>'+items.map(x=>'<div class="res"><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div><b class="v">'+x[2]+'</b></div>').join('')+tips.map(t=>'<div class="tip '+t[0]+'">'+esc(t[1])+'</div>').join('')+'<p class="fine" style="margin:0 0 16px">Остаточно право на кожну виплату перевіряє юрист, рішення ухвалює ПФУ.</p><label class="agree"><input type="checkbox" id="agree"> <span>Погоджуюсь з умовами <a href="umovy.html#oferta" target="_blank">публічної оферти</a> і даю <a href="umovy.html#zgoda" target="_blank">згоду на обробку моїх персональних даних і даних дитини</a>, зокрема на їх передачу юристам сервісу</span></label><a class="btn off" id="sendtg" target="_blank" rel="noopener" href="#">Надіслати відповіді в Telegram</a><br><button class="back" id="restart">Пройти ще раз</button></div>';
+ const ag=document.getElementById('agree'),st=document.getElementById('sendtg');
+ ag.onchange=()=>{st.classList.toggle('off',!ag.checked);st.href=ag.checked?tgLink(sum+'\n\nПогоджуюсь з офертою і даю згоду на обробку персональних даних (редакція від 15.12.2026).'):'#'};
+ st.onclick=e=>{if(!ag.checked){e.preventDefault();ag.focus()}};
  document.getElementById('restart').onclick=restart;
 }
 function restart(){ans={};hist=[];show(0)}
