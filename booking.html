@@ -141,7 +141,7 @@ const demo = {
       }
     }
     const b = this.booking;
-    return {lawyer:'Демо-юристка Олена', meeting:{type:'review', title:'Розбір документів з юристкою', description:'Юристка пояснить, що показала перевірка ваших документів, що ще потрібно і які наступні кроки. Зустріч онлайн, посилання надішлемо в чаті.', durationMin:30}, timeZone:'Europe/Kyiv', slots: slots.filter(s => !b || s.start !== b.start), booking: b, canBook: !b, contact: CONTACT, preparation:['Майте під рукою документи, які ви вже надсилали нам у чат.','Запишіть питання, які хочете поставити юристці.','Перевірте інтернет і звук на телефоні за кілька хвилин до початку.'], demo:true};
+    return {lawyer:'Демо-юристка Олена', meeting:{type:'joint_submission', title:'Спільне подання заяв', description:'Під час зустрічі разом з юристкою пройдете процес подання документів. Підпис ставите ви своїм КЕП, ключі та паролі нам не потрібні. Зустріч онлайн, посилання надішлемо в чаті.', durationMin:30}, timeZone:'Europe/Kyiv', slots: slots.filter(s => !b || s.start !== b.start), booking: b, canBook: !b, contact: CONTACT, preparation:['Майте під рукою документи, які ви вже надсилали нам у чат.','Запишіть питання, які хочете поставити юристці.','Перевірте інтернет і звук на телефоні за кілька хвилин до початку.'], demo:true};
   },
   post(path, body) {
     if (path.endsWith('/cancel')) { if (!this.booking) return {error:'not_active'}; this.booking = null; return {ok:true}; }
