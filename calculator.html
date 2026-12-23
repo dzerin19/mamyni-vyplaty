@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Калькулятор виплат на дитину для мам за кордоном | Мамині виплати</title>
+<meta name="description" content="Дайте відповідь на декілька запитань та отримайте безкоштовну попередню оцінку: на які виплати в Україні ви можете претендувати після народження дитини за кордоном, строки і обмеження.">
+<link rel="canonical" href="https://www.mamynivyplaty.com.ua/calculator">
+<meta property="og:title" content="Калькулятор виплат на дитину: Мамині виплати">
+<meta property="og:description" content="Безкоштовна попередня оцінка виплат після народження дитини за кордоном.">
+<meta property="og:url" content="https://www.mamynivyplaty.com.ua/calculator">
+<meta property="og:image" content="https://www.mamynivyplaty.com.ua/media/og.jpg">
+<meta name="theme-color" content="#FFF8F4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFF8F4;--ink:#3D2C33;--accent:#E07A6B;--accent-d:#B9584A;--muted:#7A6A6F;--line:#F1E1DA;--ok:#5E8C6A;--ok-bg:#EAF3EA;--warm:#FDE6DE;--blush:#FBEAE4;--peach:#FFE1D2;--info:#E8EEFB;--info-ink:#2F4B8A;--grey:#EFE9E7}
+body{background:var(--bg);font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:1080px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none}
+.logo img{border-radius:10px}.logo span{color:var(--accent)}
+.hdr-tg{font-size:14px;font-weight:700;text-decoration:none;color:var(--accent-d);border:1.5px solid var(--line);padding:9px 16px;border-radius:100px;background:#fff;white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:8px 20px 56px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent-d);background:var(--warm);padding:6px 14px;border-radius:100px;margin:12px 0 16px}
+h1{font-size:clamp(28px,6.6vw,46px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+.sub{font-size:17px;color:#5E4C52;margin-top:14px;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:100px;background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(224,122,107,.28);font:800 16px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s;text-align:center}
+.btn:hover{background:var(--accent-d)}
+.btn.wide{width:100%}
+.btn.light{background:#fff;color:var(--accent-d);border:1.5px solid var(--line);box-shadow:none}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid #8DB4FF;outline-offset:3px}
+.intro .btn{margin-top:26px}
+.points{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:var(--muted);list-style:none}
+.points li::before{content:"✓ ";color:var(--ok);font-weight:800}
+.panel{background:#fff;border-radius:28px;padding:24px;margin-top:22px;border:1px solid var(--line)}
+.prog{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:8px}
+.bar{height:8px;background:var(--blush);border-radius:4px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:8px;background:var(--accent);width:0;transition:width .3s}
+.q h2{font-size:22px;line-height:1.25;margin-bottom:6px}
+.q .hint{font-size:14.5px;color:var(--muted);margin-bottom:16px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.opt{text-align:left;min-height:58px;padding:14px 18px;border:1.5px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px;transition:border-color .15s,background .15s}
+.opt:hover,.opt.on{border-color:var(--accent);background:var(--bg)}
+.opt b{font-size:16px}.opt span{font-size:14px;color:var(--muted)}
+.chk{display:flex;gap:12px;align-items:center;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:18px;cursor:pointer;font-weight:700}
+.chk input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input.in{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;font:600 16px 'Nunito',sans-serif;color:var(--ink);background:#fff}
+input.in:focus{border-color:var(--accent);outline:none}
+.err{color:#A3341F;font-size:14px;margin-top:8px;font-weight:700}
+.nav{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+.back{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;padding:8px 0;text-decoration:underline}
+.note{background:var(--warm);color:#7A2E1A;border-radius:18px;padding:14px 18px;font-size:14.5px;margin:18px 0}
+.note b{display:block;margin-bottom:4px}
+.note ul{padding-left:18px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:14px}
+.pcard h3{font-size:19px;line-height:1.25}
+.chip{display:inline-block;font-size:13px;font-weight:800;padding:5px 12px;border-radius:100px;margin:10px 0 12px}
+.st-possible{background:var(--ok-bg);color:#2E5A3A}.st-uncertain{background:var(--warm);color:#8F2D10}.st-expired{background:var(--grey);color:#5B4F52}.st-lawyer_check{background:var(--info);color:var(--info-ink)}.st-received{background:var(--ok-bg);color:#2E5A3A}
+.amt{font-size:30px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.amt small{display:block;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0}
+.ref{font-size:14px;color:var(--muted);font-weight:700}
+.pcard p{font-size:15px;color:#5E4C52;margin-top:8px}
+.pcard .dl{font-weight:700;color:var(--ink)}
+.pcard h4{font-size:14px;margin-top:14px;color:var(--ink)}
+.pcard ul{padding-left:18px;font-size:14.5px;color:#5E4C52;margin-top:4px}
+.facts{background:var(--ok-bg);color:#1F4B33;border-radius:18px;padding:14px 18px;font-size:14.5px;margin-top:14px}
+.cta{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--muted);margin:16px 0;cursor:pointer}
+.agree input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--accent)}
+.agree a{color:var(--accent-d)}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg .opt{min-height:50px;align-items:center;justify-content:center;text-align:center}
+.ok{background:var(--ok-bg);color:#1F4B33;border-radius:20px;padding:18px;font-size:15.5px}
+.load{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;padding:18px 0}
+.load i{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{background:var(--blush);color:var(--muted);padding:28px 20px;font-size:13px;line-height:1.7}
+footer div{max-width:720px;margin:0 auto}
+@media (min-width:700px){.panel{padding:34px}.cta{flex-direction:row}.cta .btn{flex:1}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1019891980665839');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1019891980665839&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<header>
+ <a class="logo" href="/"><img src="media/logo.png" alt="" width="34" height="34">Мамині <span>виплати</span></a>
+ <a class="hdr-tg" data-msg="header" href="https://t.me/mamynivyplaty" target="_blank" rel="noopener">Telegram</a>
+</header>
+
+<main>
+ <section class="intro" id="intro">
+  <span class="tag">Безкоштовно, близько 2 хвилин</span>
+  <h1>Дізнайтеся, на які виплати в Україні ви можете претендувати після народження дитини за кордоном</h1>
+  <p class="sub">Дайте відповідь на декілька запитань та отримайте безкоштовну попередню оцінку вашої ситуації.</p>
+  <button class="btn wide" id="start" type="button">Розрахувати можливі виплати</button>
+  <ul class="points"><li>Без завантаження документів</li><li>Строки рахуємо за датою</li><li>Кожна виплата окремо</li></ul>
+ </section>
+
+ <section class="panel" id="quiz" hidden aria-live="polite"></section>
+</main>
+
+<footer><div>
+ <p><b>Мамині виплати</b>. Сервіс допомагає підготувати документи і заяви. Рішення про призначення виплат ухвалює Пенсійний фонд України. Оцінка на цій сторінці попередня і не є гарантією.</p>
+ <p><a href="umovy.html#oferta">Публічна оферта</a> · <a href="umovy.html#zgoda">Згода на обробку персональних даних</a> · <a href="umovy.html#privacy">Політика конфіденційності</a></p>
+</div></footer>
+
+<script>
+{
+/* Уся логіка розрахунку на сервері (lib/mv/payments/rules.ts), щоб правила були в одному місці. */
+const API_BASE=(()=>{const d='https://www.obriy.clinic';try{const a=new URLSearchParams(location.search).get('api');if(a&&/^https:\/\/obriy-site-[a-z0-9-]+-volodymyrs-projects-1957623c\.vercel\.app$/.test(a))return a}catch(e){}return d})();
+const TG='mamynivyplaty';
+const CONSENT_VERSION='zgoda-2026-12-15';
+const CONSENT_TEXT='Я погоджуюсь на обробку моїх персональних даних (ім\'я, контакти, відповіді анкети) для безкоштовної перевірки юристки і зв\'язку зі мною, відповідно до Згоди на обробку персональних даних (редакція від 15.12.2026) і Політики конфіденційності.';
+const COUNTRIES=['Польща','Німеччина','Чехія','Італія','Іспанія','Нідерланди','Бельгія'];
+
+/* аналітика: лише назви подій і кроки, без персональних даних */
+window.dataLayer=window.dataLayer||[];
+const track=(ev,p)=>{try{window.dataLayer.push(Object.assign({event:'mv_calc_'+ev},p||{}))}catch(e){}};
+
+/* UTM: перший дотик, 30 днів */
+const UTM_KEYS=['source','medium','campaign','content','term'];
+const utm=(()=>{let saved={};try{saved=JSON.parse(localStorage.getItem('mv_utm')||'{}')}catch(e){}
+ const q=new URLSearchParams(location.search),fresh={};UTM_KEYS.forEach(k=>{const v=q.get('utm_'+k);if(v)fresh[k]=v.slice(0,200)});
+ if(Object.keys(fresh).length&&!(saved.at&&Date.now()-saved.at<30*864e5&&saved.v&&Object.keys(saved.v).length)){saved={at:Date.now(),v:fresh};try{localStorage.setItem('mv_utm',JSON.stringify(saved))}catch(e){}}
+ return Object.assign({},saved.v||{},fresh)})();
+
+const sid=()=>(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const kyivToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv'}).format(new Date());
+const addDays=(iso,n)=>new Date(Date.parse(iso+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+const tgLink=t=>'https://t.me/'+TG+'?text='+encodeURIComponent(t);
+
+const box=document.getElementById('quiz');
+let A={},path=[],result=null,sessionId=sid(),leadShownAt=0;
+
+/* Кроки: show(A) вирішує, чи питати; умовні переходи без жорсткого порядку. */
+const STEPS=[
+ {id:'situation',show:()=>true,t:'Ви зараз',type:'opts',o:[['born','Вже народила','Малюк уже з нами'],['pregnant','Вагітна','Чекаю на малюка']]},
+ {id:'date',show:()=>true,type:'date',t:a=>a.situation==='pregnant'?'Яка очікувана дата пологів?':'Коли народився малюк?',hint:a=>a.situation==='pregnant'?'Орієнтовна дата, від неї порахуємо майбутні строки.':'Від дати народження залежать строки подачі.'},
+ {id:'birth_country',show:()=>true,type:'country',t:a=>a.situation==='pregnant'?'У якій країні плануєте народжувати?':'У якій країні народився малюк?',hint:()=>'Від країни залежить, як легалізувати свідоцтво.'},
+ {id:'residence_country',show:()=>true,type:'country',same:true,t:()=>'У якій країні ви зараз живете?'},
+ {id:'received_any',show:a=>a.situation==='born',t:()=>'Чи отримуєте ви вже українські виплати на цю дитину?',type:'opts',o:[['no','Ні',''],['yes','Так, якісь уже отримую',''],['unknown','Не знаю','']]},
+ {id:'received',show:a=>a.situation==='born'&&a.received_any==='yes',t:()=>'Які саме виплати вже отримуєте?',type:'multi',o:[['birth','Допомога при народженні'],['care','Допомога до року'],['package','Компенсація пакунка малюка']]},
+ {id:'filed',show:a=>a.situation==='born',t:()=>'Чи подавали ви вже документи до Пенсійного фонду?',type:'opts',o:[['no','Ні, ще не подавала',''],['yes','Так, подавала',''],['unknown','Не впевнена','']]},
+ {id:'filed_date',show:a=>a.situation==='born'&&a.filed==='yes',t:()=>'Коли приблизно подали?',type:'date',optional:true,hint:()=>'Якщо не пам\'ятаєте, натисніть «Пропустити».'},
+ {id:'has_certificate',show:a=>a.situation==='born',t:()=>'Чи є у вас свідоцтво про народження малюка?',type:'opts',o:[['yes','Так, є',''],['no','Ще ні','Оформлюється або не знаю як']]},
+ {id:'has_translation',show:a=>a.situation==='born'&&a.has_certificate==='yes',t:()=>'Чи є переклад свідоцтва українською?',type:'opts',o:[['yes','Так, є',''],['no','Ще ні',''],['unknown','Не знаю, чи потрібен','']]}
+];
+const visible=()=>STEPS.filter(s=>s.show(A));
+const val=(f,a)=>typeof f==='function'?f(a):f;
+
+function render(i){
+ const steps=visible(),s=steps[i],n=steps.length;
+ let body='';
+ if(s.type==='opts')body='<div class="opts">'+s.o.map(o=>'<button type="button" class="opt'+(A[s.id]===o[0]?' on':'')+'" data-v="'+o[0]+'"><b>'+esc(o[1])+'</b>'+(o[2]?'<span>'+esc(o[2])+'</span>':'')+'</button>').join('')+'</div>';
+ if(s.type==='multi')body='<div class="opts">'+s.o.map(o=>'<label class="chk"><input type="checkbox" value="'+o[0]+'"'+((A.received||[]).includes(o[0])?' checked':'')+'>'+esc(o[1])+'</label>').join('')+'</div>';
+ if(s.type==='date'){const t=kyivToday(),preg=s.id==='date'&&A.situation==='pregnant';const min=preg?addDays(t,-60):(s.id==='filed_date'&&A.date?A.date:'2015-01-01'),max=preg?addDays(t,300):t;
+  body='<label class="f" for="d">Дата</label><input class="in" id="d" type="date" min="'+min+'" max="'+max+'" value="'+esc(A[s.id]||'')+'">';}
+ if(s.type==='country'){const cur=A[s.id]||'';const list=(s.same&&A.birth_country?[['__same','Там само: '+A.birth_country]]:[]).concat(COUNTRIES.map(c=>[c,c])).concat([['__other','Інша країна']]);
+  const isOther=cur&&!COUNTRIES.includes(cur)&&!(s.same&&cur===A.birth_country);
+  body='<div class="opts">'+list.map(o=>'<button type="button" class="opt'+((o[0]===cur)||(o[0]==='__other'&&isOther)||(o[0]==='__same'&&cur&&cur===A.birth_country&&s.same)?' on':'')+'" data-v="'+esc(o[0])+'"><b>'+esc(o[1])+'</b></button>').join('')+'</div><div id="other"'+(isOther?'':' hidden')+'><label class="f" for="oc">Назва країни</label><input class="in" id="oc" maxlength="60" autocomplete="country-name" value="'+esc(isOther?cur:'')+'"></div>';}
+ const needNext=s.type!=='opts';
+ box.innerHTML='<div class="prog"><span>Крок '+(i+1)+' з '+n+'</span><span>'+Math.round(i/n*100)+'%</span></div><div class="bar"><i style="width:'+Math.round(i/n*100)+'%"></i></div>'+
+  '<div class="q"><h2>'+esc(val(s.t,A))+'</h2>'+(s.hint?'<p class="hint">'+esc(val(s.hint,A))+'</p>':'')+body+'<div class="err" id="err" hidden></div></div>'+
+  '<div class="nav">'+(i?'<button type="button" class="back" id="back">Назад</button>':'<span></span>')+(needNext?'<span style="display:flex;gap:10px">'+(s.optional?'<button type="button" class="btn light" id="skip">Пропустити</button>':'')+'<button type="button" class="btn" id="next">Далі</button></span>':'')+'</div>';
+ const err=m=>{const e=document.getElementById('err');e.textContent=m;e.hidden=!m};
+ const go=()=>{track('step',{step:s.id,index:i+1});const st=visible();const j=st.indexOf(s);j+1<st.length?render(j+1):submit()};
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;
+  if(s.type==='opts'){A[s.id]=v;go();return}
+  if(v==='__other'){box.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('other').hidden=false;document.getElementById('oc').focus();return}
+  A[s.id]=v==='__same'?A.birth_country:v;go();
+ });
+ const bk=document.getElementById('back');if(bk)bk.onclick=()=>render(i-1);
+ const sk=document.getElementById('skip');if(sk)sk.onclick=()=>{delete A[s.id];go()};
+ const nx=document.getElementById('next');if(nx)nx.onclick=()=>{
+  if(s.type==='date'){const v=document.getElementById('d').value;if(!v){if(s.optional){delete A[s.id];return go()}return err('Оберіть дату.')}
+   const inp=document.getElementById('d');if((inp.min&&v<inp.min)||(inp.max&&v>inp.max))return err(s.id==='date'&&A.situation==='born'?'Дата народження не може бути в майбутньому.':'Перевірте дату.');A[s.id]=v;return go()}
+  if(s.type==='multi'){A.received=[...box.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);return go()}
+  if(s.type==='country'){const oc=document.getElementById('oc');if(!document.getElementById('other').hidden){const v=oc.value.trim();if(v.length<2)return err('Вкажіть країну.');A[s.id]=v;return go()}if(!A[s.id])return err('Оберіть країну.');return go()}
+ };
+ const first=box.querySelector('.opt,input');if(first&&i)first.focus({preventScroll:true});
+ box.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+function answers(){
+ const a={situation:A.situation,birth_country:A.birth_country||null,residence_country:A.residence_country||null};
+ if(A.situation==='pregnant')a.expected_birth_date=A.date;
+ else Object.assign(a,{child_birth_date:A.date,received_any:A.received_any||null,received:A.received_any==='yes'?(A.received||[]):[],filed:A.filed||null,filed_date:A.filed==='yes'?(A.filed_date||null):null,has_certificate:A.has_certificate||null,has_translation:A.has_certificate==='yes'?(A.has_translation||null):null});
+ return a;
+}
+
+async function submit(){
+ track('complete',{situation:A.situation});
+ box.innerHTML='<div class="load"><i></i>Рахуємо строки і можливі виплати</div>';
+ try{
+  const r=await fetch(API_BASE+'/api/mv/calc',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({answers:answers()})});
+  const j=await r.json().catch(()=>null);
+  if(r.status===400&&j&&j.fieldErrors){return showError(Object.values(j.fieldErrors).join(' '),true)}
+  if(!r.ok||!j||!j.ok)throw new Error('calc '+r.status);
+  result=j.result;showResult();
+ }catch(e){track('error',{where:'calc'});showError('Зараз не вдалося отримати оцінку. Перевірте інтернет і спробуйте ще раз або напишіть нам у Telegram, менеджерка порахує вручну.')}
+}
+
+function showError(msg,fix){
+ box.innerHTML='<div class="note"><b>Не вийшло</b>'+esc(msg)+'</div><div class="cta">'+(fix?'<button type="button" class="btn" id="fix">Виправити відповіді</button>':'<button type="button" class="btn" id="retry">Спробувати ще раз</button>')+'<a class="btn light" data-msg="calc_error" target="_blank" rel="noopener" href="'+tgLink('Вітаю! Хочу дізнатися, на які виплати можу претендувати.')+'">Написати в Telegram</a></div>';
+ const r=document.getElementById('retry');if(r)r.onclick=submit;
+ const f=document.getElementById('fix');if(f)f.onclick=()=>render(0);
+}
+
+function cardHtml(c){
+ const big=c.amount.estimate_uah!=null?'<div class="amt">≈ '+fmt(c.amount.estimate_uah)+' грн<small>орієнтовна оцінка, не гарантія</small></div>':(c.amount.reference_uah!=null?'<div class="ref">Загальна сума за правилами 2026 року: '+fmt(c.amount.reference_uah)+' грн'+(c.key==='care'?' на місяць':'')+'. Це не ваша персональна сума.</div>':'');
+ const list=(h,xs)=>xs&&xs.length?'<h4>'+h+'</h4><ul>'+xs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+ return '<article class="pcard"><h3>'+esc(c.title)+'</h3><span class="chip st-'+esc(c.status)+'">'+esc(c.status_label.charAt(0).toUpperCase()+c.status_label.slice(1))+'</span>'+big+'<p>'+esc(c.amount.text)+'</p><p class="dl">'+esc(c.deadline.text)+'</p>'+list('Обмеження',c.limits)+list('Що потрібно уточнити',c.clarifications)+'</article>';
+}
+
+function showResult(){
+ const r=result;
+ track('result_view',{situation:r.situation,statuses:r.cards.map(c=>c.key+':'+c.status).join(',')});
+ box.innerHTML='<div class="q"><h2>Ваша попередня оцінка</h2><p class="hint">'+(r.situation==='pregnant'?'Рахуємо від очікуваної дати пологів. Строки зміняться разом із фактичною датою.':'Кожна виплата має свої умови, строки і рахунок, тому показуємо їх окремо.')+'</p></div>'+
+  '<div class="note"><b>Важливо</b><ul>'+r.disclaimers.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul></div>'+
+  r.cards.map(cardHtml).join('')+
+  (r.clarifications.length?'<div class="pcard"><h3>Що варто знати про документи</h3><ul>'+r.clarifications.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+
+  (r.facts&&r.facts.length?'<div class="facts">'+r.facts.map(esc).join('<br>')+'</div>':'')+
+  '<div class="cta"><button type="button" class="btn" id="lawyer">Отримати безкоштовну перевірку юристки</button><button type="button" class="btn light" id="again">Пройти ще раз</button></div>';
+ document.getElementById('lawyer').onclick=()=>{track('lawyer_click');showLead()};
+ document.getElementById('again').onclick=()=>{track('restart');A={};render(0)};
+ box.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+let L={name:'',channel:'telegram',phone:'',telegram:'',agree:false};
+function showLead(errMsg){
+ leadShownAt=leadShownAt||Date.now();
+ const ch=[['telegram','Telegram'],['whatsapp','WhatsApp'],['viber','Viber'],['phone','Дзвінок']];
+ box.innerHTML='<div class="q"><h2>Безкоштовна перевірка юристки</h2><p class="hint">Залиште контакт, менеджерка напише вам і передасть ваш випадок юристці. Документи зараз надсилати не потрібно.</p></div>'+
+ '<form id="lead" novalidate><label class="f" for="nm">Як до вас звертатися</label><input class="in" id="nm" name="name" maxlength="80" autocomplete="given-name" required value="'+esc(L.name)+'">'+
+ '<label class="f">Де вам зручніше спілкуватися</label><div class="seg">'+ch.map(c=>'<button type="button" class="opt'+(L.channel===c[0]?' on':'')+'" data-ch="'+c[0]+'"><b>'+c[1]+'</b></button>').join('')+'</div>'+
+ '<div id="tgbox"'+(L.channel==='telegram'?'':' hidden')+'><label class="f" for="tg">Нік у Telegram</label><input class="in" id="tg" maxlength="40" placeholder="@vash_nik" autocapitalize="off" value="'+esc(L.telegram)+'"></div>'+
+ '<label class="f" for="ph">Телефон'+(L.channel==='telegram'?' (якщо немає ніка)':'')+'</label><input class="in" id="ph" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="+48 600 000 000" value="'+esc(L.phone)+'">'+
+ '<div class="hp" aria-hidden="true"><label>Сайт<input id="website" tabindex="-1" autocomplete="off"></label></div>'+
+ '<label class="agree"><input type="checkbox" id="agree"'+(L.agree?' checked':'')+'><span>'+esc(CONSENT_TEXT).replace('Згоди на обробку персональних даних','<a href="umovy.html#zgoda" target="_blank">Згоди на обробку персональних даних</a>').replace('Політики конфіденційності','<a href="umovy.html#privacy" target="_blank">Політики конфіденційності</a>')+'</span></label>'+
+ '<div class="err" id="lerr"'+(errMsg?'':' hidden')+'>'+esc(errMsg||'')+'</div>'+
+ '<div class="cta"><button class="btn" id="send" type="submit">Надіслати заявку</button><button type="button" class="btn light" id="toResult">Назад до оцінки</button></div></form>';
+ const keep=()=>{L.name=document.getElementById('nm').value;L.phone=document.getElementById('ph').value;const t=document.getElementById('tg');L.telegram=t?t.value:L.telegram;L.agree=document.getElementById('agree').checked};
+ box.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{keep();L.channel=b.dataset.ch;showLead()});
+ document.getElementById('toResult').onclick=()=>{keep();showResult()};
+ document.getElementById('lead').onsubmit=async e=>{
+  e.preventDefault();keep();
+  const err=m=>{const x=document.getElementById('lerr');x.textContent=m;x.hidden=!m};
+  const phone=L.phone.trim(),tg=L.telegram.trim();
+  if(!L.name.trim())return err('Вкажіть, як до вас звертатися.');
+  if(L.channel==='telegram'&&!phone&&!tg)return err('Вкажіть нік у Telegram або телефон.');
+  if(L.channel!=='telegram'&&!phone)return err('Вкажіть номер телефону.');
+  if(phone&&!/^\+?[\d\s()-]{7,22}$/.test(phone))return err('Перевірте номер телефону.');
+  if(tg&&!/^@?[A-Za-z0-9_]{4,32}$/.test(tg))return err('Нік у Telegram складається з латинських літер, цифр і _.');
+  if(!L.agree)return err('Щоб ми могли зв\'язатися з вами, потрібна ваша згода на обробку даних.');
+  const btn=document.getElementById('send');btn.disabled=true;btn.textContent='Надсилаємо';
+  try{
+   const r=await fetch(API_BASE+'/api/mv/calc-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,name:L.name.trim(),phone:phone,telegram:tg,channel:L.channel,consent:{accepted:true,text:CONSENT_TEXT,version:CONSENT_VERSION},answers:answers(),utm:utm,page:location.origin+location.pathname,referrer:document.referrer.slice(0,300),form_ms:Date.now()-leadShownAt,website:document.getElementById('website').value})});
+   const j=await r.json().catch(()=>null);
+   if(r.ok&&j&&j.ok){track('lead',{channel:L.channel});if(window.fbq)fbq('track','Lead');return showThanks()}
+   if(r.status===400&&j&&j.fieldErrors){btn.disabled=false;btn.textContent='Надіслати заявку';return err(Object.values(j.fieldErrors).flat().join(' '))}
+   throw new Error('lead '+r.status);
+  }catch(x){track('error',{where:'lead'});btn.disabled=false;btn.textContent='Спробувати ще раз';
+   err('Не вдалося надіслати заявку. Ваші відповіді збережені на цій сторінці: спробуйте ще раз за хвилину або напишіть нам у Telegram.');
+   if(!document.getElementById('tgFallback')){const a=document.createElement('a');a.id='tgFallback';a.className='btn light';a.target='_blank';a.rel='noopener';a.dataset.msg='lead_error';a.href=tgLink('Вітаю! Пройшла калькулятор на сайті, хочу безкоштовну перевірку юристки.');a.textContent='Написати в Telegram';document.querySelector('#lead .cta').appendChild(a)}}
+ };
+}
+
+function showThanks(){
+ box.innerHTML='<div class="ok"><b>Дякуємо, заявку отримали.</b><br>Менеджерка напише вам у вибраний месенджер найближчим часом у робочий час. Якщо хочете швидше, напишіть нам у Telegram самі.</div><div class="cta"><a class="btn" data-msg="thanks" target="_blank" rel="noopener" href="'+tgLink('Вітаю! Я щойно залишила заявку з калькулятора на сайті.')+'">Написати в Telegram</a></div>';
+ box.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+/* перехід у месенджер: будь-яке посилання t.me */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="t.me/"]');if(a){track('messenger',{place:a.dataset.msg||'link'});if(window.fbq)fbq('track','Contact')}});
+
+document.getElementById('start').onclick=()=>{track('start');document.getElementById('intro').hidden=true;document.getElementById('quiz').hidden=false;render(0)};
+track('open',{has_utm:Object.keys(utm).length>0});
+}
+</script>
+</body>
+</html>
