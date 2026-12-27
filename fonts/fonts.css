@@ -1,0 +1,6 @@
+/* e-Ukraine: Дмитро Растворцев, Fedoriv; Міністерство цифрової трансформації України. Ліцензія CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Перетворено з OTF у WOFF2. */
+@font-face{font-family:'e-Ukraine';font-weight:400;font-style:normal;font-display:swap;size-adjust:92%;src:url(/fonts/e-ukraine-400.woff2) format('woff2')}
+@font-face{font-family:'e-Ukraine';font-weight:500 600;font-style:normal;font-display:swap;size-adjust:92%;src:url(/fonts/e-ukraine-500.woff2) format('woff2')}
+@font-face{font-family:'e-Ukraine';font-weight:700 900;font-style:normal;font-display:swap;size-adjust:92%;src:url(/fonts/e-ukraine-700.woff2) format('woff2')}
+@font-face{font-family:'e-Ukraine Head';font-weight:400 900;font-style:normal;font-display:swap;size-adjust:92%;src:url(/fonts/e-ukraine-head-700.woff2) format('woff2')}
+:is(h1,h2,.hero-title,.hero-overlay-title,.section-title,.h2){font-family:'e-Ukraine Head','e-Ukraine',system-ui,sans-serif}
