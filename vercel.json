@@ -1,1 +1,1 @@
-{"cleanUrls":true,"headers":[{"source":"/media/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]}
+{"cleanUrls":true,"headers":[{"source":"/media/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},{"source":"/booking(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"},{"key":"Referrer-Policy","value":"no-referrer"},{"key":"Cache-Control","value":"no-cache"}]}],"rewrites":[{"source":"/booking","destination":"/booking.html"}]}

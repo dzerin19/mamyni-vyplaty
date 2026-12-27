@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Зустріч з юристкою · Мамині виплати</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFF8F4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFF8F4;--ink:#3D2C33;--accent:#E07A6B;--accent-d:#B9584A;--muted:#7A6A6F;--line:#F1E1DA;--ok:#5E8C6A;--ok-bg:#EAF3EA;--warm:#FDE6DE;--blush:#FBEAE4;--peach:#FFE1D2}
+body{background:var(--bg);font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+header{padding:22px 20px 0;max-width:640px;margin:0 auto;width:100%}
+.logo{font-size:18px;font-weight:800;text-decoration:none}.logo span{color:var(--accent)}
+main{flex:1;max-width:640px;margin:0 auto;width:100%;padding:18px 16px 40px}
+h1{font-size:clamp(26px,6.4vw,38px);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;margin-bottom:14px}
+.card.warm{background:var(--peach);border:0}
+.who{display:flex;gap:14px;align-items:center}
+.ava{flex:none;width:52px;height:52px;border-radius:26px;background:var(--warm);color:var(--accent-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.who b{display:block;font-size:17px}.who small{color:var(--muted);font-size:14px}
+.desc{margin-top:12px;color:#5E4C52;line-height:1.55;font-size:15.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:13.5px;font-weight:700;color:var(--accent-d);background:var(--warm);padding:5px 12px;border-radius:100px}
+h2{font-size:19px;font-weight:800;margin-bottom:12px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-size:17px;text-transform:capitalize}
+.nav{width:42px;height:42px;border-radius:21px;border:1px solid var(--line);background:#fff;font:800 18px 'Nunito',system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.nav:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid .wd{font-size:12px;color:var(--muted);font-weight:700;padding:4px 0}
+.day{aspect-ratio:1;border:0;border-radius:50%;background:none;font:700 15px 'Nunito',system-ui,sans-serif;color:#C9B8BD;cursor:default}
+.day.free{background:var(--blush);color:var(--ink);cursor:pointer}
+.day.free:hover{background:var(--warm)}
+.day.sel{background:var(--accent)!important;color:#fff}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}
+.time{min-height:48px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font:800 16px 'Nunito',system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.time:hover{border-color:var(--accent)}
+.time.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.tz{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+.tz select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:4px 6px;background:#fff;max-width:100%}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border:0;border-radius:100px;background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(224,122,107,.28);font:800 16px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;margin-top:12px}
+.btn:hover{background:var(--accent-d)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn.light{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.light:hover{border-color:var(--accent);background:#fff}
+.btn.dark{background:var(--ink);box-shadow:none}
+.btn:focus-visible,.time:focus-visible,.day:focus-visible,.nav:focus-visible{outline:3px solid #8DB4FF;outline-offset:3px}
+.sum{font-size:22px;font-weight:900;line-height:1.25}
+.sum small{display:block;font-size:15px;font-weight:600;color:#7A5A55;margin-top:4px}
+.ok{background:var(--ok-bg);color:#134E3F;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.5;margin-bottom:12px}
+.warn{background:var(--warm);color:#8F2D10;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.5;margin-bottom:12px}
+ul.prep{padding-left:20px;line-height:1.6;color:#5E4C52;font-size:15px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.empty{color:var(--muted);font-size:15px;line-height:1.5}
+.skel{height:18px;border-radius:9px;background:linear-gradient(90deg,var(--blush),#fff,var(--blush));background-size:200% 100%;animation:sk 1.2s infinite;margin:8px 0}
+@keyframes sk{to{background-position:-200% 0}}
+footer{background:var(--blush);color:var(--muted);padding:24px 20px;font-size:13px;line-height:1.7;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">Мамині <span>виплати</span></a></header>
+<main id="app" aria-live="polite">
+  <h1>Оберіть зручний час зустрічі з юристкою</h1>
+  <div class="card"><div class="skel"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:40%"></div></div>
+</main>
+<footer>Мамині виплати · <a href="/umovy#privacy">Політика конфіденційності</a> · <a href="https://t.me/mamynivyplaty" target="_blank" rel="noopener">Telegram</a></footer>
+
+<script>
+(() => {
+// Адреса API CRM. Для preview можна передати ?api=, але лише адресу preview проєкту CRM на Vercel.
+const API_BASE = 'https://www.obriy.clinic';
+const API_PREVIEW = /^https:\/\/obriy-site-[a-z0-9-]+-volodymyrs-projects-1957623c\.vercel\.app$/;
+const CONTACT = 'https://t.me/mamynivyplaty';
+
+const q = new URLSearchParams(location.search);
+const token = (q.get('t') || '').trim();
+const localDemo = q.get('demo') === '1';
+const api = API_PREVIEW.test(q.get('api') || '') ? q.get('api') : API_BASE;
+const app = document.getElementById('app');
+const browserTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Kyiv'; } catch { return 'Europe/Kyiv'; } })().replace('Europe/Kiev', 'Europe/Kyiv');
+const ZONES = ['Europe/Kyiv','Europe/Warsaw','Europe/Berlin','Europe/Prague','Europe/Vienna','Europe/Rome','Europe/Madrid','Europe/Paris','Europe/London','Europe/Dublin','Europe/Lisbon','Europe/Stockholm','Europe/Helsinki','Europe/Vilnius','Europe/Bucharest','Europe/Istanbul','America/Toronto','America/New_York','America/Chicago','America/Los_Angeles'];
+
+const ERR = {
+  bad_link: 'Посилання недійсне або неповне. Напишіть нам у Telegram, і ми надішлемо нове.',
+  link_expired: 'Термін дії посилання минув. Напишіть нам у Telegram, і ми надішлемо нове.',
+  link_used: 'За цим посиланням час уже обрано. Якщо потрібно змінити, напишіть нам у Telegram.',
+  slot_taken: 'Цей час щойно став недоступним. Оберіть, будь ласка, інший.',
+  day_full: 'На цей день місць уже немає. Оберіть, будь ласка, інший день.',
+  already_booked: 'У вас уже є зустріч. Її можна перенести або скасувати нижче.',
+  not_active: 'Ця зустріч уже не активна. Напишіть нам у Telegram.',
+  too_many: 'Забагато спроб. Спробуйте трохи пізніше або напишіть нам у Telegram.',
+  unavailable: 'Сервіс тимчасово недоступний. Спробуйте за кілька хвилин або напишіть нам у Telegram.',
+  network: 'Немає зв\'язку із сервером. Перевірте інтернет і спробуйте ще раз.',
+};
+
+let tz = browserTz;
+let view = null;           // відповідь API
+let month = null;          // {y, m} поточний місяць календаря
+let day = null;            // 'YYYY-MM-DD' у поясі tz
+let pick = null;           // обраний слот {start,end}
+let mode = 'book';         // book | reschedule
+let busy = false;
+let note = '';
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+function parts(iso, zone) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: zone, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date(iso)).map(x => [x.type, x.value]));
+  return {date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}`};
+}
+const longDate = (iso, zone) => new Intl.DateTimeFormat('uk-UA', {timeZone: zone, weekday:'long', day:'numeric', month:'long'}).format(new Date(iso));
+const monthName = (y, m) => new Intl.DateTimeFormat('uk-UA', {month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(Date.UTC(y, m - 1, 1)));
+const zoneLabel = z => { try { const n = new Intl.DateTimeFormat('uk-UA', {timeZone: z, timeZoneName: 'shortOffset'}).formatToParts(new Date()).find(p => p.type === 'timeZoneName'); return `${z.split('/').pop().replace(/_/g,' ')} (${n ? n.value : z})`; } catch { return z; } };
+
+// Демонстрація прямо в браузері (?demo=1): вигадана юристка, нічого не надсилається.
+const demo = {
+  key: 'mv-booking-demo',
+  get booking() { try { return JSON.parse(localStorage.getItem(this.key)); } catch { return null; } },
+  set booking(b) { if (b) localStorage.setItem(this.key, JSON.stringify(b)); else localStorage.removeItem(this.key); },
+  offset(at) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:'Europe/Kyiv', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(at).map(x => [x.type, x.value])); return (Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(at.getTime() / 60000) * 60000) / 60000; },
+  view() {
+    const slots = [], now = Date.now();
+    for (let i = 0; i < 21; i++) {
+      const d = new Date(now + i * 86400000), k = parts(d.toISOString(), 'Europe/Kyiv').date.split('-').map(Number);
+      const wd = new Date(Date.UTC(k[0], k[1] - 1, k[2])).getUTCDay();
+      if (wd === 0 || wd === 6) continue;
+      for (let t = 600; t + 30 <= 1020; t += 45) {
+        const guess = Date.UTC(k[0], k[1] - 1, k[2], 0, t), utc = guess - this.offset(new Date(guess)) * 60000;
+        if (utc > now + 7200000) slots.push({start: new Date(utc).toISOString(), end: new Date(utc + 1800000).toISOString()});
+      }
+    }
+    const b = this.booking;
+    return {lawyer:'Демо-юристка Олена', meeting:{type:'joint_submission', title:'Спільне подання заяв', description:'Під час зустрічі разом з юристкою пройдете процес подання документів. Підпис ставите ви своїм КЕП, ключі та паролі нам не потрібні. Зустріч онлайн, посилання надішлемо в чаті.', durationMin:30}, timeZone:'Europe/Kyiv', slots: slots.filter(s => !b || s.start !== b.start), booking: b, canBook: !b, contact: CONTACT, preparation:['Майте під рукою документи, які ви вже надсилали нам у чат.','Запишіть питання, які хочете поставити юристці.','Перевірте інтернет і звук на телефоні за кілька хвилин до початку.'], demo:true};
+  },
+  post(path, body) {
+    if (path.endsWith('/cancel')) { if (!this.booking) return {error:'not_active'}; this.booking = null; return {ok:true}; }
+    if (!path.endsWith('/reschedule') && this.booking) return {error:'already_booked'};
+    const prev = this.booking;
+    const b = {id: prev ? prev.id : 'demo-' + Date.now(), start: body.start, end: new Date(Date.parse(body.start) + 1800000).toISOString(), status: prev ? 'rescheduled' : 'booked', lawyer: 'Демо-юристка Олена'};
+    this.booking = b; return {ok:true, booking:b};
+  },
+};
+
+async function call(path, body) {
+  if (localDemo) return demo.post(path, body);
+  try {
+    const r = await fetch(api + path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body), credentials:'omit', referrerPolicy:'no-referrer'} : {credentials:'omit', referrerPolicy:'no-referrer'});
+    return await r.json().catch(() => ({error:'unavailable'}));
+  } catch { return {error:'network'}; }
+}
+
+async function load() {
+  if (!localDemo && !token) return fail('bad_link');
+  const r = localDemo ? demo.view() : await call('/api/mv/booking?t=' + encodeURIComponent(token));
+  if (r.error) return fail(r.error);
+  view = r;
+  mode = 'book';
+  if (!view.booking && view.slots.length) { const f = parts(view.slots[0].start, tz); month = {y: +f.date.slice(0, 4), m: +f.date.slice(5, 7)}; }
+  render();
+}
+
+function fail(code) {
+  app.innerHTML = `<h1>Оберіть зручний час зустрічі з юристкою</h1><div class="warn">${esc(ERR[code] || ERR.unavailable)}</div><a class="btn dark" href="${CONTACT}" target="_blank" rel="noopener">Написати в Telegram</a>`;
+}
+
+function head() {
+  const v = view, initial = (v.lawyer || 'Ю').trim()[0];
+  return `<h1>Оберіть зручний час зустрічі з юристкою</h1>
+  ${v.demo ? '<div class="ok">Демонстрація. Юристка вигадана, нікому нічого не надсилається.</div>' : ''}
+  <div class="card"><div class="who"><div class="ava" aria-hidden="true">${esc(initial)}</div><div><b>${esc(v.lawyer)}</b><small>${esc(v.meeting.title)}</small></div></div>
+  <p class="desc">${esc(v.meeting.description)}</p>
+  <div class="chips"><span class="chip">${v.meeting.durationMin} хвилин</span><span class="chip">Онлайн</span></div></div>`;
+}
+
+function slotsByDay() {
+  const m = new Map();
+  for (const s of view.slots) { const d = parts(s.start, tz).date; if (!m.has(d)) m.set(d, []); m.get(d).push(s); }
+  return m;
+}
+
+function tzLine() {
+  const list = ZONES.includes(tz) ? ZONES : [tz, ...ZONES];
+  return `<p class="tz">Час показано за вашим часовим поясом: <b>${esc(zoneLabel(tz))}</b>.<br><label>Інший пояс: <select id="tz">${list.map(z => `<option value="${esc(z)}"${z === tz ? ' selected' : ''}>${esc(zoneLabel(z))}</option>`).join('')}</select></label></p>`;
+}
+
+function chooser() {
+  const by = slotsByDay();
+  if (!by.size) return `<div class="card"><h2>Вільного часу зараз немає</h2><p class="empty">Напишіть нам у Telegram, і ми запропонуємо інший час.</p><a class="btn dark" href="${CONTACT}" target="_blank" rel="noopener">Написати в Telegram</a></div>`;
+  const keys = [...by.keys()].sort();
+  if (!month) month = {y: +keys[0].slice(0, 4), m: +keys[0].slice(5, 7)};
+  const first = new Date(Date.UTC(month.y, month.m - 1, 1)), lead = (first.getUTCDay() + 6) % 7, days = new Date(Date.UTC(month.y, month.m, 0)).getUTCDate();
+  const mk = (y, m) => `${y}-${pad(m)}`, cur = mk(month.y, month.m);
+  const hasPrev = keys[0].slice(0, 7) < cur, hasNext = keys[keys.length - 1].slice(0, 7) > cur;
+  let cells = ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d => `<div class="wd">${d}</div>`).join('') + '<div></div>'.repeat(lead);
+  for (let d = 1; d <= days; d++) {
+    const key = `${cur}-${pad(d)}`, free = by.has(key);
+    cells += `<button class="day${free ? ' free' : ''}${key === day ? ' sel' : ''}" ${free ? `data-day="${key}" aria-label="${esc(longDate(by.get(key)[0].start, tz))}"` : 'disabled tabindex="-1"'}>${d}</button>`;
+  }
+  const times = day && by.get(day) ? by.get(day).map(s => `<button class="time${pick && pick.start === s.start ? ' sel' : ''}" data-start="${s.start}">${parts(s.start, tz).time}</button>`).join('') : '';
+  return `<div class="card">
+    <h2>${mode === 'reschedule' ? 'Оберіть новий день' : 'Оберіть день'}</h2>
+    <div class="cal-head"><button class="nav" id="prev" ${hasPrev ? '' : 'disabled'} aria-label="Попередній місяць">‹</button><b>${esc(monthName(month.y, month.m))}</b><button class="nav" id="next" ${hasNext ? '' : 'disabled'} aria-label="Наступний місяць">›</button></div>
+    <div class="grid">${cells}</div>
+    ${day ? `<h2 style="margin-top:18px">${esc(longDate(by.get(day)[0].start, tz))}</h2><div class="times">${times}</div>` : '<p class="muted" style="margin-top:14px">Дні з вільним часом виділено.</p>'}
+    ${tzLine()}
+  </div>
+  ${pick ? `<div class="card warm"><p class="sum">${esc(longDate(pick.start, tz))}, ${parts(pick.start, tz).time}<small>${view.meeting.durationMin} хвилин, ${esc(view.lawyer)}</small></p>
+    ${note ? `<div class="warn" style="margin-top:12px">${esc(note)}</div>` : ''}
+    <button class="btn" id="confirm" ${busy ? 'disabled' : ''}>${busy ? 'Зберігаємо…' : mode === 'reschedule' ? 'Підтвердити новий час' : 'Підтвердити запис'}</button>
+    <p class="muted" style="margin-top:10px">Ваші дані вже є в нас, повторно нічого вводити не треба.</p></div>` : (note ? `<div class="warn">${esc(note)}</div>` : '')}
+  ${mode === 'reschedule' ? '<button class="btn light" id="back">Залишити як було</button>' : ''}`;
+}
+
+function confirmed() {
+  const b = view.booking, p = parts(b.start, tz);
+  return `<div class="ok"><b>${b.status === 'rescheduled' ? 'Зустріч перенесено.' : 'Вас записано.'}</b> Посилання на онлайн-зустріч надішлемо в чаті.</div>
+  <div class="card warm"><p class="sum">${esc(longDate(b.start, tz))}, ${p.time}<small>${view.meeting.durationMin} хвилин, ${esc(b.lawyer || view.lawyer)}<br>Час за поясом ${esc(zoneLabel(tz))}</small></p>
+  <button class="btn" id="ics">Додати в календар</button></div>
+  <div class="card"><h2>Як підготуватися</h2><ul class="prep">${(view.preparation || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h2>Плани змінились?</h2>
+    ${note ? `<div class="warn">${esc(note)}</div>` : ''}
+    <div class="row"><button class="btn light" id="move">Перенести</button><button class="btn light" id="cancel">${busy === 'cancel' ? 'Так, скасувати' : 'Скасувати'}</button></div>
+    ${busy === 'cancel' ? '<p class="muted" style="margin-top:10px">Натисніть ще раз, щоб скасувати зустріч.</p>' : ''}
+    <a class="btn dark" href="${CONTACT}" target="_blank" rel="noopener">Написати нам у Telegram</a></div>`;
+}
+
+function render() {
+  if (!view) return;
+  if (view.booking && mode !== 'reschedule') app.innerHTML = head() + confirmed();
+  else if (!view.booking && !view.canBook) app.innerHTML = head() + `<div class="warn">${esc(ERR.link_used)}</div><a class="btn dark" href="${CONTACT}" target="_blank" rel="noopener">Написати в Telegram</a>`;
+  else if (view.booking === null && view.cancelled) app.innerHTML = head() + `<div class="ok">Зустріч скасовано.</div>` + chooser();
+  else app.innerHTML = head() + chooser();
+  bind();
+}
+
+function bind() {
+  const $ = id => document.getElementById(id);
+  app.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { day = b.dataset.day; pick = null; note = ''; render(); const t = app.querySelector('.times'); if (t) t.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { pick = view.slots.find(s => s.start === b.dataset.start); note = ''; render(); const c = $('confirm'); if (c) c.scrollIntoView({behavior:'smooth', block:'center'}); });
+  if ($('prev')) $('prev').onclick = () => { month = month.m === 1 ? {y: month.y - 1, m: 12} : {y: month.y, m: month.m - 1}; render(); };
+  if ($('next')) $('next').onclick = () => { month = month.m === 12 ? {y: month.y + 1, m: 1} : {y: month.y, m: month.m + 1}; render(); };
+  if ($('tz')) $('tz').onchange = e => { tz = e.target.value; day = null; pick = null; render(); };
+  if ($('confirm')) $('confirm').onclick = submit;
+  if ($('back')) $('back').onclick = () => { mode = 'book'; pick = null; day = null; note = ''; render(); };
+  if ($('move')) $('move').onclick = () => { mode = 'reschedule'; pick = null; day = null; note = ''; busy = false; render(); window.scrollTo({top: 0}); };
+  if ($('cancel')) $('cancel').onclick = cancel;
+  if ($('ics')) $('ics').onclick = ics;
+}
+
+async function submit() {
+  if (!pick || busy) return;
+  busy = true; note = ''; render();
+  const r = await call(mode === 'reschedule' ? '/api/mv/booking/reschedule' : '/api/mv/booking', {t: token || 'demo', start: pick.start, tz});
+  busy = false;
+  if (r.ok) { view.booking = r.booking; mode = 'book'; pick = null; day = null; render(); window.scrollTo({top: 0}); return; }
+  note = ERR[r.error] || ERR.unavailable;
+  if (r.error === 'slot_taken' || r.error === 'day_full') { pick = null; const fresh = localDemo ? demo.view() : await call('/api/mv/booking?t=' + encodeURIComponent(token)); if (!fresh.error) { view.slots = fresh.slots; } }
+  render();
+}
+
+async function cancel() {
+  if (busy !== 'cancel') { busy = 'cancel'; render(); return; }
+  busy = true;
+  const r = await call('/api/mv/booking/cancel', {t: token || 'demo'});
+  busy = false;
+  if (r.ok) { note = ''; await load(); view.cancelled = true; render(); return; }
+  note = ERR[r.error] || ERR.unavailable; render();
+}
+
+function ics() {
+  const b = view.booking, st = iso => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const e = s => String(s).replace(/[\\;,]/g, c => '\\' + c);
+  const text = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mamyni vyplaty//Booking//UK','METHOD:PUBLISH','BEGIN:VEVENT',
+    `UID:${b.id}@mamynivyplaty.com.ua`, `DTSTAMP:${st(new Date().toISOString())}`, `DTSTART:${st(b.start)}`, `DTEND:${st(b.end)}`,
+    `SUMMARY:${e(view.meeting.title)}`, `DESCRIPTION:${e('Юристка: ' + (b.lawyer || view.lawyer) + '. Посилання на зустріч надішлемо в чаті. Telegram: ' + CONTACT)}`,
+    'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY',`DESCRIPTION:${e(view.meeting.title)}`,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  const url = URL.createObjectURL(new Blob([text], {type: 'text/calendar;charset=utf-8'}));
+  const a = document.createElement('a'); a.href = url; a.download = 'zustrich-z-yurystkoiu.ics'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+load();
+})();
+</script>
+</body>
+</html>
