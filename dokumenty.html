@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Документи для виплат · Мамині виплати</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFF8F4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FFF8F4;--ink:#3D2C33;--accent:#E07A6B;--accent-d:#B9584A;--muted:#7A6A6F;--line:#F1E1DA;--ok:#5E8C6A;--ok-bg:#EAF3EA;--warm:#FDE6DE;--blush:#FBEAE4;--peach:#FFE1D2}
+body{background:var(--bg);font-family:'Nunito',system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+header{padding:22px 20px 0;max-width:640px;margin:0 auto;width:100%}
+.logo{font-size:18px;font-weight:800;text-decoration:none}.logo span{color:var(--accent)}
+main{flex:1;max-width:640px;margin:0 auto;width:100%;padding:18px 16px 40px}
+h1{font-size:clamp(26px,6.4vw,38px);font-weight:900;line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;margin-bottom:14px}
+.card.warm{background:var(--peach);border:0}
+.who{display:flex;gap:14px;align-items:center}
+.ava{flex:none;width:52px;height:52px;border-radius:26px;background:var(--warm);color:var(--accent-d);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.who b{display:block;font-size:17px}.who small{color:var(--muted);font-size:14px}
+.desc{margin-top:12px;color:#5E4C52;line-height:1.55;font-size:15.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:13.5px;font-weight:700;color:var(--accent-d);background:var(--warm);padding:5px 12px;border-radius:100px}
+h2{font-size:19px;font-weight:800;margin-bottom:12px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-size:17px;text-transform:capitalize}
+.nav{width:42px;height:42px;border-radius:21px;border:1px solid var(--line);background:#fff;font:800 18px 'Nunito',system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.nav:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid .wd{font-size:12px;color:var(--muted);font-weight:700;padding:4px 0}
+.day{aspect-ratio:1;border:0;border-radius:50%;background:none;font:700 15px 'Nunito',system-ui,sans-serif;color:#C9B8BD;cursor:default}
+.day.free{background:var(--blush);color:var(--ink);cursor:pointer}
+.day.free:hover{background:var(--warm)}
+.day.sel{background:var(--accent)!important;color:#fff}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}
+.time{min-height:48px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font:800 16px 'Nunito',system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.time:hover{border-color:var(--accent)}
+.time.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.tz{font-size:13.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+.tz select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:4px 6px;background:#fff;max-width:100%}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border:0;border-radius:100px;background:var(--accent);color:#fff;box-shadow:0 10px 24px rgba(224,122,107,.28);font:800 16px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;margin-top:12px}
+.btn:hover{background:var(--accent-d)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn.light{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.light:hover{border-color:var(--accent);background:#fff}
+.btn.dark{background:var(--ink);box-shadow:none}
+.btn:focus-visible,.time:focus-visible,.day:focus-visible,.nav:focus-visible{outline:3px solid #8DB4FF;outline-offset:3px}
+.sum{font-size:22px;font-weight:900;line-height:1.25}
+.sum small{display:block;font-size:15px;font-weight:600;color:#7A5A55;margin-top:4px}
+.ok{background:var(--ok-bg);color:#134E3F;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.5;margin-bottom:12px}
+.warn{background:var(--warm);color:#8F2D10;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.5;margin-bottom:12px}
+ul.prep{padding-left:20px;line-height:1.6;color:#5E4C52;font-size:15px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.empty{color:var(--muted);font-size:15px;line-height:1.5}
+.skel{height:18px;border-radius:9px;background:linear-gradient(90deg,var(--blush),#fff,var(--blush));background-size:200% 100%;animation:sk 1.2s infinite;margin:8px 0}
+@keyframes sk{to{background-position:-200% 0}}
+footer{background:var(--blush);color:var(--muted);padding:24px 20px;font-size:13px;line-height:1.7;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+label.f{display:block;font-weight:700;font-size:15px;margin-bottom:14px}
+label.f input,label.f textarea{display:block;width:100%;min-height:52px;margin-top:6px;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font:600 16px 'Nunito',system-ui,sans-serif;color:var(--ink)}
+label.f textarea{min-height:90px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.add:focus-within,.pickb:focus-within{outline:3px solid #8DB4FF;outline-offset:2px}
+.lead{color:#5E4C52;font-size:16.5px;line-height:1.5;margin-bottom:16px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.pickb{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid var(--line);border-radius:16px;font-weight:800;cursor:pointer;text-align:center;padding:6px 10px}
+.pickb input{position:absolute;opacity:0}.pickb.on{background:var(--warm);border-color:var(--accent)}
+.agree{display:flex;gap:12px;font-size:14.5px;line-height:1.5;color:#5E4C52;cursor:pointer}
+.agree input{flex:none;width:24px;height:24px;accent-color:var(--accent)}
+.slot h2{margin-bottom:4px}.slot{padding:20px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tag{flex:none;font-size:13px;font-weight:800;padding:4px 11px;border-radius:100px;background:var(--ok-bg);color:#134E3F}
+.file{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-radius:16px;padding:11px 14px;margin-top:10px;font-size:15px;line-height:1.45;background:var(--ok-bg);color:#134E3F}
+.file.bad{background:var(--warm);color:#8F2D10}.file.wait{background:var(--blush);color:var(--ink)}
+.file b{display:block;overflow-wrap:anywhere}.file button{flex:none;border:0;background:none;color:inherit;font:700 14px 'Nunito',system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 4px}
+.more{margin-top:10px;font-size:15px;line-height:1.45;color:#8F2D10}
+.add{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;border:1.5px dashed var(--accent);border-radius:100px;color:var(--accent-d);font-weight:800;cursor:pointer;position:relative}
+.add input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.add.off{opacity:.45;pointer-events:none}
+@media(max-width:380px){.card{padding:18px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">Мамині <span>виплати</span></a></header>
+<main id="app">
+  <h1>Документи для виплат</h1>
+  <div class="card"><div class="skel"></div><div class="skel" style="width:70%"></div></div>
+</main>
+<footer>Мамині виплати · <a href="/umovy#privacy">Політика конфіденційності</a> · <a href="https://t.me/mamynivyplaty" target="_blank" rel="noopener">Telegram</a></footer>
+<script>
+(() => {
+const API_BASE = 'https://www.obriy.clinic';
+const API_PREVIEW = /^https:\/\/obriy-site-[a-z0-9-]+-volodymyrs-projects-1957623c\.vercel\.app$/;
+const CONTACT = 'https://t.me/mamynivyplaty', KEY = 'mv-docs-t', MAX = 15 * 1024 * 1024;
+const TYPES = ['image/jpeg','image/png','image/webp','image/heic','image/heif','application/pdf'];
+const q = new URLSearchParams(location.search), app = document.getElementById('app');
+const demoOn = q.get('demo') === '1';
+const api = API_PREVIEW.test(q.get('api') || '') ? q.get('api') : API_BASE;
+const store = {get(){try{return localStorage.getItem(KEY)||''}catch{return ''}}, set(v){try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch{}}};
+const invited = (q.get('t') || '').trim();
+let token = demoOn ? '' : invited || store.get();
+let view = null, note = '', busy = false, queue = [], working = false, comment = '';
+const today = new Date().toLocaleDateString('sv-SE');
+let form = {name:'', contact:'', born:true, birth:'', country:'', consent:false};
+const ERR = {
+  bad_link:'Посилання недійсне або неповне. Напишіть нам у Telegram, і ми надішлемо нове.',
+  link_expired:'Термін дії посилання минув. Напишіть нам у Telegram, і ми надішлемо нове.',
+  no_consent:'Поставте, будь ласка, позначку про згоду. Без неї ми не маємо права дивитись документи.',
+  bad_birth:'Перевірте, будь ласка, дату народження малюка.', bad_country:'Напишіть, будь ласка, де народився малюк.',
+  bad_name:'Напишіть, будь ласка, ваше ім\'я.', bad_contact:'Напишіть, будь ласка, номер телефону з кодом країни або нік у Telegram, як-от @olena.',
+  bad_type:'Такий файл не відкриється. Надішліть, будь ласка, фото або PDF.', too_big:'Файл завеликий. Спробуйте фото замість PDF або надішліть нам у Telegram.',
+  too_many_files:'Файлів уже дуже багато. Решту надішліть нам у Telegram.', upload_failed:'Файл не завантажився. Перевірте інтернет і спробуйте ще раз.',
+  too_many:'Забагато спроб. Спробуйте трохи пізніше або напишіть нам у Telegram.', network:'Немає зв\'язку. Перевірте інтернет і спробуйте ще раз.',
+  unavailable:'Щось не спрацювало. Спробуйте за кілька хвилин або напишіть нам у Telegram.',
+};
+const err = c => ERR[c] || ERR.unavailable;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const tgBtn = `<a class="btn dark" href="${CONTACT}" target="_blank" rel="noopener">Написати в Telegram</a>`;
+
+// Демонстрація прямо в браузері: файли нікуди не йдуть, відповіді вигадані.
+const demo = {n:0, view:null,
+  start(b){ const abroad = !/^\s*укра/i.test(b.country||''); const S=[['passport','Ваш паспорт','ID-картка з двох боків або скрін з Дії. Саме ваш, не дитини.'],['code','Ваш код (РНОКПП)','Скрін з Дії або фото картки.'],['extract','Витяг про місце проживання','Його можна безкоштовно замовити в Дії.'],['birth','Свідоцтво про народження дитини','Усі сторінки. Якщо є апостиль, його теж.'],['translation','Переклад свідоцтва українською','Якщо ще немає, нічого страшного, підкажемо.']].filter(s=>s[0]==='birth'?!b.pregnant:s[0]==='translation'?!b.pregnant&&abroad:true);
+    this.view={step:'docs',about:{birth:b.birth,pregnant:b.pregnant,country:b.country},slots:S.map(s=>({id:s[0],title:s[1],hint:s[2],have:false,done:false,more:'',files:[]}))}; return this.out(); },
+  out(){ const v=this.view; for(const s of v.slots) s.done=s.files.some(f=>f.ok); v.missing=v.slots.filter(s=>!s.done).map(s=>s.title); return JSON.parse(JSON.stringify(v)); },
+  file(slot,name){ const s=this.view.slots.find(x=>x.id===slot), k=this.n++; const bad=k===1; s.files.push({id:'d'+k,name,ok:!bad,messages:bad?['Погано видно. Перезніміть, будь ласка, рівно і без відблисків.']:[]}); s.more=slot==='passport'&&s.files.filter(f=>f.ok).length===1?'Додайте ще зворотний бік ID-картки.':''; return this.out(); },
+  post(b){ if(b.op==='start')return this.start(b); if(b.op==='remove'){for(const s of this.view.slots){s.files=s.files.filter(f=>f.id!==b.id);if(!s.files.length)s.more=''}return this.out()} if(b.op==='done'){this.view.step='done';return this.out()} return this.out(); }};
+
+async function call(b) {
+  if (demoOn) return demo.post(b);
+  try {
+    const r = await fetch(api + '/api/mv/docs', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({t:token, ...b}), credentials:'omit', referrerPolicy:'no-referrer'});
+    return await r.json().catch(() => ({error:'unavailable'}));
+  } catch { return {error:'network'}; }
+}
+
+function apply(r) {
+  if (r.t) { token = r.t; store.set(token); }
+  view = r;
+}
+
+async function load() {
+  if (!token) { view = {step:'about', about:null}; return render(); }
+  const r = await call({op:'read'});
+  if (r.error) {
+    // Старе збережене посилання: починаємо спочатку, а не лякаємо помилкою.
+    if (!invited && (r.error === 'bad_link' || r.error === 'link_expired')) { token = ''; store.set(''); view = {step:'about', about:null}; return render(); }
+    app.innerHTML = `<h1>Документи для виплат</h1><div class="warn" role="alert">${esc(err(r.error))}</div>${r.error === 'network' || r.error === 'unavailable' ? '<button class="btn" id="again">Спробувати ще раз</button>' : ''}${tgBtn}`;
+    if ($('again')) $('again').onclick = load;
+    return;
+  }
+  if (invited) store.set(token);
+  view = r;
+  if (r.step === 'about') { form.born = !r.about.pregnant; form.birth = r.about.birth; form.country = r.about.country; }
+  render();
+}
+
+function aboutHtml() {
+  const isNew = !token;
+  return `<h1>Надішліть документи, ми безкоштовно подивимось</h1>
+  <p class="lead">Займе кілька хвилин. Скажемо, чи все гаразд і чого бракує.</p>
+  <form id="about" novalidate><div class="card">
+    ${isNew ? `<label class="f">Як вас звати<input id="name" autocomplete="name" maxlength="120" value="${esc(form.name)}"></label>
+    <label class="f">Телефон або Telegram, щоб ми відповіли<input id="contact" maxlength="60" placeholder="+49… або @нік" value="${esc(form.contact)}"></label>` : ''}
+    <div class="pick" role="radiogroup" aria-label="Малюк уже народився?">
+      <label class="pickb${form.born ? ' on' : ''}"><input type="radio" name="born" value="1"${form.born ? ' checked' : ''}>Малюк народився</label>
+      <label class="pickb${form.born ? '' : ' on'}"><input type="radio" name="born" value="0"${form.born ? '' : ' checked'}>Ще вагітна</label></div>
+    <div id="bornf"${form.born ? '' : ' hidden'}>
+      <label class="f">Дата народження малюка<input id="birth" type="date" min="2020-01-01" max="${today}" value="${esc(form.birth)}"></label>
+      <label class="f">У якій країні народився<input id="country" maxlength="60" list="lands" autocomplete="off" value="${esc(form.country)}"></label>
+      <datalist id="lands">${['Україна','Польща','Німеччина','Чехія','Італія','Іспанія','Португалія','Франція','Нідерланди','Бельгія','Австрія','Ірландія','Велика Британія','Словаччина','Румунія','Канада','США'].map(c => `<option value="${c}">`).join('')}</datalist></div>
+    <label class="agree"><input type="checkbox" id="consent"${form.consent ? ' checked' : ''}><span>Погоджуюсь на <a href="/umovy#zgoda" target="_blank" rel="noopener">обробку моїх даних і даних дитини</a>. Фото спершу перевіряє програма (ШІ), далі дивляться наші юристи.</span></label>
+    ${note ? `<div class="warn" role="alert" style="margin:14px 0 0">${esc(note)}</div>` : ''}
+    <button class="btn"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : 'Далі, до документів'}</button>
+  </div></form>`;
+}
+
+function fileHtml(f) {
+  return `<div class="file${f.ok ? '' : ' bad'}"><div><b>${f.ok ? '✓ ' : ''}${esc(f.name)}</b>${f.messages.map(m => `<div>${esc(m)}</div>`).join('')}</div><button data-del="${esc(f.id)}" aria-label="Прибрати ${esc(f.name)}">Прибрати</button></div>`;
+}
+function docsHtml() {
+  const left = view.missing.length, any = view.slots.some(s => s.files.length || s.have);
+  return `<h1>${left ? 'Завантажте документи' : 'Усе на місці'}</h1>
+  <p class="lead">${left ? 'Фото або скріни, у будь-якому порядку. Чогось немає? Пропустіть, підкажемо.' : 'Натисніть «Готово», і ми подивимось.'}</p>
+  ${demoOn ? '<div class="ok">Демонстрація. Файли нікуди не надсилаються.</div>' : ''}
+  ${view.slots.map(s => { const mine = queue.filter(x => x.slot === s.id); return `<section class="card slot" id="s-${s.id}"><div class="top"><h2>${esc(s.title)}</h2>${s.done && !s.more ? '<span class="tag">Є</span>' : ''}</div>
+    <p class="muted">${esc(s.have && !s.files.length ? 'Ви вже надсилали в чат. Додавати ще раз не треба.' : s.hint)}</p>
+    ${s.files.map(fileHtml).join('')}
+    ${mine.map(x => x.error ? `<div class="file bad" role="alert"><div><b>${esc(x.name)}</b><div>${esc(err(x.error))}</div></div><button data-drop="${x.key}">Прибрати</button></div>` : `<div class="file wait" aria-live="polite"><div><b>${esc(x.name)}</b><div>${x.state === 'check' ? 'Дивимось документ…' : x.state === 'up' ? 'Завантажуємо…' : 'У черзі'}</div></div></div>`).join('')}
+    ${s.more ? `<p class="more">${esc(s.more)}</p>` : ''}
+    <label class="add">${s.files.length ? 'Додати ще' : 'Вибрати фото або файл'}<input type="file" multiple accept="image/*,application/pdf" data-slot="${s.id}" aria-label="${esc(s.title)}: вибрати фото або файл"></label></section>`; }).join('')}
+  ${any || queue.length ? `<div class="card warm"><label class="f">Хочете щось додати? Напишіть<textarea id="comment" maxlength="1000">${esc(comment)}</textarea></label>
+    ${left ? `<p class="muted" style="color:#7A5A55">Ще немає: ${esc(view.missing.join(', '))}. Можна надіслати й так.</p>` : ''}
+    ${note ? `<div class="warn" role="alert" style="margin:12px 0 0">${esc(note)}</div>` : ''}
+    <button class="btn" id="done"${busy || working ? ' disabled' : ''}>${working ? 'Зачекайте, ще завантажуємо…' : busy ? 'Надсилаємо…' : 'Готово, надіслати'}</button></div>` : ''}
+  <p class="muted" style="text-align:center">Можна закрити сторінку і повернутись пізніше з цього ж телефону.</p>`;
+}
+function doneHtml() {
+  return `<h1>Дякуємо, документи в нас</h1><div class="ok">Подивимось і напишемо вам, чи все гаразд і що робити далі.</div>
+  ${view.missing.length ? `<div class="card"><h2>Ще немає</h2><ul class="prep">${view.missing.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p class="muted" style="margin-top:10px">Додайте, коли знайдете, або ми підкажемо, де взяти.</p></div>` : ''}
+  <button class="btn light" id="more">Додати ще документи</button>${tgBtn}`;
+}
+
+function keep() { const c = $('comment'); if (c) comment = c.value; }
+function render() {
+  keep();
+  const typing = document.activeElement === $('comment');
+  app.innerHTML = view.step === 'about' ? aboutHtml() : view.step === 'done' ? doneHtml() : docsHtml();
+  if (typing && $('comment')) { $('comment').focus(); $('comment').setSelectionRange(comment.length, comment.length); }
+  bind();
+}
+function grab() { for (const k of ['name','contact','birth','country']) if ($(k)) form[k] = $(k).value.trim(); form.consent = $('consent').checked; }
+function bind() {
+  app.querySelectorAll('[name=born]').forEach(r => r.onchange = () => { form.born = r.value === '1'; $('bornf').hidden = !form.born; app.querySelectorAll('.pickb').forEach(l => l.classList.toggle('on', l.querySelector('input').checked)); });
+  if ($('about')) $('about').onsubmit = async e => {
+    e.preventDefault(); if (busy) return; grab();
+    const wrong = !token && form.name.length < 2 ? 'bad_name' : !token && !/^(https?:\/\/)?(t\.me\/|@)[A-Za-z0-9_]{5,32}$/.test(form.contact) && form.contact.replace(/\D/g, '').length < 9 ? 'bad_contact' : form.born && !form.birth ? 'bad_birth' : form.born && form.country.length < 2 ? 'bad_country' : !form.consent ? 'no_consent' : '';
+    if (wrong) { note = err(wrong); return render(); }
+    busy = true; note = ''; render();
+    const r = await call({op:'start', name:form.name, contact:form.contact, birth:form.born ? form.birth : '', pregnant:!form.born, country:form.born ? form.country : '', consent:true});
+    busy = false;
+    if (r.error) note = err(r.error); else { apply(r); window.scrollTo(0, 0); }
+    render();
+  };
+  app.querySelectorAll('input[type=file]').forEach(i => i.onchange = () => { for (const f of i.files) queue.push({key:Math.random().toString(36).slice(2), slot:i.dataset.slot, name:f.name || 'фото', file:f, state:'wait'}); render(); work(); });
+  app.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => { queue = queue.filter(x => x.key !== b.dataset.drop); render(); });
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (working || busy) return; b.disabled = true; b.textContent = '…'; const r = await call({op:'remove', id:b.dataset.del}); if (r.error) note = err(r.error); else { note = ''; view = r; } render(); });
+  if ($('done')) $('done').onclick = async () => { if (busy || working) return; keep(); busy = true; note = ''; render(); const r = await call({op:'done', comment}); busy = false; if (r.error) note = err(r.error); else { view = r; queue = []; comment = ''; window.scrollTo(0, 0); } render(); };
+  if ($('more')) $('more').onclick = () => { view.step = 'docs'; render(); window.scrollTo(0, 0); };
+}
+
+// Фото з телефону зменшуємо до 2600 точок: документ читається, а вантажиться швидко.
+async function shrink(file) {
+  if (!file.type.startsWith('image/') && !/\.hei[cf]$/i.test(file.name)) return file;
+  try {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.src = url; await img.decode();
+    const k = Math.min(1, 2600 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    return await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/jpeg', .86));
+  } catch { return file; }
+}
+async function one(x) {
+  const step = s => { x.state = s; render(); };
+  step('up');
+  const blob = await shrink(x.file), mime = blob.type || (/\.heic$/i.test(x.name) ? 'image/heic' : /\.pdf$/i.test(x.name) ? 'application/pdf' : '');
+  if (!TYPES.includes(mime)) return 'bad_type';
+  if (blob.size > MAX) return 'too_big';
+  if (demoOn) { await new Promise(r => setTimeout(r, 500)); step('check'); await new Promise(r => setTimeout(r, 900)); view = demo.file(x.slot, x.name); return ''; }
+  const u = await call({op:'url', mime, size:blob.size});
+  if (u.error) return u.error;
+  try { const r = await fetch(u.url, {method:'PUT', headers:{'Content-Type':mime}, body:blob, referrerPolicy:'no-referrer'}); if (!r.ok) return 'upload_failed'; } catch { return 'upload_failed'; }
+  step('check');
+  let r = await call({op:'file', slot:x.slot, path:u.path, name:x.name});
+  // Зв'язок обірвався під час перевірки: той самий файл удруге не збережеться.
+  if (r.error === 'network') { await new Promise(d => setTimeout(d, 2500)); r = await call({op:'file', slot:x.slot, path:u.path, name:x.name}); }
+  if (r.error) return r.error;
+  view = {...r, step:'docs'};
+  return '';
+}
+async function work() {
+  if (working) return;
+  working = true;
+  for (let x; (x = queue.find(y => y.state === 'wait'));) { const e = await one(x); if (e) { x.error = e; x.state = 'error'; } else queue = queue.filter(y => y !== x); render(); }
+  working = false; render();
+}
+window.addEventListener('beforeunload', e => { if (working) e.preventDefault(); });
+load();
+})();
+</script>
+</body>
+</html>
