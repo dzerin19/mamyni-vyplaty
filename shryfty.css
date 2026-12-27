@@ -24,6 +24,7 @@
 [data-font=d] body :is(h1,h2,.hero-title,.hero-overlay-title,.section-title,.h2){font-family:'Nyght Serif',Georgia,serif!important;font-weight:500!important;letter-spacing:-.012em!important}
 [data-font] body{font-feature-settings:'calt' 0,'zero' 0;font-variant-ligatures:no-contextual}
 [data-font=d] body :is(.amt,.sum b,.sums b){font-family:'Fixel Display',sans-serif!important;font-weight:600!important;letter-spacing:-.02em!important}
+[data-font] body *{font-variant-numeric:normal!important}
 #fsw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;display:flex;gap:4px;padding:6px;border-radius:100px;background:#3D2C33;box-shadow:0 8px 28px rgba(0,0,0,.35)}
 #fsw button{border:0;border-radius:100px;padding:11px 15px;background:none;color:#fff;font:700 14px system-ui!important;cursor:pointer;white-space:nowrap}
 #fsw button.on{background:#E07A6B}
