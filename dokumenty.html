@@ -212,13 +212,13 @@ const px = (() => {
   fbq('set', 'autoConfig', false, '2254270628827616'); fbq('init', '2254270628827616'); fbq('track', 'PageView');
   return name => { try { fbq('track', name); } catch {} };
 })();
-let form = {name:'', contact:'', messenger:'telegram', born:true, birth:'', country:'', consent:false};
+let form = {name:'', contact:'', born:true, birth:'', country:'', consent:false};
 const ERR = {
   bad_link:'Посилання недійсне або неповне. Напишіть у підтримку внизу, і ми дамо нове.',
   link_expired:'Термін дії посилання минув. Напишіть у підтримку внизу, і ми дамо нове.',
   no_consent:'Поставте, будь ласка, позначку про згоду. Без неї ми не маємо права дивитись документи.',
   bad_birth:'Перевірте, будь ласка, дату народження малюка.', bad_country:'Напишіть, будь ласка, де народився малюк.',
-  bad_name:'Напишіть, будь ласка, ваше ім\'я.', bad_contact:'Напишіть, будь ласка, номер з кодом країни, як-от +49… Для Telegram підійде і нік, як-от @olena.',
+  bad_name:'Напишіть, будь ласка, з чийого рахунку оплатили. Так ми знайдемо платіж.', bad_contact:'Напишіть, будь ласка, номер з кодом країни, як-от +49…',
   bad_type:'Такий файл не відкриється. Надішліть, будь ласка, фото або PDF.', too_big:'Файл завеликий. Спробуйте фото замість PDF або напишіть у підтримку.',
   too_many_files:'Файлів уже дуже багато. Решту напишіть у підтримку.', upload_failed:'Файл не завантажився. Перевірте інтернет і спробуйте ще раз.',
   too_many:'Забагато спроб. Спробуйте трохи пізніше або напишіть у підтримку.', network:'Немає зв\'язку. Перевірте інтернет і спробуйте ще раз.',
@@ -296,16 +296,13 @@ function aboutHtml() {
       <label class="f">Дата народження малюка<input id="birth" type="date" min="2020-01-01" max="${today}" value="${esc(form.birth)}"></label>
       <label class="f">У якій країні народився<input id="country" maxlength="60" list="lands" autocomplete="off" value="${esc(form.country)}"></label>
       <datalist id="lands">${['Україна','Польща','Німеччина','Чехія','Італія','Іспанія','Португалія','Франція','Нідерланди','Бельгія','Австрія','Ірландія','Велика Британія','Словаччина','Румунія','Канада','США'].map(c => `<option value="${c}">`).join('')}</datalist></div>`;
-  const MS = [['telegram','Telegram','Номер або нік у Telegram','+49… або @нік'],['whatsapp','WhatsApp','Номер у WhatsApp','+49…'],['viber','Viber','Номер у Viber','+49…']], m = MS.find(x => x[0] === form.messenger);
   return `${stepsHtml(0)}<h1>${isNew ? 'Виплати на дитину з України. Перевіримо документи безкоштовно' : 'Надішліть документи, ми безкоштовно подивимось'}</h1>
   ${isNew ? '<div class="sums"><div><b>50 000 грн</b>при народженні</div><div><b>до 84 000</b>до року, по 7&nbsp;000 на місяць</div><div><b>8 451</b>Пакунок малюка</div></div>' : ''}
   <p class="lead">Завантажуєте свідоцтво і одразу бачите, на що можна подавати. Якщо все є, оформлюєте одразу тут. Їхати в Україну не треба.</p>
   <form id="about" novalidate><div class="card">
     ${bornBlock}
-    ${isNew ? `<label class="f">Як вас звати<input id="name" autocomplete="name" maxlength="120" value="${esc(form.name)}"></label>
-    <p class="cap" id="mcap">Як з вами зв'язатись, якщо буде щось важливе</p>
-    <div class="pick three" role="radiogroup" aria-labelledby="mcap">${MS.map(x => `<label class="pickb${x[0] === form.messenger ? ' on' : ''}"><input type="radio" name="messenger" value="${x[0]}"${x[0] === form.messenger ? ' checked' : ''}>${x[1]}</label>`).join('')}</div>
-    <label class="f"><span id="clabel">${m[2]}</span><input id="contact" maxlength="60" autocomplete="tel" placeholder="${m[3]}" value="${esc(form.contact)}"></label>` : ''}
+    ${isNew ? `<label class="f">Ваш телефон<input id="contact" type="tel" inputmode="tel" maxlength="60" autocomplete="tel" placeholder="+49…" value="${esc(form.contact)}"></label>
+    <p class="help">Напишемо лише тоді, коли щось важливе у вашій справі.</p>` : ''}
     <label class="agree"><input type="checkbox" id="consent"${form.consent ? ' checked' : ''}><span>Погоджуюсь на <a href="/umovy#zgoda" target="_blank" rel="noopener">обробку моїх даних і даних дитини</a>.</span></label>
     ${note ? `<div class="warn" role="alert" style="margin:14px 0 0">${esc(note)}</div>` : ''}
     <button class="btn"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : 'Далі, до документів'}</button>
@@ -437,8 +434,8 @@ function stateHtml(f) {
     <div class="card"><h2 style="margin-bottom:12px">Про що домовляємось</h2><ul class="oks"><li>Юрист готує заяви. Підписуєте і подаєте їх ви, він поруч онлайн.</li>${f.auto ? '<li>Документи зараз перевірила програма. Перед заявою їх подивиться юрист. Якщо він скаже, що подавати не можна, повернемо всі гроші.</li>' : ''}${(o.extra || []).map(x => `<li class="q">${esc(x)}</li>`).join('')}<li class="q">7 000 на місяць і Пакунок приходять на окремий рахунок: ними платять за дитячі товари в Україні, готівкою не зняти.</li><li>Протягом 14 днів можна відмовитись. Якщо ще не почали готувати заяви, повертаємо 100%.</li><li class="q">Рішення ухвалює Пенсійний фонд, гарантувати його не може ніхто. По Пакунку для сімей за кордоном є ризик відмови.</li></ul>
       <label class="agree" style="margin-top:16px"><input type="checkbox" id="agreed"${agreed ? ' checked' : ''}><span>Погоджуюсь з <a href="/umovy#oferta" target="_blank" rel="noopener">договором</a>.</span></label>${warn}
       <button class="btn" id="pay">Оплатити ${uah(pack)} грн</button>
-      <p class="fine" style="text-align:center">Відкриється оплата через ваш український банк. У призначенні платежу допишіть своє прізвище.</p>
-      ${opened ? `<button class="btn dark" id="paid"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : 'Я оплатила'}</button>` : ''}
+      <p class="fine" style="text-align:center">Відкриється сторінка з реквізитами, сума вже вписана. Оплачуєте у своєму українському банку, потім повертаєтесь сюди.</p>
+      ${opened ? `<label class="f">Прізвище та ім'я, з чийого рахунку оплатили<input id="payer" maxlength="120" autocomplete="name" value="${esc(form.name)}"></label><button class="btn dark" id="paid"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : 'Я оплатила'}</button>` : ''}
       <button class="linkbtn" data-help>Немає українського банку?</button></div>`;
   if (f.state === 'claimed') return `${stepsHtml(3)}<h1>Чекаємо на гроші</h1>${bar}<div class="card"><p class="lead" style="margin:0"><b>${esc(f.claimed)}</b><br>Щойно побачимо оплату, тут відкриється вибір часу. Сторінку можна закрити і зайти пізніше.</p></div>${helpBtn('Щось пішло не так')}`;
   if (f.state === 'book') return `${stepsHtml(3)}<h1>Оплату отримали. Оберіть час</h1>${bar}<p class="lead">Юрист буде з вами онлайн і допоможе подати заяви.</p>${f.book ? `<a class="btn" href="${esc(f.book)}">Обрати час зустрічі</a>` : '<div class="warn">Вибір часу ще готуємо. Зайдіть, будь ласка, трохи пізніше або напишіть у підтримку.</div>'}${helpBtn('Немає зручного часу')}`;
@@ -468,23 +465,23 @@ function helpHtml() {
   return `<div class="in"><div class="hd"><h2 id="helpt">Підтримка</h2><button type="button" id="hx" aria-label="Закрити">×</button></div>
     ${chat.length ? `<div aria-live="polite">${chat.map(m => `<div class="msg${m.me ? ' me' : ''}">${esc(m.text)}</div>`).join('')}</div>${chat[chat.length - 1].me ? '<p class="muted">Питання отримали. Відповідь з\'явиться тут, на цій сторінці.</p>' : ''}` : FAQ.map(x => `<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}
     <h3>${chat.length ? 'Написати ще' : 'Не знайшли відповідь? Напишіть нам'}</h3><form id="askf" novalidate>
-    ${who ? `<label class="f">Як вас звати<input id="hname" maxlength="120" autocomplete="name" value="${esc(form.name)}"></label><label class="f">Телефон з кодом країни або нік у Telegram<input id="hcontact" maxlength="60" value="${esc(form.contact)}"></label>` : ''}
+    ${who ? `<label class="f">Ваш телефон<input id="hcontact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+49…" maxlength="60" value="${esc(form.contact)}"></label>` : ''}
     <label class="f">Ваше питання<textarea id="htext" maxlength="1500">${esc(helpText)}</textarea></label>
     ${who ? `<label class="agree"><input type="checkbox" id="hok"${form.consent ? ' checked' : ''}><span>Погоджуюсь на <a href="/umovy#zgoda" target="_blank" rel="noopener">обробку моїх даних</a>.</span></label>` : ''}
     ${helpNote ? `<div class="warn" role="alert" style="margin:14px 0 0">${esc(helpNote)}</div>` : ''}
     <button class="btn"${helpBusy ? ' disabled' : ''}>${helpBusy ? 'Надсилаємо…' : 'Надіслати'}</button></form>
     ${chat.length ? `<h3>Часті питання</h3>${FAQ.map(x => `<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}` : ''}</div>`;
 }
-function keepHelp() { if ($('htext')) helpText = $('htext').value; if ($('hname')) { form.name = $('hname').value.trim(); form.contact = $('hcontact').value.trim(); form.consent = $('hok').checked; } }
+function keepHelp() { if ($('htext')) helpText = $('htext').value; if ($('hcontact')) { form.contact = $('hcontact').value.trim(); form.consent = $('hok').checked; } }
 function drawHelp() {
   helpBox.innerHTML = helpHtml(); seen.set(lastOurs()); dot();
   $('hx').onclick = () => helpBox.close();
   $('askf').onsubmit = async e => {
     e.preventDefault(); if (helpBusy) return; keepHelp();
-    const who = !token && !demoOn, bad = who && form.name.length < 2 ? 'bad_name' : who && form.contact.length < 5 ? 'bad_contact' : !helpText.trim() ? 'no_text' : who && !form.consent ? 'no_consent' : '';
+    const who = !token && !demoOn, bad = who && form.contact.length < 5 ? 'bad_contact' : !helpText.trim() ? 'no_text' : who && !form.consent ? 'no_consent' : '';
     if (bad) { helpNote = err(bad); return drawHelp(); }
     helpBusy = true; helpNote = ''; drawHelp();
-    const x = await call({op:'ask', text:helpText.trim(), ...(who ? {name:form.name, contact:form.contact, messenger:/^(@|https?:|t\.me)/.test(form.contact) ? 'telegram' : '', consent:true, source} : {})});
+    const x = await call({op:'ask', text:helpText.trim(), ...(who ? {contact:form.contact, consent:true, source} : {})});
     helpBusy = false;
     if (x.error) helpNote = err(x.error);
     else { helpText = ''; if (x.t && x.t !== token) { token = x.t; store.set(token); } view = {...view, chat:x.chat, ...(view.step === 'about' ? {about:x.about || view.about} : {})}; if (view.step === 'about') { grabSafe(); render(); } }
@@ -635,20 +632,20 @@ function render() {
   if (typing && $('comment')) { $('comment').focus(); $('comment').setSelectionRange(comment.length, comment.length); }
   bind(); dot();
 }
-function grab() { for (const k of ['name','contact','birth','country']) if ($(k)) form[k] = $(k).value.trim(); form.consent = $('consent').checked; }
+function grab() { for (const k of ['contact','birth','country']) if ($(k)) form[k] = $(k).value.trim(); form.consent = $('consent').checked; }
 function bind() {
   app.querySelectorAll('[name=born]').forEach(r => r.onchange = () => { form.born = r.value === '1'; $('bornf').hidden = !form.born; app.querySelectorAll('.pickb').forEach(l => l.classList.toggle('on', l.querySelector('input').checked)); });
-  app.querySelectorAll('[name=messenger]').forEach(r => r.onchange = () => { grab(); form.messenger = r.value; note = ''; render(); app.querySelector(`[name=messenger][value=${r.value}]`).focus({preventScroll:true}); });
   app.querySelectorAll('[name=pack]').forEach(r => r.onchange = () => { pack = r.value; render(); app.querySelector(`[name=pack][value="${pack}"]`).focus({preventScroll:true}); });
   if ($('addx')) $('addx').onclick = () => { open.add('extract'); view.step = 'docs'; render(); $('s-extract').scrollIntoView({block:'center'}); };
   if ($('go')) $('go').onclick = async () => { if (busy) return; busy = true; note = ''; render(); const r = await call({op:'want', service:pack}); busy = false; if (r.error) note = err(r.error); else view = r; render(); if (demoOn) demoNext(); };
   if ($('agreed')) $('agreed').onchange = () => { agreed = $('agreed').checked; };
+  if ($('payer')) $('payer').oninput = () => { form.name = $('payer').value; };
   if ($('pay')) $('pay').onclick = () => {
     if (!agreed) { note = err('no_offer'); render(); $('agreed').focus(); return; }
     const x = view.flow.pay.find(y => String(y.price) === pack); note = ''; opened = true;
-    if (x && x.url) window.open(x.url, '_blank', 'noopener'); render(); $('paid').scrollIntoView({block:'center'});
+    if (x && x.url) window.open(x.url, '_blank', 'noopener'); px('InitiateCheckout'); if (!demoOn) call({op:'bank'}); render(); $('paid').scrollIntoView({block:'center'});
   };
-  if ($('paid')) $('paid').onclick = async () => { if (busy) return; busy = true; note = ''; render(); const x = await call({op:'paid', service:pack, agreed}); busy = false; if (x.error) note = err(x.error); else { view = x; window.scrollTo(0, 0); } render(); if (demoOn) demoNext(); };
+  if ($('paid')) $('paid').onclick = async () => { if (busy) return; form.name = $('payer').value.trim(); if (form.name.length < 2) { note = err('bad_name'); render(); $('payer').focus(); return; } busy = true; note = ''; render(); const x = await call({op:'paid', service:pack, agreed, name:form.name}); busy = false; if (x.error) note = err(x.error); else { view = x; window.scrollTo(0, 0); } render(); if (demoOn) demoNext(); };
   app.querySelectorAll('[data-prep]').forEach(b => b.onclick = async () => { if (busy || working) return; const k = b.dataset.prep, was = view.prep, v = (was || {})[k] === b.dataset.v ? '' : b.dataset.v; view.prep = {...was, [k]:v}; render(); const r = await call({op:'prep', what:k, value:v}); if (r.error) { view.prep = was; note = err(r.error); } else if (!queue.length) view = r; render(); });
   app.querySelectorAll('[data-ans]').forEach(b => b.onclick = async () => { if (busy || working) return; busy = true; b.setAttribute('aria-pressed', 'true'); const x = await call({op:'answer', what:b.dataset.ans, value:b.dataset.v}); busy = false; if (x.error) note = err(x.error); else { note = ''; view = {...x, step:'docs'}; } render(); });
   app.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { const z = document.createElement('button'); z.id = 'zoom'; z.setAttribute('aria-label', 'Закрити перегляд'); z.innerHTML = `<img src="${thumbs[b.dataset.zoom]}" alt="Ваш документ">`; z.onclick = () => { z.remove(); b.focus(); }; z.onkeydown = e => { if (e.key === 'Escape') z.click(); }; document.body.append(z); z.focus(); });
@@ -657,10 +654,10 @@ function bind() {
   drawQr();
   if ($('about')) $('about').onsubmit = async e => {
     e.preventDefault(); if (busy) return; grab();
-    const wrong = form.born && !form.birth ? 'bad_birth' : form.born && form.country.length < 2 ? 'bad_country' : !token && form.name.length < 2 ? 'bad_name' : !token && !(form.messenger === 'telegram' && /^(https?:\/\/)?(t\.me\/|@)[A-Za-z][A-Za-z0-9_]{4,31}$/.test(form.contact)) && !/^\s*(\+|00)[\d\s()-]{9,}$|^\s*0[\d\s()-]{9,}$|^\s*380[\d\s()-]{9,}$/.test(form.contact) ? 'bad_contact' : !form.consent ? 'no_consent' : '';
+    const wrong = form.born && !form.birth ? 'bad_birth' : form.born && form.country.length < 2 ? 'bad_country' : !token && !/^\s*(\+|00)[\d\s()-]{9,}$|^\s*0[\d\s()-]{9,}$|^\s*380[\d\s()-]{9,}$/.test(form.contact) ? 'bad_contact' : !form.consent ? 'no_consent' : '';
     if (wrong) { note = err(wrong); return render(); }
     busy = true; note = ''; render();
-    const r = await call({op:'start', name:form.name, contact:form.contact, messenger:form.messenger, birth:form.born ? form.birth : '', pregnant:!form.born, country:form.born ? form.country : '', consent:true, source});
+    const r = await call({op:'start', contact:form.contact, birth:form.born ? form.birth : '', pregnant:!form.born, country:form.born ? form.country : '', consent:true, source});
     busy = false;
     if (r.error) note = err(r.error); else { px('Lead'); apply(r); window.scrollTo(0, 0); }
     render();
