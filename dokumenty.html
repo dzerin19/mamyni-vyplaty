@@ -201,10 +201,12 @@ header{position:relative}
 .big [data-born]{justify-content:space-between}.big [data-born]::after{content:'→';font:700 22px/1 system-ui}.big [data-born="1"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .asks{margin-top:44px}.asks h2{font-size:16px;color:var(--muted);margin-bottom:4px}.asks .fold{background:none;border:0;border-radius:0;margin:0;box-shadow:none;border-top:1px solid #EAD5CC}.asks .fold summary{padding:0;font-weight:400;min-height:54px}.asks .fold>div{padding-left:0;padding-right:0}
 .big button:focus-visible,.back:focus-visible,.list button:focus-visible{outline:3px solid #8DB4FF;outline-offset:2px}
-.big.three{grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0}.big.three button{justify-content:center;text-align:center;padding:10px 4px;min-height:58px;font-size:15px;border-radius:18px;text-transform:capitalize}
-.yr{font-size:16px;color:var(--muted);margin:20px 0 0}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}.cal i{font-style:normal;font-size:13px;text-align:center;color:var(--muted);padding-bottom:4px}
-.cal button{min-height:48px;padding:0;border:1.5px solid #F3C3B1;border-radius:14px;background:#FFE1D2;color:var(--ink);font:700 17px 'e-Ukraine',system-ui,sans-serif;cursor:pointer}.cal button[aria-pressed=true]{background:var(--accent-d);border-color:var(--accent-d);color:#fff}.cal button:disabled{background:none;border-color:transparent;color:#C9BBB6;cursor:default}.cal button:focus-visible{outline:3px solid #8DB4FF;outline-offset:2px}
+.wh{position:relative;display:grid;grid-template-columns:.8fr 1.5fr 1fr;background:#fff;border:1px solid var(--line);border-radius:26px;padding:0 10px;height:250px;overflow:hidden;margin:20px 0 0}
+.wh::before{content:'';position:absolute;left:10px;right:10px;top:99px;height:50px;border-radius:16px;background:#FFE1D2}
+.w{position:relative;height:248px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:99px 0;overscroll-behavior:contain;touch-action:pan-y;-webkit-mask:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask:linear-gradient(transparent,#000 35%,#000 65%,transparent)}.w::-webkit-scrollbar{display:none}
+.w div{height:50px;line-height:50px;text-align:center;font-size:19px;font-weight:700;scroll-snap-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}.w:focus-visible{outline:3px solid #8DB4FF;outline-offset:-3px;border-radius:16px}
+.picked{min-height:26px;margin:16px 0;text-align:center;font-size:17px;font-weight:700;color:#2F7D5B}.picked.er{color:var(--accent-d)}
+#dnext:disabled{opacity:1;background:#F0CFC4;color:#7A5A54;box-shadow:none;cursor:default}
 .list{list-style:none;margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:6px 20px}
 .list li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;min-height:66px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;font-weight:700;line-height:1.3}
 .list li:first-child{border-top:0}.list small{display:block;font-size:14px;font-weight:400;color:#6B5A60;margin-top:2px}
@@ -323,7 +325,7 @@ function saveDraft() {
 addEventListener('pagehide', saveDraft); document.addEventListener('visibilitychange', () => { if (document.hidden) saveDraft(); });
 async function load() {
   const d = memo.get('mv-draft'), b = q.get('b');
-  if (!token && d && Date.now() - d.at < 7200000 && (!b || (b === '1') === d.form.born)) { Object.assign(form, d.form); start = d.start; when = d.when; otherLand = d.otherLand; }
+  if (!token && d && Date.now() - d.at < 7200000 && (!b || (b === '1') === d.form.born)) { Object.assign(form, d.form); start = d.start === 'day' ? 'date' : d.start; when = d.when; otherLand = d.otherLand; }
   const p = memo.get('mv-pay'); if (p && token && p.t === token.slice(-8)) ({pack, agreed, opened, sure, payAt = 0} = p);
   if (demoOn && q.get('all') === '1') {
     try { localStorage.removeItem('mv-booking-demo'); } catch {}
@@ -354,7 +356,8 @@ const stepsHtml = n => `<ol class="steps" aria-label="Кроки">${['Про в�
 let start = q.get('b') === '1' ? 'date' : q.get('b') === '0' ? 'sum' : 'born';
 if (q.get('b') === '0') form.born = false;
 const LANDS = ['Польща','Німеччина','Чехія','Італія','Іспанія','Україна'], MONTHS = ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
-let otherLand = false, older = false, when = {d:'', m:'', y:''};
+const MONTHS_OF = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+let otherLand = false, when = {d:'', m:'', y:''};
 const two = n => String(n).padStart(2, '0');
 const back = to => `<button type="button" class="back" data-back="${to}">← Назад</button>`;
 /** Попередня сума з дати народження і того, що вона вже отримала. Остаточно рахує сервер за документами. */
@@ -395,20 +398,14 @@ function aboutHtml() {
     <details class="fold"><summary>Чи безпечно надсилати документи?</summary><div><ul class="oks"><li>Їх бачать лише ті, хто веде вашу справу.</li><li>Паролів, кодів банку і ключа підпису не просимо ніколи. Заяви підписуєте тільки ви.</li><li>Працюємо за <a href="/umovy#oferta" target="_blank" rel="noopener">публічним договором</a> з реквізитами і правилами повернення коштів.</li></ul></div></details>
     <p class="fine" style="text-align:center">Суми на 2026 рік. Рішення про виплату ухвалює Пенсійний фонд України.</p></div>` : ''}`;
   if (form.birth && !when.y) { const [a, b, c] = form.birth.split('-'); when = {d:c, m:b, y:a}; }
-  // Дата двома натисканнями: місяць, потім день у календарі.
+  // Барабан: день, місяць і рік на одному екрані.
   if (start === 'date') {
-    const y = +today.slice(0, 4), m = +today.slice(5, 7), years = older ? [y, y - 1, y - 2] : m < 12 ? [y, y - 1] : [y];
-    const list = n => MONTHS.map((x, i) => [i + 1, x]).filter(x => n < y ? older || x[0] >= m : x[0] <= m);
-    return `${stepsHtml(0)}${back('born')}<h1>Коли народився малюк?</h1><p class="lead">Оберіть місяць.</p>
-    ${years.map(n => `<h2 class="yr">${n}</h2><div class="big three">${list(n).map(x => `<button type="button" data-month="${n}-${two(x[0])}" aria-pressed="${when.y === String(n) && when.m === two(x[0])}">${x[1]}</button>`).join('')}</div>`).join('')}
-    ${older ? '' : '<button type="button" class="linkbtn" id="older">Народився раніше</button>'}`;
+    const y = +today.slice(0, 4), col = (k, name, xs) => `<div class="w" tabindex="0" role="listbox" data-w="${k}" aria-label="${name}">${xs.map(x => `<div role="option">${x}</div>`).join('')}</div>`;
+    return `${stepsHtml(0)}${back('born')}<h1>Коли народився малюк?</h1>
+    <div class="wh">${col('d', 'День', Array.from({length:31}, (_, k) => k + 1))}${col('m', 'Місяць', MONTHS_OF)}${col('y', 'Рік', [y - 2, y - 1, y])}</div>
+    <p class="picked" id="picked" role="status"></p><button type="button" class="btn" id="dnext" disabled>Далі</button>`;
   }
-  if (start === 'day') {
-    const first = (new Date(`${when.y}-${when.m}-01T12:00:00Z`).getUTCDay() + 6) % 7, days = new Date(Date.UTC(+when.y, +when.m, 0)).getUTCDate();
-    return `${stepsHtml(0)}${back('date')}<h1>Якого числа?</h1><p class="lead" style="text-transform:capitalize">${MONTHS[+when.m - 1]} ${when.y}</p>
-    <div class="cal"><i>Пн</i><i>Вт</i><i>Ср</i><i>Чт</i><i>Пт</i><i>Сб</i><i>Нд</i>${Array.from({length:days}, (_, k) => { const d = two(k + 1), x = `${when.y}-${when.m}-${d}`; return `<button type="button" data-day="${d}"${k ? '' : ` style="grid-column:${first + 1}"`} aria-label="${k + 1}, ${MONTHS[+when.m - 1]}" aria-pressed="${form.birth === x}"${x > today ? ' disabled' : ''}>${k + 1}</button>`; }).join('')}</div>`;
-  }
-  if (start === 'country') return `${stepsHtml(0)}${back('day')}<h1>У якій країні народився малюк?</h1>
+  if (start === 'country') return `${stepsHtml(0)}${back('date')}<h1>У якій країні народився малюк?</h1>
     <div class="big two">${LANDS.map(x => `<button type="button" data-land="${x}" aria-pressed="${form.country === x}">${x}</button>`).join('')}</div>
     ${otherLand ? `<label class="f" style="margin-top:14px">Напишіть країну<input id="country" maxlength="60" autocomplete="off" value="${esc(LANDS.includes(form.country) ? '' : form.country)}"></label>${warnHtml()}<button type="button" class="btn" id="lnext">Далі</button>` : '<div class="big" style="margin-top:10px"><button type="button" data-land="" style="justify-content:center">Інша країна</button></div>'}`;
   if (start === 'count') return countHtml();
@@ -832,12 +829,27 @@ function render() {
   bind(); dot();
 }
 function grab() { if ($('contact')) form.contact = $('contact').value.trim(); if ($('consent')) form.consent = $('consent').checked; }
+// Барабан дати. «Далі» оживає, коли мама справді покрутила: випадкову дату не беремо.
+function wheels() {
+  const w = [...app.querySelectorAll('[data-w]')]; if (!w.length) return;
+  const H = 50, y0 = +today.slice(0, 4) - 2, at0 = when.y ? [+when.d - 1, +when.m - 1, +when.y - y0] : [+today.slice(8) - 1, +today.slice(5, 7) - 1, 2];
+  const pos = x => Math.max(0, Math.min(x.children.length - 1, Math.round(x.scrollTop / H)));
+  let on = Boolean(when.y), ready = false, stop = 0;
+  const show = () => {
+    const [d, m, y] = [pos(w[0]) + 1, pos(w[1]), pos(w[2]) + y0], last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), day = Math.min(d, last), x = `${y}-${two(m + 1)}-${two(day)}`, ok = x <= today;
+    w.forEach((c, k) => [...c.children].forEach((e, i) => e.setAttribute('aria-selected', i === [d - 1, m, y - y0][k])));
+    $('picked').className = 'picked' + (on && !ok ? ' er' : ''); $('picked').textContent = !on ? 'Прокрутіть до дати малюка' : ok ? `${day} ${MONTHS_OF[m]} ${y}` : 'Ця дата ще не настала';
+    $('dnext').disabled = !on || !ok; if (on) when = {d:two(day), m:two(m + 1), y:String(y)};
+    clearTimeout(stop); if (d > last) stop = setTimeout(() => w[0].scrollTo({top:(last - 1) * H, behavior:'smooth'}), 180);
+  };
+  w.forEach((c, k) => { c.scrollTop = at0[k] * H; c.onscroll = () => { if (!ready) return; on = true; show(); }; [...c.children].forEach((e, i) => e.onclick = () => { on = true; c.scrollTo({top:i * H, behavior:'smooth'}); show(); }); });
+  show(); setTimeout(() => { ready = true; }, 250);
+  $('dnext').onclick = () => { form.birth = `${when.y}-${when.m}-${when.d}`; start = 'country'; render(); window.scrollTo(0, 0); };
+}
 function bind() {
   app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { const x = b.dataset.back; if (view.step === 'about') { grabSafe(); start = x; note = ''; render(); window.scrollTo(0, 0); } else go(x); });
   app.querySelectorAll('[data-born]').forEach(b => b.onclick = () => { form.born = b.dataset.born === '1'; start = form.born ? 'date' : 'sum'; note = ''; render(); window.scrollTo(0, 0); });
-  app.querySelectorAll('[data-month]').forEach(b => b.onclick = () => { const [y, m] = b.dataset.month.split('-'); when = {d:'', m, y}; start = 'day'; render(); window.scrollTo(0, 0); });
-  app.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { when.d = b.dataset.day; form.birth = `${when.y}-${when.m}-${when.d}`; start = 'country'; render(); window.scrollTo(0, 0); });
-  if ($('older')) $('older').onclick = () => { older = true; render(); };
+  wheels();
   app.querySelectorAll('[data-land]').forEach(b => b.onclick = () => { note = ''; if (!b.dataset.land) { otherLand = true; render(); $('country').focus(); return; } otherLand = false; form.country = b.dataset.land; count(); });
   if ($('lnext')) $('lnext').onclick = () => { form.country = $('country').value.trim(); if (form.country.length < 2) { note = err('bad_country'); return render(); } note = ''; count(); };
   if ($('next')) $('next').onclick = next;
