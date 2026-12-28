@@ -289,7 +289,7 @@ function aboutHtml() {
     <li>${ico('<rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 018 0V10"/>')}<div><b>Паролі й коди не питаємо</b>Ні ключа підпису, ні кодів банку. Заяви підписуєте тільки ви.</div></li>
     <li>${ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}<div><b>Спершу перевірка, потім оплата</b>Подивитись документи нічого не коштує.</div></li>
     <li>${ico('<path d="M7 3.5h7l4 4V20a.5.5 0 01-.5.5h-10.500A.5.5 0 016.500 20V4a.5.5 0 01.5-.5z"/><path d="M9.500 12h6M9.500 15.500h6"/>')}<div><b>Усе за договором</b><a href="/umovy#oferta" target="_blank" rel="noopener">Публічна оферта</a> з реквізитами, цінами і правилами повернення коштів.</div></li></ul></div>
-  <div class="card"><h2 style="margin-bottom:16px">Як це відбувається</h2><ol class="way"><li>Завантажуєте свідоцтво і бачите, на що можна подавати.</li><li>Юрист перевіряє документи, ви підписуєте договір і оплачуєте.</li><li>Обираєте час і подаєте заяви разом з юристом онлайн. Потрібні комп'ютер з інтернетом і електронний підпис, наприклад Дія.Підпис. Немає підпису, допоможемо зробити.</li></ol></div>
+  <div class="card"><h2 style="margin-bottom:16px">Як це відбувається</h2><ol class="way"><li>Завантажуєте свідоцтво і бачите, на що можна подавати.</li><li>Юрист перевіряє документи, ви підписуєте договір і оплачуєте.</li><li>Обираєте час і подаєте заяви разом з юристом онлайн. Потрібен електронний підпис, наприклад Дія.Підпис. Немає підпису, допоможемо зробити.</li></ol></div>
   <div class="card"><h2 style="margin-bottom:8px">Скільки коштує</h2>
     <div class="price"><span>Перевірка документів</span><b>0 грн</b></div>
     <div class="price"><span>Допомога при народженні, 50 000 грн</span><b>6 000 грн</b></div>
@@ -316,12 +316,11 @@ async function drawQr() {
   if (!window.qrcode || !$('qr')) return void (box.textContent = 'Не вдалося показати код. Скопіюйте посилання внизу сторінки.');
   const c = qrcode(0, 'M'); c.addData(demoOn ? location.href : myLink()); c.make(); $('qr').innerHTML = c.createSvgTag({cellSize:4, margin:8, scalable:true});
 }
-const PREP = {sign:[['diia','Дія.Підпис'],['key','Файл КЕП'],['none','Ще не маю']], pc:[['yes','Є'],['no','Немає']]};
+const PREP = {sign:[['diia','Дія.Підпис'],['key','Файл КЕП'],['none','Ще не маю']]};
 function prepHtml() {
   const p = view.prep || {}, row = k => `<div class="lat">${PREP[k].map(x => `<button data-prep="${k}" data-v="${x[0]}" aria-pressed="${p[k] === x[0]}">${x[1]}</button>`).join('')}</div>`;
   return `<section class="card"><h2>Для подачі заяв</h2><p class="muted">Знадобиться на зустрічі з юристом. На результат зараз не впливає.</p>
-    <p class="cap" style="margin:16px 0 0">Електронний підпис</p>${row('sign')}${p.sign === 'none' ? '<p class="help">Допоможемо зробити. Найпростіше в застосунку Дія або monobank.</p>' : ''}
-    <p class="cap" style="margin:16px 0 0">Комп\'ютер з інтернетом</p>${row('pc')}${p.pc === 'no' ? '<p class="help">Він потрібен на одну зустріч, можна позичити в рідних чи друзів.</p>' : ''}</section>`;
+    <p class="cap" style="margin:16px 0 0">Електронний підпис</p>${row('sign')}${p.sign === 'none' ? '<p class="help">Допоможемо зробити. Найпростіше в застосунку Дія або monobank.</p>' : ''}</section>`;
 }
 const STAGES = [[0,'Читаємо документи'],[34,'Звіряємо імена і дати'],[62,'Перевіряємо строки подання'],[84,'Рахуємо суму']];
 let pct = 0;
@@ -412,7 +411,7 @@ function checkoutHtml() {
   if (stage === 'book') return `${stepsHtml(3)}<h1>Оплату отримали. Оберіть час</h1>${demoBar}<p class="lead">Юрист буде з вами онлайн і допоможе подати заяви. Час київський.</p>
     <div class="card">${days().map(d => `<p class="cap">${d}</p><div class="slots">${['10:00','11:00','14:00','16:00'].map(t => `<button data-slot-time="${d}, ${t}" aria-pressed="${slot === `${d}, ${t}`}">${t}</button>`).join('')}</div>`).join('')}<button class="btn" data-stage="end"${slot ? '' : ' disabled'}>${slot ? 'Записатись' : 'Оберіть час'}</button></div>`;
   return `${stepsHtml(3)}<h1>Готово, ви записані</h1>${demoBar}<div class="total"><small>Зустріч з юристом</small><strong style="font-size:clamp(24px,7vw,32px)">${esc(slot)}</strong><span>Посилання на зустріч надішлемо вам у месенджер.</span></div>
-    <div class="card"><h2>Що підготувати</h2><ul class="prep"><li>Комп'ютер з інтернетом</li><li>Ваш електронний підпис (КЕП), підкажемо, як зробити</li><li>Паспорт і код</li></ul></div>${tgBtn}`;
+    <div class="card"><h2>Що підготувати</h2><ul class="prep"><li>Ваш електронний підпис (КЕП), підкажемо, як зробити</li><li>Паспорт і код</li></ul></div>${tgBtn}`;
 }
 
 function enqueue(slot, list) { for (const f of list) queue.push({key:Math.random().toString(36).slice(2), slot, name:f.name || 'фото', file:f, state:'wait'}); render(); work(); }
