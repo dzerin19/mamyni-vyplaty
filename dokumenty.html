@@ -172,6 +172,7 @@ footer button{border:0;background:none;padding:0;font:inherit;color:inherit;text
 
 header{position:relative}
 #helpb{position:absolute;right:16px;top:14px;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 12px;border:1.5px solid var(--line);border-radius:100px;background:#fff;color:var(--ink);font:700 14.5px 'e-Ukraine',system-ui,sans-serif;cursor:pointer}
+@media(max-width:340px){header .logo img{display:none}}
 @media(max-width:385px){#helpb{padding:0 14px}#helpb svg{display:none}}
 /* iPhone: рідне поле дати ширше за картку, а порожнє нічого не показує */
 .f input{min-width:0;max-width:100%}
@@ -199,10 +200,10 @@ header{position:relative}
 .big [data-born]{justify-content:space-between}.big [data-born]::after{content:'→';font:700 22px/1 system-ui}.big [data-born="1"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .asks{margin-top:44px}.asks h2{font-size:16px;color:var(--muted);margin-bottom:4px}.asks .fold{background:none;border:0;border-radius:0;margin:0;box-shadow:none;border-top:1px solid #EAD5CC}.asks .fold summary{padding:0;font-weight:400;min-height:54px}.asks .fold>div{padding-left:0;padding-right:0}
 .big button:focus-visible,.back:focus-visible,.list button:focus-visible{outline:3px solid #8DB4FF;outline-offset:2px}
-.dates{display:grid;grid-template-columns:1fr 1.7fr 1.3fr;gap:8px;margin:20px 0}
-.dates label{font-size:14px;font-weight:700;color:#5E4C52;min-width:0}
-.dates select{display:block;width:100%;min-height:58px;margin-top:6px;padding:0 10px 0 14px;border:1.5px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:700 16px 'e-Ukraine',system-ui,sans-serif}
-.dates select:focus-visible{outline:3px solid #8DB4FF;outline-offset:2px}
+.big.three{grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0}.big.three button{justify-content:center;text-align:center;padding:10px 4px;min-height:58px;font-size:15px;border-radius:18px;text-transform:capitalize}
+.yr{font-size:16px;color:var(--muted);margin:20px 0 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}.cal i{font-style:normal;font-size:13px;text-align:center;color:var(--muted);padding-bottom:4px}
+.cal button{min-height:48px;padding:0;border:1.5px solid #F3C3B1;border-radius:14px;background:#FFE1D2;color:var(--ink);font:700 17px 'e-Ukraine',system-ui,sans-serif;cursor:pointer}.cal button[aria-pressed=true]{background:var(--accent-d);border-color:var(--accent-d);color:#fff}.cal button:disabled{background:none;border-color:transparent;color:#C9BBB6;cursor:default}.cal button:focus-visible{outline:3px solid #8DB4FF;outline-offset:2px}
 .list{list-style:none;margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:6px 20px}
 .list li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;min-height:66px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;font-weight:700;line-height:1.3}
 .list li:first-child{border-top:0}.list small{display:block;font-size:14px;font-weight:400;color:#6B5A60;margin-top:2px}
@@ -343,7 +344,8 @@ const stepsHtml = n => `<ol class="steps" aria-label="Кроки">${['Про в�
 let start = q.get('b') === '1' ? 'date' : q.get('b') === '0' ? 'sum' : 'born';
 if (q.get('b') === '0') form.born = false;
 const LANDS = ['Польща','Німеччина','Чехія','Італія','Іспанія','Україна'], MONTHS = ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
-let otherLand = false, when = {d:'', m:'', y:''};
+let otherLand = false, older = false, when = {d:'', m:'', y:''};
+const two = n => String(n).padStart(2, '0');
 const back = to => `<button type="button" class="back" data-back="${to}">← Назад</button>`;
 /** Попередня сума з дати народження і того, що вона вже отримала. Остаточно рахує сервер за документами. */
 function guess(birth, got = []) {
@@ -382,12 +384,21 @@ function aboutHtml() {
     <details class="fold"><summary>Як це відбувається?</summary><div><ol class="way"><li>Відповідаєте на кілька питань і бачите суму.</li><li>Скануєте документи телефоном, програма одразу каже, чи все добре.</li><li>Якщо все є, оплачуєте і обираєте час із юристом.</li><li>Подаєте заяви онлайн разом з юристом.</li></ol></div></details>
     <details class="fold"><summary>Чи безпечно надсилати документи?</summary><div><ul class="oks"><li>Їх бачать лише ті, хто веде вашу справу.</li><li>Паролів, кодів банку і ключа підпису не просимо ніколи. Заяви підписуєте тільки ви.</li><li>Працюємо за <a href="/umovy#oferta" target="_blank" rel="noopener">публічним договором</a> з реквізитами і правилами повернення коштів.</li></ul></div></details>
     <p class="fine" style="text-align:center">Суми на 2026 рік. Рішення про виплату ухвалює Пенсійний фонд України.</p></div>` : ''}`;
-  if (start === 'date') { const y = +today.slice(0, 4), opts = (xs, v) => `<option value=""${v ? '' : ' selected'} disabled>—</option>${xs.map(x => `<option value="${x[0]}"${x[0] === v ? ' selected' : ''}>${x[1]}</option>`).join('')}`, two = n => String(n).padStart(2, '0');
-    if (form.birth && !when.y) { const [a, b, c] = form.birth.split('-'); when = {d:c, m:b, y:a}; }
-    return `${stepsHtml(0)}${back('born')}<h1>Коли народився малюк?</h1>
-    <div class="dates"><label>День<select id="bd">${opts(Array.from({length:31}, (_, i) => [two(i + 1), i + 1]), when.d)}</select></label><label>Місяць<select id="bm">${opts(MONTHS.map((x, i) => [two(i + 1), x]), when.m)}</select></label><label>Рік<select id="by">${opts([0, 1, 2, 3].map(i => [String(y - i), y - i]), when.y)}</select></label></div>
-    ${warnHtml()}<button type="button" class="btn" id="dnext">Далі</button>`; }
-  if (start === 'country') return `${stepsHtml(0)}${back('date')}<h1>У якій країні народився малюк?</h1>
+  if (form.birth && !when.y) { const [a, b, c] = form.birth.split('-'); when = {d:c, m:b, y:a}; }
+  // Дата двома натисканнями: місяць, потім день у календарі.
+  if (start === 'date') {
+    const y = +today.slice(0, 4), m = +today.slice(5, 7), years = older ? [y, y - 1, y - 2] : m < 12 ? [y, y - 1] : [y];
+    const list = n => MONTHS.map((x, i) => [i + 1, x]).filter(x => n < y ? older || x[0] >= m : x[0] <= m);
+    return `${stepsHtml(0)}${back('born')}<h1>Коли народився малюк?</h1><p class="lead">Оберіть місяць.</p>
+    ${years.map(n => `<h2 class="yr">${n}</h2><div class="big three">${list(n).map(x => `<button type="button" data-month="${n}-${two(x[0])}" aria-pressed="${when.y === String(n) && when.m === two(x[0])}">${x[1]}</button>`).join('')}</div>`).join('')}
+    ${older ? '' : '<button type="button" class="linkbtn" id="older">Народився раніше</button>'}`;
+  }
+  if (start === 'day') {
+    const first = (new Date(`${when.y}-${when.m}-01T12:00:00Z`).getUTCDay() + 6) % 7, days = new Date(Date.UTC(+when.y, +when.m, 0)).getUTCDate();
+    return `${stepsHtml(0)}${back('date')}<h1>Якого числа?</h1><p class="lead" style="text-transform:capitalize">${MONTHS[+when.m - 1]} ${when.y}</p>
+    <div class="cal"><i>Пн</i><i>Вт</i><i>Ср</i><i>Чт</i><i>Пт</i><i>Сб</i><i>Нд</i>${Array.from({length:days}, (_, k) => { const d = two(k + 1), x = `${when.y}-${when.m}-${d}`; return `<button type="button" data-day="${d}"${k ? '' : ` style="grid-column:${first + 1}"`} aria-label="${k + 1}, ${MONTHS[+when.m - 1]}" aria-pressed="${form.birth === x}"${x > today ? ' disabled' : ''}>${k + 1}</button>`; }).join('')}</div>`;
+  }
+  if (start === 'country') return `${stepsHtml(0)}${back('day')}<h1>У якій країні народився малюк?</h1>
     <div class="big two">${LANDS.map(x => `<button type="button" data-land="${x}" aria-pressed="${form.country === x}">${x}</button>`).join('')}</div>
     ${otherLand ? `<label class="f" style="margin-top:14px">Напишіть країну<input id="country" maxlength="60" autocomplete="off" value="${esc(LANDS.includes(form.country) ? '' : form.country)}"></label>${warnHtml()}<button type="button" class="btn" id="lnext">Далі</button>` : '<div class="big" style="margin-top:10px"><button type="button" data-land="" style="justify-content:center">Інша країна</button></div>'}`;
   if (start === 'count') return countHtml();
@@ -803,8 +814,9 @@ function grab() { if ($('contact')) form.contact = $('contact').value.trim(); if
 function bind() {
   app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { const x = b.dataset.back; if (view.step === 'about') { grabSafe(); start = x; note = ''; render(); window.scrollTo(0, 0); } else go(x); });
   app.querySelectorAll('[data-born]').forEach(b => b.onclick = () => { form.born = b.dataset.born === '1'; start = form.born ? 'date' : 'sum'; note = ''; render(); window.scrollTo(0, 0); });
-  for (const [k, id] of [['d','bd'],['m','bm'],['y','by']]) if ($(id)) $(id).onchange = () => { when[k] = $(id).value; };
-  if ($('dnext')) $('dnext').onclick = () => { const x = `${when.y}-${when.m}-${when.d}`, t = new Date(x + 'T12:00:00Z'); if (!when.d || !when.m || !when.y) note = 'Оберіть день, місяць і рік.'; else if (Number.isNaN(+t) || t.toISOString().slice(0, 10) !== x || x > today) note = 'Перевірте, будь ласка, дату. Такої ще не було.'; else { form.birth = x; note = ''; start = 'country'; } render(); if (!note) window.scrollTo(0, 0); };
+  app.querySelectorAll('[data-month]').forEach(b => b.onclick = () => { const [y, m] = b.dataset.month.split('-'); when = {d:'', m, y}; start = 'day'; render(); window.scrollTo(0, 0); });
+  app.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { when.d = b.dataset.day; form.birth = `${when.y}-${when.m}-${when.d}`; start = 'country'; render(); window.scrollTo(0, 0); });
+  if ($('older')) $('older').onclick = () => { older = true; render(); };
   app.querySelectorAll('[data-land]').forEach(b => b.onclick = () => { note = ''; if (!b.dataset.land) { otherLand = true; render(); $('country').focus(); return; } otherLand = false; form.country = b.dataset.land; count(); });
   if ($('lnext')) $('lnext').onclick = () => { form.country = $('country').value.trim(); if (form.country.length < 2) { note = err('bad_country'); return render(); } note = ''; count(); };
   if ($('next')) $('next').onclick = next;
