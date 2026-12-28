@@ -107,6 +107,7 @@ a{color:inherit}
 .stagger.on>*:nth-child(2){transition-delay:.1s}.stagger.on>*:nth-child(3){transition-delay:.2s}.stagger.on>*:nth-child(4){transition-delay:.3s}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .photo{border-radius:200px 200px 40px 40px;overflow:hidden;aspect-ratio:4/5;background:#F3DCD3 center/cover}
+.chipped{position:relative;container-type:inline-size}.chip{position:absolute;left:5%;bottom:4.5%;width:46%;min-height:18%;padding:12px 4cqw;display:flex;flex-direction:column;justify-content:center;gap:3px;background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 14px 34px rgba(61,44,51,.22)}.chip b{font-size:clamp(17px,5.2cqw,34px);line-height:1.15;color:var(--accent-d)}.chip span{font-size:clamp(12.5px,3.1cqw,20px);line-height:1.35}
 .steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:34px}
 .step{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px}
 .step i{font-style:normal;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:26px;background:var(--peach);color:var(--accent-d);font-weight:800;font-size:18px}
@@ -265,7 +266,7 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
   <p class="lead reveal">5 коротких питань. Відповіді нікуди не надсилаються.</p>
   <div class="quiz reveal" aria-live="polite"><div class="bar"><i id="bar"></i></div><div id="qbox"></div></div>
  </div>
- <div class="photo reveal" style="background-image:url(media/mama-kitchen.jpg)" role="img" aria-label="Мама сміється з малюком на руках на кухні"></div>
+ <div class="photo reveal chipped" style="background-image:url(media/smile.jpg)" role="img" aria-label="Мама і малюк сміються на кухні"><div class="chip"><b>2 хвилини</b><span>і видно, що вам належить</span></div></div>
 </div></section>
 
 <section class="sec" id="tsiny"><div class="wrap">
