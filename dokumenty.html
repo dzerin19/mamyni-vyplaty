@@ -496,6 +496,7 @@ function openHelp() { grabSafe(); helpNote = ''; drawHelp(); if (!helpBox.open) 
 helpBox.addEventListener('close', () => { keepHelp(); if (view && view.step === 'about') render(); dot(); });
 helpBox.addEventListener('click', e => { if (e.target === helpBox) helpBox.close(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-help]')) openHelp(); });
+const wantHelp = location.hash === '#pidtrymka';
 // Відповідь підтримки, рішення юриста і оплату підтягуємо самі, поки сторінка відкрита.
 setInterval(async () => {
   if (demoOn || !token || !view || document.hidden || busy || working || queue.length || helpBusy || phone) return;
@@ -715,7 +716,7 @@ async function work() {
   working = false; render();
 }
 window.addEventListener('beforeunload', e => { if (working) e.preventDefault(); });
-load();
+load().then(() => { if (wantHelp && view) openHelp(); });
 })();
 </script>
 </body>
