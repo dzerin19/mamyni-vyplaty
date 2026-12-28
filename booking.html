@@ -175,7 +175,7 @@ function fail(code) {
 
 function head() {
   const v = view, initial = (v.lawyer || 'Ю').trim()[0];
-  return `<h1>Оберіть зручний час зустрічі з юристкою</h1>
+  return `<h1>${v.booking && mode !== 'reschedule' ? 'Готово, ви записані' : 'Оберіть зручний час зустрічі з юристкою'}</h1>
   ${v.demo ? '<div class="ok">Демонстрація. Юристка вигадана, нікому нічого не надсилається.</div>' : ''}
   <div class="card"><div class="who"><div class="ava" aria-hidden="true">${esc(initial)}</div><div><b>${esc(v.lawyer)}</b><small>${esc(v.meeting.title)}</small></div></div>
   <p class="desc">${esc(v.meeting.description)}</p>
