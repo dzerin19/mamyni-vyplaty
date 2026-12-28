@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Оплата · Мамині виплати</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFF8F4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/e-ukraine-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#FFF8F4;font-family:'e-Ukraine',system-ui,sans-serif;color:#3D2C33;-webkit-font-smoothing:antialiased;min-height:100svh}
+main{max-width:520px;margin:0 auto;padding:22px 16px 48px}
+.logo{display:block;font-size:18px;font-weight:700;margin-bottom:26px}.logo i{font-style:normal;color:#B9584A}
+h1{font-size:17px;color:#5E4C52;font-weight:400}.sum{display:block;font-size:44px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 20px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;width:100%;border-radius:100px;background:#E07A6B;color:#fff;font:700 18px 'e-Ukraine',system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 24px rgba(224,122,107,.35)}
+.btn:hover{background:#B9584A}.lead{font-size:16px;line-height:1.55;color:#5E4C52;margin:14px 0 24px;text-align:center}
+.card{background:#fff;border:1px solid #F1E1DA;border-radius:28px;padding:22px;margin-bottom:14px}.card h2{font-size:18px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #F1E1DA}.row:first-of-type{border-top:0}
+.row small{display:block;font-size:13.5px;color:#7A6A6F;margin-bottom:3px}.row span{min-width:0;font-size:15.5px;line-height:1.45;overflow-wrap:anywhere}
+.row button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid #F3C3B1;border-radius:100px;background:#FFE1D2;color:#3D2C33;font:700 14px 'e-Ukraine',system-ui,sans-serif;cursor:pointer}
+#qr{display:none;text-align:center}#qr svg{width:240px;height:240px}#qr p{font-size:15.5px;line-height:1.5;color:#5E4C52;margin-top:8px}
+@media(hover:hover) and (pointer:fine){#qr{display:block}#go{display:none}#tip{display:none}}
+.btn:focus-visible,button:focus-visible{outline:3px solid #8DB4FF;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<b class="logo">Мамині <i>виплати</i></b>
+<div id="box"><h1>Відкриваємо оплату…</h1></div>
+</main>
+<script src="/qr.js"></script>
+<script>
+(() => {
+// Отримувач і рахунок лише тут, у коді. З посилання беремо тільки суму і призначення.
+const TO = 'ФОП Дзерин Володимир Володимирович', IBAN = 'UA693220010000026003380000807', CODE = '3785306375';
+const p = new URLSearchParams(location.hash.slice(1)), sum = Number(p.get('s')), box = document.getElementById('box');
+const what = String(p.get('p') || '').replace(/[\r\n<>]+/g, ' ').trim().slice(0, 400);
+if (![1, 2500, 5000, 6000, 11000].includes(sum) || !what.startsWith('Оплата послуг за публічною офертою mamynivyplaty.com.ua')) { box.innerHTML = '<h1>Посилання на оплату неповне. Поверніться на попередню вкладку і натисніть «Оплатити» ще раз.</h1>'; return; }
+// Формат НБУ 002 (постанова № 97): його розуміють застосунки українських банків.
+const data = t => new TextEncoder().encode(['BCD','002','1','UCT','',TO,IBAN,'UAH' + sum + '.00',CODE,'','',t,'',''].join('\n'));
+let text = what, bytes = data(text);
+if (bytes.length > 350) { text = what.replace(/(справа MV-[0-9A-Z]+), .*?, без ПДВ$/, '$1, без ПДВ'); bytes = data(text); }
+const link = 'https://bank.gov.ua/qr/' + btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), money = String(sum).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + ' грн';
+const row = (n, v, c) => `<div class="row"><span><small>${n}</small>${esc(v)}</span><button type="button" data-copy="${esc(c || v)}">Копіювати</button></div>`;
+box.innerHTML = `<h1>До сплати</h1><strong class="sum">${money}</strong>
+<a class="btn" id="go" href="${link}">Відкрити мій банк</a>
+<p class="lead" id="tip">Сума і призначення вже вписані, вам лишиться підтвердити. Після оплати поверніться на попередню вкладку.</p>
+<div class="card" id="qr"><div id="code"></div><p>Наведіть камеру телефону або сканер у застосунку банку. Після оплати поверніться на попередню вкладку.</p></div>
+<div class="card"><h2>Банк не відкрився?</h2><p style="font-size:15.5px;line-height:1.5;color:#5E4C52;margin-bottom:6px">Зробіть переказ за реквізитами. Призначення скопіюйте повністю: за номером справи ми впізнаємо ваш платіж.</p>
+${row('Отримувач', TO)}${row('Рахунок (IBAN)', IBAN)}${row('Код отримувача', CODE)}${row('Сума', money, String(sum))}${row('Призначення', text)}</div>`;
+try { const c = qrcode(0, 'M'); c.addData(link); c.make(); document.getElementById('code').innerHTML = c.createSvgTag({cellSize:4, margin:8, scalable:true}); } catch { document.getElementById('qr').remove(); }
+box.addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return; try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Скопійовано'; setTimeout(() => { b.textContent = 'Копіювати'; }, 2000); } catch { prompt('Скопіюйте', b.dataset.copy); } });
+})();
+</script>
+</body>
+</html>
