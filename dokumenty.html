@@ -164,6 +164,7 @@ header{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px
 footer button{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 footer{padding-bottom:92px}
 #helpb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:100px;background:var(--ink);color:#fff;font:700 15px 'e-Ukraine',system-ui,sans-serif;box-shadow:0 8px 24px rgba(61,44,51,.28);cursor:pointer}
+@media(max-width:560px){#helpb{width:52px;min-height:52px;padding:0;justify-content:center}#helpb span{display:none}}
 #helpb svg{width:22px;height:22px}#helpb i{width:11px;height:11px;border-radius:6px;background:#FF8A73}
 #help{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:88dvh;border-radius:28px 28px 0 0;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
 #help::backdrop{background:rgba(18,12,14,.5)}
@@ -185,7 +186,7 @@ footer{padding-bottom:92px}
   <div class="card"><div class="skel"></div><div class="skel" style="width:70%"></div></div>
 </main>
 <footer>Мамині виплати · <a href="/umovy#oferta" target="_blank" rel="noopener">Публічна оферта і реквізити</a> · <a href="/umovy#privacy" target="_blank" rel="noopener">Політика конфіденційності</a> · <button type="button" data-help>Підтримка</button></footer>
-<button type="button" id="helpb" data-help aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14a1.500 1.500 0 011.500 1.500v9A1.500 1.500 0 0119 17h-7l-4.500 3.500V17H5a1.500 1.500 0 01-1.500-1.500v-9A1.500 1.500 0 015 5z"/></svg>Підтримка<i id="dot" hidden></i></button>
+<button type="button" id="helpb" aria-label="Підтримка" data-help aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14a1.500 1.500 0 011.500 1.500v9A1.500 1.500 0 0119 17h-7l-4.500 3.500V17H5a1.500 1.500 0 01-1.500-1.500v-9A1.500 1.500 0 015 5z"/></svg><span>Підтримка</span><i id="dot" hidden></i></button>
 <dialog id="help" aria-labelledby="helpt"></dialog>
 <script>
 (() => {
@@ -302,7 +303,7 @@ function aboutHtml() {
   <form id="about" novalidate><div class="card">
     ${bornBlock}
     ${isNew ? `<label class="f">Ваш телефон<input id="contact" type="tel" inputmode="tel" maxlength="60" autocomplete="tel" placeholder="+49…" value="${esc(form.contact)}"></label>
-    <p class="help">Напишемо лише тоді, коли щось важливе у вашій справі.</p>` : ''}
+    <p class="help" style="margin-bottom:16px">Напишемо лише тоді, коли щось важливе у вашій справі.</p>` : ''}
     <label class="agree"><input type="checkbox" id="consent"${form.consent ? ' checked' : ''}><span>Погоджуюсь на <a href="/umovy#zgoda" target="_blank" rel="noopener">обробку моїх даних і даних дитини</a>.</span></label>
     ${note ? `<div class="warn" role="alert" style="margin:14px 0 0">${esc(note)}</div>` : ''}
     <button class="btn"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : 'Далі, до документів'}</button>
@@ -435,7 +436,7 @@ function stateHtml(f) {
       <label class="agree" style="margin-top:16px"><input type="checkbox" id="agreed"${agreed ? ' checked' : ''}><span>Погоджуюсь з <a href="/umovy#oferta" target="_blank" rel="noopener">договором</a>.</span></label>${warn}
       <button class="btn" id="pay">Оплатити ${uah(pack)} грн</button>
       <p class="fine" style="text-align:center">Відкриється сторінка з реквізитами, сума вже вписана. Оплачуєте у своєму українському банку, потім повертаєтесь сюди.</p>
-      ${opened ? `<label class="f">Прізвище та ім'я, з чийого рахунку оплатили<input id="payer" maxlength="120" autocomplete="name" value="${esc(form.name)}"></label><button class="btn dark" id="paid"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : 'Я оплатила'}</button>` : ''}
+      ${opened ? `<label class="f" style="margin-top:20px">Прізвище та ім'я, з чийого рахунку оплатили<input id="payer" maxlength="120" autocomplete="name" value="${esc(form.name)}"></label><button class="btn dark" id="paid"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : 'Я оплатила'}</button>` : ''}
       <button class="linkbtn" data-help>Немає українського банку?</button></div>`;
   if (f.state === 'claimed') return `${stepsHtml(3)}<h1>Чекаємо на гроші</h1>${bar}<div class="card"><p class="lead" style="margin:0"><b>${esc(f.claimed)}</b><br>Щойно побачимо оплату, тут відкриється вибір часу. Сторінку можна закрити і зайти пізніше.</p></div>${helpBtn('Щось пішло не так')}`;
   if (f.state === 'book') return `${stepsHtml(3)}<h1>Оплату отримали. Оберіть час</h1>${bar}<p class="lead">Юрист буде з вами онлайн і допоможе подати заяви.</p>${f.book ? `<a class="btn" href="${esc(f.book)}">Обрати час зустрічі</a>` : '<div class="warn">Вибір часу ще готуємо. Зайдіть, будь ласка, трохи пізніше або напишіть у підтримку.</div>'}${helpBtn('Немає зручного часу')}`;
