@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Зустріч з юристкою · Мамині виплати</title>
+<title>Зустріч із юристом · Мамині виплати</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FFF8F4">
@@ -70,7 +70,7 @@ footer{background:var(--blush);color:var(--muted);padding:24px 20px;font-size:13
 <body>
 <header><a class="logo" href="/">Мамині <span>виплати</span></a></header>
 <main id="app" aria-live="polite">
-  <h1>Оберіть зручний час зустрічі з юристкою</h1>
+  <h1>Оберіть зручний час зустрічі з юристом</h1>
   <div class="card"><div class="skel"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:40%"></div></div>
 </main>
 <footer>Мамині виплати · <a href="/umovy#privacy">Політика конфіденційності</a> · <a href="https://t.me/mamynivyplaty" target="_blank" rel="noopener">Telegram</a></footer>
@@ -80,6 +80,8 @@ footer{background:var(--blush);color:var(--muted);padding:24px 20px;font-size:13
 // Адреса API CRM. Для preview можна передати ?api=, але лише адресу preview проєкту CRM на Vercel.
 const API_BASE = 'https://www.obriy.clinic';
 const API_PREVIEW = /^https:\/\/obriy-site-[a-z0-9-]+-volodymyrs-projects-1957623c\.vercel\.app$/;
+// Імен юристів мамам не показуємо.
+const WHO = 'Юрист із виплат';
 const CONTACT = 'https://t.me/mamynivyplaty';
 
 const q = new URLSearchParams(location.search);
@@ -122,7 +124,7 @@ const longDate = (iso, zone) => new Intl.DateTimeFormat('uk-UA', {timeZone: zone
 const monthName = (y, m) => new Intl.DateTimeFormat('uk-UA', {month:'long', year:'numeric', timeZone:'UTC'}).format(new Date(Date.UTC(y, m - 1, 1)));
 const zoneLabel = z => { try { const n = new Intl.DateTimeFormat('uk-UA', {timeZone: z, timeZoneName: 'shortOffset'}).formatToParts(new Date()).find(p => p.type === 'timeZoneName'); return `${z.split('/').pop().replace(/_/g,' ')} (${n ? n.value : z})`; } catch { return z; } };
 
-// Демонстрація прямо в браузері (?demo=1): вигадана юристка, нічого не надсилається.
+// Демонстрація прямо в браузері (?demo=1): вигадана зустріч, нічого не надсилається.
 const demo = {
   key: 'mv-booking-demo',
   get booking() { try { return JSON.parse(localStorage.getItem(this.key)); } catch { return null; } },
@@ -140,13 +142,13 @@ const demo = {
       }
     }
     const b = this.booking;
-    return {lawyer:'Демо-юристка Олена', meeting:{type:'joint_submission', title:'Спільне подання заяв', description:'Під час зустрічі разом з юристкою пройдете процес подання документів. Підпис ставите ви своїм КЕП, ключі та паролі нам не потрібні. Зустріч онлайн, посилання надішлемо вам перед зустріччю.', durationMin:30}, timeZone:'Europe/Kyiv', slots: slots.filter(s => !b || s.start !== b.start), booking: b, canBook: !b, contact: CONTACT, preparation:['Майте під рукою документи, які ви вже надсилали нам у чат.','Запишіть питання, які хочете поставити юристці.','Перевірте інтернет і звук на телефоні за кілька хвилин до початку.'], demo:true};
+    return {lawyer:WHO, meeting:{type:'joint_submission', title:'Спільне подання заяв', description:'Під час зустрічі разом з юристом пройдете процес подання документів. Підпис ставите ви своїм КЕП, ключі та паролі нам не потрібні. Зустріч онлайн, посилання надішлемо вам перед зустріччю.', durationMin:30}, timeZone:'Europe/Kyiv', slots: slots.filter(s => !b || s.start !== b.start), booking: b, canBook: !b, contact: CONTACT, preparation:['Майте під рукою документи, які ви вже надсилали нам у чат.','Запишіть питання, які хочете поставити юристу.','Перевірте інтернет і звук на телефоні за кілька хвилин до початку.'], demo:true};
   },
   post(path, body) {
     if (path.endsWith('/cancel')) { if (!this.booking) return {error:'not_active'}; this.booking = null; return {ok:true}; }
     if (!path.endsWith('/reschedule') && this.booking) return {error:'already_booked'};
     const prev = this.booking;
-    const b = {id: prev ? prev.id : 'demo-' + Date.now(), start: body.start, end: new Date(Date.parse(body.start) + 1800000).toISOString(), status: prev ? 'rescheduled' : 'booked', lawyer: 'Демо-юристка Олена'};
+    const b = {id: prev ? prev.id : 'demo-' + Date.now(), start: body.start, end: new Date(Date.parse(body.start) + 1800000).toISOString(), status: prev ? 'rescheduled' : 'booked', lawyer: WHO};
     this.booking = b; return {ok:true, booking:b};
   },
 };
@@ -170,15 +172,15 @@ async function load() {
 }
 
 function fail(code) {
-  app.innerHTML = `<h1>Оберіть зручний час зустрічі з юристкою</h1><div class="warn">${esc(ERR[code] || ERR.unavailable)}</div><a class="btn dark" href="${CONTACT}" target="_blank" rel="noopener">Написати в Telegram</a>`;
+  app.innerHTML = `<h1>Оберіть зручний час зустрічі з юристом</h1><div class="warn">${esc(ERR[code] || ERR.unavailable)}</div><a class="btn dark" href="${CONTACT}" target="_blank" rel="noopener">Написати в Telegram</a>`;
 }
 
 function head() {
-  const v = view, initial = (v.lawyer || 'Ю').trim()[0];
-  return `<h1>${v.booking && mode !== 'reschedule' ? 'Готово, ви записані' : 'Оберіть зручний час зустрічі з юристкою'}</h1>
-  ${v.demo ? '<div class="ok">Демонстрація. Юристка вигадана, нікому нічого не надсилається.</div>' : ''}
-  <div class="card"><div class="who"><div class="ava" aria-hidden="true">${esc(initial)}</div><div><b>${esc(v.lawyer)}</b><small>${esc(v.meeting.title)}</small></div></div>
-  <p class="desc">${esc(v.meeting.description)}</p>
+  const v = view, initial = 'Ю';
+  return `<h1>${v.booking && mode !== 'reschedule' ? 'Готово, ви записані' : 'Оберіть зручний час зустрічі з юристом'}</h1>
+  ${v.demo ? '<div class="ok">Це проба: зустріч несправжня, нікому нічого не надсилається.</div>' : ''}
+  <div class="card"><div class="who"><div class="ava" aria-hidden="true">${esc(initial)}</div><div><b>${WHO}</b><small>${esc(v.meeting.title.replace(/юристкою/g, 'юристом'))}</small></div></div>
+  <p class="desc">${esc(v.meeting.description.replace(/юристкою/g, 'юристом'))}</p>
   <div class="chips"><span class="chip">${v.meeting.durationMin} хвилин</span><span class="chip">Онлайн</span></div></div>`;
 }
 
@@ -214,7 +216,7 @@ function chooser() {
     ${day ? `<h2 style="margin-top:18px">${esc(longDate(by.get(day)[0].start, tz))}</h2><div class="times">${times}</div>` : '<p class="muted" style="margin-top:14px">Дні з вільним часом виділено.</p>'}
     ${tzLine()}
   </div>
-  ${pick ? `<div class="card warm"><p class="sum">${esc(longDate(pick.start, tz))}, ${parts(pick.start, tz).time}<small>${view.meeting.durationMin} хвилин, ${esc(view.lawyer)}</small></p>
+  ${pick ? `<div class="card warm"><p class="sum">${esc(longDate(pick.start, tz))}, ${parts(pick.start, tz).time}<small>${view.meeting.durationMin} хвилин, ${WHO}</small></p>
     ${note ? `<div class="warn" style="margin-top:12px">${esc(note)}</div>` : ''}
     <button class="btn" id="confirm" ${busy ? 'disabled' : ''}>${busy ? 'Зберігаємо…' : mode === 'reschedule' ? 'Підтвердити новий час' : 'Підтвердити запис'}</button>
     <p class="muted" style="margin-top:10px">Ваші дані вже є в нас, повторно нічого вводити не треба.</p></div>` : (note ? `<div class="warn">${esc(note)}</div>` : '')}
@@ -224,7 +226,7 @@ function chooser() {
 function confirmed() {
   const b = view.booking, p = parts(b.start, tz);
   return `<div class="ok"><b>${b.status === 'rescheduled' ? 'Зустріч перенесено.' : 'Вас записано.'}</b> Посилання на онлайн-зустріч надішлемо вам перед зустріччю.</div>
-  <div class="card warm"><p class="sum">${esc(longDate(b.start, tz))}, ${p.time}<small>${view.meeting.durationMin} хвилин, ${esc(b.lawyer || view.lawyer)}<br>Час за поясом ${esc(zoneLabel(tz))}</small></p>
+  <div class="card warm"><p class="sum">${esc(longDate(b.start, tz))}, ${p.time}<small>${view.meeting.durationMin} хвилин, ${WHO}<br>Час за поясом ${esc(zoneLabel(tz))}</small></p>
   <button class="btn" id="ics">Додати в календар</button></div>
   <div class="card"><h2>Як підготуватися</h2><ul class="prep">${(view.preparation || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="card"><h2>Плани змінились?</h2>
@@ -282,7 +284,7 @@ function ics() {
   const e = s => String(s).replace(/[\\;,]/g, c => '\\' + c);
   const text = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mamyni vyplaty//Booking//UK','METHOD:PUBLISH','BEGIN:VEVENT',
     `UID:${b.id}@mamynivyplaty.com.ua`, `DTSTAMP:${st(new Date().toISOString())}`, `DTSTART:${st(b.start)}`, `DTEND:${st(b.end)}`,
-    `SUMMARY:${e(view.meeting.title)}`, `DESCRIPTION:${e('Юристка: ' + (b.lawyer || view.lawyer) + '. Посилання на зустріч надішлемо вам перед зустріччю. Telegram: ' + CONTACT)}`,
+    `SUMMARY:${e(view.meeting.title)}`, `DESCRIPTION:${e('Посилання на зустріч надішлемо вам перед зустріччю. Telegram: ' + CONTACT)}`,
     'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY',`DESCRIPTION:${e(view.meeting.title)}`,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
   const url = URL.createObjectURL(new Blob([text], {type: 'text/calendar;charset=utf-8'}));
   const a = document.createElement('a'); a.href = url; a.download = 'zustrich-z-yurystkoiu.ics'; document.body.appendChild(a); a.click(); a.remove();
