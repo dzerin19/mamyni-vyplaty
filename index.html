@@ -122,7 +122,7 @@ a{color:inherit}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{text-align:left;min-height:60px;padding:14px 20px;border:1.5px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:2px;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--accent);background:var(--bg)}
-.opt b{font-size:16px}.opt span{font-size:14px;color:var(--muted)}
+.opt{text-decoration:none;display:flex;align-items:center}.opt b{font-size:16px}.opt span{font-size:14px;color:var(--muted)}
 .back{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;margin-top:16px;padding:6px 0;text-decoration:underline}
 .res{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
 .res small{display:block;color:var(--muted);font-size:13px}
@@ -216,7 +216,7 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
    <a href="#" class="nav-logo"><img src="media/logo.png" alt="" width="36" height="36" style="border-radius:10px"><span style="color:#fff">Мамині <span>виплати</span></span></a>
    <ul class="nav-links">
     <li><a href="#yak">Як це працює</a></li>
-    <li><a href="#test">Перевірка</a></li>
+    <li><a href="#test">Дізнатися суму</a></li>
     <li><a href="#tsiny">Ціни</a></li>
     <li><a href="#pytannia">Питання</a></li>
     <li><a href="#kontakty">Контакти</a></li>
@@ -226,10 +226,10 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
   <div id="hero-content">
    <p class="hero-label">Для українських мам за кордоном</p>
    <h1 class="hero-title">Виплати на дитину з України, <em>не повертаючись додому</em></h1>
-   <p class="hero-sub">Дізнайтесь за 2 хвилини, що вам належить. Заяви до ПФУ готує юрист, ви лише підписуєте і подаєте.</p>
+   <p class="hero-sub">Дізнайтесь за 2 хвилини, на яку суму можете подати. Заяви до ПФУ готує юрист, ви лише підписуєте і подаєте.</p>
    <div class="hero-btns">
-    <a class="btn" data-go href="/dokumenty" style="text-align:center">Перевірити документи</a>
-    <a class="btn glass" href="#test">Що мені належить?</a>
+    <a class="btn" data-go href="/dokumenty" style="text-align:center">Дізнатися свою суму</a>
+    <a class="btn glass" href="#yak">Як це працює?</a>
    </div>
   </div>
  </section>
@@ -252,11 +252,11 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
  <div class="photo reveal" style="background-image:url(media/kitchen.jpg)" role="img" aria-label="Батьки з малюком оформлюють документи за ноутбуком"></div>
  <div>
   <p class="kick reveal">Як це працює</p>
-  <h2 class="h2 reveal">Усе на одній сторінці, від документів до зустрічі з юристом</h2>
+  <h2 class="h2 reveal">Чотири прості кроки</h2>
   <div class="steps stagger">
-   <div class="step"><i>1</i><div><h3>Документи</h3><p>Завантажуєте фото прямо на сайті. Немає під рукою? Збережете і додасте пізніше.</p></div></div>
-   <div class="step"><i>2</i><div><h3>Безкоштовна перевірка</h3><p>Одразу бачите, на що можна подавати і чого бракує. Непрості випадки дивиться юрист.</p></div></div>
-   <div class="step"><i>3</i><div><h3>Оформлення</h3><p>Якщо все є, оплачуєте і обираєте час зустрічі. Юрист готує заяви і допомагає подати їх онлайн.</p></div></div>
+   <div class="step"><i>1</i><div><h3>Кілька питань</h3><p>Коли і де народився малюк. Одразу бачите, на яку суму можна подати.</p></div></div>
+   <div class="step"><i>2</i><div><h3>Фото документів</h3><p>По одному, з телефону. Безкоштовно перевіряємо і кажемо, чого бракує. Непрості випадки дивиться юрист.</p></div></div>
+   <div class="step"><i>3</i><div><h3>Оплата і зустріч</h3><p>Якщо все є, оплачуєте і обираєте час. Юрист готує заяви і допомагає подати їх онлайн.</p></div></div>
    <div class="step"><i>4</i><div><h3>Супровід</h3><p>Стежимо за розглядом і відповідаємо на запити ПФУ, поки виплату не призначать.</p></div></div>
   </div>
  </div>
@@ -264,10 +264,10 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
 
 <section class="sec dark" id="test"><div class="wrap split">
  <div>
-  <p class="kick reveal">Перевірка за 2 хвилини</p>
-  <h2 class="h2 reveal">Що належить саме вам</h2>
-  <p class="lead reveal">5 коротких питань. Відповіді нікуди не надсилаються.</p>
-  <div class="quiz reveal" aria-live="polite"><div class="bar"><i id="bar"></i></div><div id="qbox"></div></div>
+  <p class="kick reveal">Почніть тут</p>
+  <h2 class="h2 reveal">На яку суму ви можете подати?</h2>
+  <p class="lead reveal">Дві хвилини, безкоштовно. Їхати в Україну не треба.</p>
+  <div class="quiz reveal"><div class="q"><h3>Малюк уже народився?</h3><div class="opts"><a class="opt" data-go="1" href="/dokumenty?b=1"><b>Так, уже з нами</b></a><a class="opt" data-go="0" href="/dokumenty?b=0"><b>Ні, я ще вагітна</b></a></div></div></div>
  </div>
  <div class="photo reveal chipped" style="background-image:url(media/smile.jpg)" role="img" aria-label="Мама і малюк сміються на кухні"><div class="chip"><b>2 хвилини</b><span>і видно, що вам належить</span></div></div>
 </div></section>
@@ -302,9 +302,9 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
 </div></section>
 
 <section class="sec dark cta-final"><div class="wrap">
- <h2 class="h2 reveal">Почнімо з безкоштовної перевірки</h2>
- <p class="lead reveal">Завантажте свідоцтво про народження і побачите, на що можна подавати.</p>
- <a class="btn reveal" data-go href="/dokumenty">Перевірити документи</a>
+ <h2 class="h2 reveal">Дізнайтеся свою суму</h2>
+ <p class="lead reveal">Кілька питань, дві хвилини, безкоштовно.</p>
+ <a class="btn reveal" data-go href="/dokumenty">Почати</a>
 </div></section>
 
 <footer id="kontakty">
@@ -320,8 +320,8 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
 {
 /* мітки реклами йдуть далі на сторінку документів */
 const utm=new URLSearchParams([...new URLSearchParams(location.search)].filter(x=>/^(utm_|v$|fbclid$)/.test(x[0]))).toString();
-const goTo=(hash='')=>'/dokumenty'+(utm?'?'+utm:'')+hash;
-document.querySelectorAll('[data-go]').forEach(a=>{a.href=goTo(new URL(a.href).hash)});
+const goTo=b=>{const p=[b?'b='+b:'',utm].filter(Boolean).join('&');return '/dokumenty'+(p?'?'+p:'')};
+document.querySelectorAll('[data-go]').forEach(a=>{a.href=goTo(a.dataset.go)});
 
 /* слайди першого екрана */
 const slides=[...document.querySelectorAll('.slide')],dotsBox=document.createElement('div');dotsBox.className='dots';
@@ -341,44 +341,7 @@ const s2=document.getElementById('section-2');
 const countIO=new IntersectionObserver(es=>{if(counted)return;if(es.some(e=>e.isIntersecting)){counted=true;document.querySelectorAll('[data-count]').forEach(b=>{const end=+b.dataset.count,t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1500),k=1-Math.pow(1-p,3);b.textContent=fmt(end*k);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}},{threshold:.4});
 countIO.observe(s2.querySelector('.sums'));
 
-/* квіз */
-const Q=[
- {id:'status',t:'Ви зараз',o:[['born','Вже народила','Малюк уже з нами'],['preg','Вагітна','Чекаю на малюка']]},
- {id:'age',t:'Скільки малюку?',o:[['lt6','До 6 місяців',''],['6to12','Від 6 до 12 місяців',''],['gt12','Більше року','']]},
- {id:'cert',t:'Чи є свідоцтво про народження?',o:[['yes','Так, з апостилем',''],['noap','Так, без апостиля',''],['no','Ще ні','']]},
- {id:'ua',t:'Чи є у вас український паспорт і РНОКПП?',o:[['yes','Так, обидва',''],['part','Щось одне або прострочене',''],['no','Ні','']]},
- {id:'diia',t:'Чи вже подавали заяви на виплати на дитину?',o:[['no','Ні, ще нічого',''],['some','Частину подала',''],['refused','Подавала, відмовили','']]}
-];
-let ans={},hist=[];
-const box=document.getElementById('qbox'),bar=document.getElementById('bar');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(i){
- bar.style.width=Math.round(i/Q.length*100)+'%';
- const q=Q[i];
- box.innerHTML='<div class="q"><h3>'+esc(q.t)+'</h3><div class="opts">'+q.o.map(o=>'<button class="opt" data-v="'+o[0]+'"><b>'+esc(o[1])+'</b>'+(o[2]?'<span>'+esc(o[2])+'</span>':'')+'</button>').join('')+'</div>'+(hist.length?'<button class="back" id="back">Назад</button>':'')+'</div>';
- box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[q.id]=b.dataset.v;hist.push(i);if(q.id==='status'&&ans.status==='preg')return pregnant();i+1<Q.length?show(i+1):result()});
- const bk=document.getElementById('back');if(bk)bk.onclick=()=>show(hist.pop());
-}
-function pregnant(){
- bar.style.width='100%';
- box.innerHTML='<div class="q"><h3>Спершу декретні</h3><p style="color:#5E4C52;line-height:1.6;margin-bottom:14px">Медичний висновок для декретних оформлюють з 30-го тижня, до пологів. Для цього треба бути під наглядом лікаря. З цим може допомогти наша партнерська клініка «Обрій». Висновок лікар формує лише за медичних підстав.</p><div class="tip">Після пологів повертайтесь до нас: оформимо 50 000, допомогу до року і Пакунок малюка.</div><a class="btn dark" href="https://obriy.clinic/vahitnist-za-kordonom" rel="noopener">Перейти до «Обрію»</a><br><button class="back" id="restart">Пройти ще раз</button></div>';
- document.getElementById('restart').onclick=restart;
-}
-function result(){
- bar.style.width='100%';
- const items=ans.age==='gt12'?[['Допомога до року','Якщо малюку ще немає 1 року і 6 місяців','7 000 грн/міс']]:[['При народженні','Одноразово','50 000 грн'],['Допомога до року','Щомісяця, до року дитини','7 000 грн/міс'],['Пакунок малюка','Грошова компенсація','8 451 грн']];
- const tips=[];
- if(ans.age==='gt12')tips.push(['warn','Малюку вже понад рік. Строки на 50 000 і Пакунок, найімовірніше, минули, а на допомогу до року ще можна встигнути.']);
- if(ans.cert==='noap')tips.push(['warn','Скоріше за все знадобиться апостиль на свідоцтві. Підкажемо, як його отримати у вашій країні.']);
- if(ans.cert==='no')tips.push(['warn','Спершу потрібно зареєструвати народження і отримати свідоцтво. Підкажемо, з чого почати.']);
- if(ans.ua!=='yes')tips.push(['warn','Для заяв потрібні український паспорт і код (РНОКПП). Прострочена ID-картка теж підходить.']);
- if(ans.diia==='refused')tips.push(['warn','Була відмова: юрист подивиться, чому, і скаже, чи можна подати ще раз.']);
- if(!tips.length)tips.push(['','Схоже, документів достатньо, щоб почати. Завантажте їх, і побачите точно.']);
- box.innerHTML='<div class="q"><h3>Вам, ймовірно, належить</h3>'+items.map(x=>'<div class="res"><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div><b class="v">'+x[2]+'</b></div>').join('')+tips.map(t=>'<div class="tip '+t[0]+'">'+esc(t[1])+'</div>').join('')+'<p class="fine" style="margin:0 0 16px">Це попередньо, з ваших відповідей. Рішення ухвалює ПФУ.</p><a class="btn" href="'+goTo()+'">Завантажити документи</a><br><button class="back" id="restart">Пройти ще раз</button></div>';
- document.getElementById('restart').onclick=restart;
-}
-function restart(){ans={};hist=[];show(0)}
-show(0);
+
 }
 </script>
 </body>
