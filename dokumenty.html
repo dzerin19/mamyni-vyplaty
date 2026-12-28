@@ -275,7 +275,8 @@ const $ = id => document.getElementById(id);
 
 
 // Демонстрація прямо в браузері: файли нікуди не йдуть, відповіді вигадані.
-const DEMO_PAY = Object.fromEntries([[11000,'усі три виплати'],[6000,'допомога при народженні'],[5000,'допомога до року'],[2500,'пакунок малюка']].map(x => [x[0], '/oplata#s=' + x[0] + '&p=' + encodeURIComponent(`Оплата послуг за публічною офертою mamynivyplaty.com.ua: ${x[1]}, справа MV-DEMO, Тестова Олена, без ПДВ`)]));
+const DEMO_PAY = {11000:'7ee755430acb440f8612d295bc773049', 6000:'9c0437a644a74da2a914b2c0c46a8b44', 5000:'dd21773594f2457aa051d9698e718d0e', 2500:'e8b59bf09e674f4da2d7f897300991aa'};
+for (const k in DEMO_PAY) DEMO_PAY[k] = 'https://ibanoplata.com/iban-qr/' + DEMO_PAY[k];
 const demo = {n:0, view:null,
   start(b){ const abroad = !/^\s*укра/i.test(b.country||''); const S=[['birth','Свідоцтво про народження дитини','Усі сторінки. Якщо є апостиль, його теж.'],['translation','Переклад свідоцтва українською','Якщо ще немає, організуємо.'],['extract','Адреса в Україні','Витяг про місце проживання, його можна безкоштовно замовити в Дії.'],['passport','Ваш паспорт','Фото ID-картки з двох боків або сторінок книжечки. Прострочена теж підходить.'],['code','Ваш код (РНОКПП)','Фото картки або довідки з кодом.']].filter(s=>s[0]==='birth'?!b.pregnant:s[0]==='translation'?!b.pregnant&&abroad:true);
     const m=b.birth?(Date.now()-Date.parse(b.birth))/2629800000:0;this.view={step:'docs',questions:b.pregnant?[]:[['changed',0],['moved',0],['occupied',0],['got',1],['account',0]].map(x=>({id:x[0],options:x[1]?['none','birth','care','box','refused']:['yes','no']})),answers:{},tooOld:m>19,about:{birth:b.birth,pregnant:b.pregnant,country:b.country},slots:S.map(s=>({id:s[0],title:s[1],hint:s[2],confirm:['passport','code','extract'].includes(s[0]),have:false,done:false,more:'',files:[]}))}; return this.out(); },
