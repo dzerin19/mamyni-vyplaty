@@ -140,7 +140,7 @@ const demo = {
       }
     }
     const b = this.booking;
-    return {lawyer:'Демо-юристка Олена', meeting:{type:'joint_submission', title:'Спільне подання заяв', description:'Під час зустрічі разом з юристкою пройдете процес подання документів. Підпис ставите ви своїм КЕП, ключі та паролі нам не потрібні. Зустріч онлайн, посилання надішлемо в чаті.', durationMin:30}, timeZone:'Europe/Kyiv', slots: slots.filter(s => !b || s.start !== b.start), booking: b, canBook: !b, contact: CONTACT, preparation:['Майте під рукою документи, які ви вже надсилали нам у чат.','Запишіть питання, які хочете поставити юристці.','Перевірте інтернет і звук на телефоні за кілька хвилин до початку.'], demo:true};
+    return {lawyer:'Демо-юристка Олена', meeting:{type:'joint_submission', title:'Спільне подання заяв', description:'Під час зустрічі разом з юристкою пройдете процес подання документів. Підпис ставите ви своїм КЕП, ключі та паролі нам не потрібні. Зустріч онлайн, посилання надішлемо вам перед зустріччю.', durationMin:30}, timeZone:'Europe/Kyiv', slots: slots.filter(s => !b || s.start !== b.start), booking: b, canBook: !b, contact: CONTACT, preparation:['Майте під рукою документи, які ви вже надсилали нам у чат.','Запишіть питання, які хочете поставити юристці.','Перевірте інтернет і звук на телефоні за кілька хвилин до початку.'], demo:true};
   },
   post(path, body) {
     if (path.endsWith('/cancel')) { if (!this.booking) return {error:'not_active'}; this.booking = null; return {ok:true}; }
@@ -223,7 +223,7 @@ function chooser() {
 
 function confirmed() {
   const b = view.booking, p = parts(b.start, tz);
-  return `<div class="ok"><b>${b.status === 'rescheduled' ? 'Зустріч перенесено.' : 'Вас записано.'}</b> Посилання на онлайн-зустріч надішлемо в чаті.</div>
+  return `<div class="ok"><b>${b.status === 'rescheduled' ? 'Зустріч перенесено.' : 'Вас записано.'}</b> Посилання на онлайн-зустріч надішлемо вам перед зустріччю.</div>
   <div class="card warm"><p class="sum">${esc(longDate(b.start, tz))}, ${p.time}<small>${view.meeting.durationMin} хвилин, ${esc(b.lawyer || view.lawyer)}<br>Час за поясом ${esc(zoneLabel(tz))}</small></p>
   <button class="btn" id="ics">Додати в календар</button></div>
   <div class="card"><h2>Як підготуватися</h2><ul class="prep">${(view.preparation || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
@@ -282,7 +282,7 @@ function ics() {
   const e = s => String(s).replace(/[\\;,]/g, c => '\\' + c);
   const text = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mamyni vyplaty//Booking//UK','METHOD:PUBLISH','BEGIN:VEVENT',
     `UID:${b.id}@mamynivyplaty.com.ua`, `DTSTAMP:${st(new Date().toISOString())}`, `DTSTART:${st(b.start)}`, `DTEND:${st(b.end)}`,
-    `SUMMARY:${e(view.meeting.title)}`, `DESCRIPTION:${e('Юристка: ' + (b.lawyer || view.lawyer) + '. Посилання на зустріч надішлемо в чаті. Telegram: ' + CONTACT)}`,
+    `SUMMARY:${e(view.meeting.title)}`, `DESCRIPTION:${e('Юристка: ' + (b.lawyer || view.lawyer) + '. Посилання на зустріч надішлемо вам перед зустріччю. Telegram: ' + CONTACT)}`,
     'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY',`DESCRIPTION:${e(view.meeting.title)}`,'END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
   const url = URL.createObjectURL(new Blob([text], {type: 'text/calendar;charset=utf-8'}));
   const a = document.createElement('a'); a.href = url; a.download = 'zustrich-z-yurystkoiu.ics'; document.body.appendChild(a); a.click(); a.remove();
