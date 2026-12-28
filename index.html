@@ -159,6 +159,7 @@ details p{padding-bottom:20px;color:#5E4C52;font-size:16px;line-height:1.6}
 footer{background:var(--blush);color:var(--muted);padding:44px 48px;font-size:13.5px;line-height:1.7}
 footer b{color:var(--ink)}
 
+@media (max-width:1040px){.nav-links{display:none}}
 @media (max-width:900px){
  .split,.duo{grid-template-columns:1fr}
  .prices{grid-template-columns:1fr 1fr}
@@ -199,6 +200,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2254270628827616');
 fbq('track', 'PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="t.me/"]');if(a)fbq('track','Contact');});
 
 </script>
 <noscript><img height="1" width="1" style="display:none"
@@ -217,6 +219,7 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
     <li><a href="#test">Перевірка</a></li>
     <li><a href="#tsiny">Ціни</a></li>
     <li><a href="#pytannia">Питання</a></li>
+    <li><a href="#kontakty">Контакти</a></li>
    </ul>
    <div class="nav-cta"><a data-go href="/dokumenty"><span class="long">Перевірити безкоштовно</span><span class="short">Перевірити</span></a></div>
   </nav>
@@ -282,7 +285,7 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
  <p class="fine">Окремо, якщо потрібно: офіційний переклад свідоцтва і нотаріальне засвідчення. Ціну скажемо після перевірки документів.</p>
  <div class="duo stagger">
   <div class="card warm"><h3>Ще вагітні?</h3><p>Спершу декретні. Для них потрібен медичний висновок «Вагітність та пологи»: його оформлюють з 30-го тижня, до пологів. Щоб отримати висновок, треба бути під наглядом лікаря. З цим може допомогти наша партнерська клініка «Обрій» з ліцензією МОЗ. Висновок лікар формує лише за медичних підстав.</p><a class="btn dark" href="https://obriy.clinic/vahitnist-za-kordonom" rel="noopener">Дізнатися в «Обрії»</a></div>
-  <div class="card light"><h3>Хто веде вашу справу</h3><p>Заяви готують юристи, з якими ми працюємо за договором. На вашій сторінці завжди видно, на якому кроці справа і що далі. Є питання? Там само відповість підтримка.</p><a class="btn" data-go href="/dokumenty#pidtrymka">Поставити питання</a></div>
+  <div class="card light"><h3>Хто веде вашу справу</h3><p>Заяви готують юристи, з якими ми працюємо за договором. На вашій сторінці завжди видно, на якому кроці справа і що далі. Є питання? Напишіть нам у Telegram.</p><a class="btn" href="https://t.me/mamynivyplaty" target="_blank" rel="noopener">Поставити питання</a></div>
  </div>
 </div></section>
 
@@ -304,10 +307,11 @@ src="https://www.facebook.com/tr?id=2254270628827616&ev=PageView&noscript=1"
  <a class="btn reveal" data-go href="/dokumenty">Перевірити документи</a>
 </div></section>
 
-<footer>
+<footer id="kontakty">
+ <p style="font-size:17px"><b>Контакти.</b> Telegram: <a href="https://t.me/mamynivyplaty" target="_blank" rel="noopener">@mamynivyplaty</a></p>
  <p><b>Мамині виплати</b>. ФОП Дзерин Володимир Володимирович.</p>
  <p>Сервіс допомагає підготувати документи і заяви. Рішення про призначення виплат ухвалює Пенсійний фонд України.</p>
- <p>Суми виплат на 2026 рік: Закон № 4681, постанова КМУ № 1805. Зображення на сайті створено ШІ.</p>
+ <p>Суми виплат на 2026 рік: Закон № 4681, постанова КМУ № 1805.</p>
  <p><a href="umovy.html#oferta">Публічна оферта</a> · <a href="umovy.html#zgoda">Згода на обробку персональних даних</a> · <a href="umovy.html#privacy">Політика конфіденційності</a></p>
 </footer>
 

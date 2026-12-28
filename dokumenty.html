@@ -185,7 +185,7 @@ footer{padding-bottom:92px}
   <h1>Документи для виплат</h1>
   <div class="card"><div class="skel"></div><div class="skel" style="width:70%"></div></div>
 </main>
-<footer>Мамині виплати · <a href="/umovy#oferta" target="_blank" rel="noopener">Публічна оферта і реквізити</a> · <a href="/umovy#privacy" target="_blank" rel="noopener">Політика конфіденційності</a> · <button type="button" data-help>Підтримка</button></footer>
+<footer>Мамині виплати · <a href="/umovy#oferta" target="_blank" rel="noopener">Публічна оферта і реквізити</a> · <a href="/umovy#privacy" target="_blank" rel="noopener">Політика конфіденційності</a> · <button type="button" data-help>Підтримка</button> · <a href="https://t.me/mamynivyplaty" target="_blank" rel="noopener">Telegram</a></footer>
 <button type="button" id="helpb" aria-label="Підтримка" data-help aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5h14a1.500 1.500 0 011.500 1.500v9A1.500 1.500 0 0119 17h-7l-4.500 3.500V17H5a1.500 1.500 0 01-1.500-1.500v-9A1.500 1.500 0 015 5z"/></svg><span>Підтримка</span><i id="dot" hidden></i></button>
 <dialog id="help" aria-labelledby="helpt"></dialog>
 <script>
@@ -485,12 +485,14 @@ function helpHtml() {
     ${who ? `<label class="agree"><input type="checkbox" id="hok"${form.consent ? ' checked' : ''}><span>Погоджуюсь на <a href="/umovy#zgoda" target="_blank" rel="noopener">обробку моїх даних</a>.</span></label>` : ''}
     ${helpNote ? `<div class="warn" role="alert" style="margin:14px 0 0">${esc(helpNote)}</div>` : ''}
     <button class="btn"${helpBusy ? ' disabled' : ''}>${helpBusy ? 'Надсилаємо…' : 'Надіслати'}</button></form>
+    <p class="help" style="text-align:center;margin:14px 0 8px">або</p><a class="btn light" id="tg" href="https://t.me/mamynivyplaty" target="_blank" rel="noopener">Написати в Telegram</a>
     ${chat.length ? `<h3>Часті питання</h3>${FAQ.map(x => `<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}` : ''}</div>`;
 }
 function keepHelp() { if ($('htext')) helpText = $('htext').value; if ($('hcontact')) { form.contact = $('hcontact').value.trim(); form.consent = $('hok').checked; } }
 function drawHelp() {
   helpBox.innerHTML = helpHtml(); seen.set(lastOurs()); dot();
   $('hx').onclick = () => helpBox.close();
+  $('tg').onclick = () => px('Contact');
   $('askf').onsubmit = async e => {
     e.preventDefault(); if (helpBusy) return; keepHelp();
     const who = !token && !demoOn, bad = who && form.contact.length < 5 ? 'bad_contact' : !helpText.trim() ? 'no_text' : who && !form.consent ? 'no_consent' : '';
