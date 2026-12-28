@@ -145,6 +145,7 @@ header{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px
 .slots button{min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:700 16px 'e-Ukraine',system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .slots button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .qr{text-align:center}.qr svg{width:210px;height:210px;margin:10px auto;display:block;border-radius:12px}
+.sign{display:block;width:100%;height:150px;border:1.5px dashed var(--line);border-radius:18px;background:#fff;touch-action:none;cursor:crosshair}
 .linkbtn{display:block;margin:10px auto 0;min-height:44px;border:0;background:none;color:var(--accent-d);font:700 15px 'e-Ukraine',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .file.wait{position:relative;overflow:hidden}.file.wait::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform-origin:left;animation:run 1.6s ease-in-out infinite}
 @keyframes run{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
@@ -207,16 +208,16 @@ const demo = {n:0, view:null,
   start(b){ const abroad = !/^\s*укра/i.test(b.country||''); const S=[['birth','Свідоцтво про народження дитини','Усі сторінки. Якщо є апостиль, його теж.'],['translation','Переклад свідоцтва українською','Якщо ще немає, організуємо.'],['extract','Адреса в Україні','Витяг про місце проживання, його можна безкоштовно замовити в Дії.'],['passport','Ваш паспорт','ID-картка з двох боків або скрін з Дії.'],['code','Ваш код (РНОКПП)','Скрін з Дії або фото картки.']].filter(s=>s[0]==='birth'?!b.pregnant:s[0]==='translation'?!b.pregnant&&abroad:true);
     const m=b.birth?(Date.now()-Date.parse(b.birth))/2629800000:0;this.view={step:'docs',tooOld:m>19,about:{birth:b.birth,pregnant:b.pregnant,country:b.country},slots:S.map(s=>({id:s[0],title:s[1],hint:s[2],confirm:['passport','code','extract'].includes(s[0]),have:false,done:false,more:'',files:[]}))}; return this.out(); },
   out(){ const v=this.view; for(const s of v.slots){s.done=s.files.some(f=>f.ok);if(s.done)delete s.later} v.missing=v.slots.filter(s=>!s.done&&s.later!=='have').map(s=>s.title); return JSON.parse(JSON.stringify(v)); },
-  file(slot,name){ const s=this.view.slots.find(x=>x.id===slot), k=this.n++; const bad=k===1; s.files.push({id:'d'+k,name,ok:!bad,messages:bad?['Погано видно. Перезніміть, будь ласка, рівно і без відблисків.']:[]}); s.more=slot==='passport'&&s.files.filter(f=>f.ok).length===1?'Додайте ще зворотний бік ID-картки.':''; return this.out(); },
+  file(slot,name){ const s=this.view.slots.find(x=>x.id===slot), k=this.n++; this.view.step='docs'; const bad=k===1&&slot!=='extract'; s.files.push({id:'d'+k,name,ok:!bad,messages:bad?['Погано видно. Перезніміть, будь ласка, рівно і без відблисків.']:[]}); s.more=slot==='passport'&&s.files.filter(f=>f.ok).length===1?'Додайте ще зворотний бік ID-картки.':''; return this.out(); },
   post(b){ if(b.op==='start')return this.start(b); if(b.op==='remove'){for(const s of this.view.slots){s.files=s.files.filter(f=>f.id!==b.id);if(!s.files.length)s.more=''}return this.out()} if(b.op==='later'){const s=this.view.slots.find(x=>x.id===b.slot);s.later=b.value||undefined;return this.out()} if(b.op==='want'){this.view.wants=b.service;return this.out()} if(b.op==='done'){const v=this.view,A=v.about,ok=id=>{const s=v.slots.find(x=>x.id===id);return s&&(s.done||s.later==='have')},m=A.birth?(Date.now()-Date.parse(A.birth))/2629800000:99,land=(A.country||'').trim().toLowerCase(),R=[],C=[];
     if(A.pregnant)R.push('Ви ще вагітна: підкажемо, що можна оформити зараз, а що після пологів.');else{
     A.birth<'2026-01-01'?R.push('Малюк народився до 2026 року, для таких дітей інші суми.'):m>11?R.push('Строк подання вже близько або минув, тому рахує юрист.'):C.push('Строки ще не минули');
     if(ok('birth')){C.push('Свідоцтво про народження бачимо');if(['німеччина','бельгія','італія','іспанія','нідерланди'].includes(land))C.push('Апостиль є')}else R.push('Ще немає свідоцтва про народження.');
     ['україна','польща','чехія','німеччина','бельгія','італія','іспанія','нідерланди'].includes(land)||R.push('Вимоги для вашої країни уточнює юрист.');
-    ok('extract')?C.push('Адреса в Україні є'):R.push('Треба уточнити адресу в Україні.');
+    v.slots.find(x=>x.id==='extract').done?C.push('Прописка в Україні чинна'):ok('extract')?C.push('Прописка в Україні, з ваших слів'):R.push('Треба уточнити адресу в Україні.');
     ok('passport')&&ok('code')?C.push('Паспорт і код є'):R.push('Потрібні паспорт і код.');}
     const I=R.length?[]:[{id:'birth',title:'Допомога при народженні',amount:50000,note:'одноразово'},{id:'care',title:'Допомога до року',amount:84000,note:'7 000 на місяць, до року малюка'},{id:'box',title:'Пакунок малюка',amount:8451,note:'грошова компенсація'}];
-    v.offer={level:R.length?'lawyer':'clear',items:I,total:I.reduce((n,x)=>n+x.amount,0),checks:C,reasons:R};v.step='done';return this.out()} return this.out(); }};
+    v.offer={level:R.length?'lawyer':'clear',items:I,total:I.reduce((n,x)=>n+x.amount,0),payable:!R.length&&v.slots.find(x=>x.id==='extract').done,checks:C,reasons:R};v.step='done';return this.out()} return this.out(); }};
 
 async function call(b) {
   if (demoOn) return demo.post(b);
@@ -338,16 +339,29 @@ function doneHtml() {
   <div class="total"><small>Можна подавати на суму до</small><strong>${uah(o.total)} грн</strong>${o.items.map(x => `<div class="price"><span>${esc(x.title)}, ${esc(x.note)}</span><b>${uah(x.amount)}</b></div>`).join('')}</div>
   ${checks}
   <div class="card"><h2 style="margin-bottom:8px">Важливо знати</h2><p class="muted">7 000 на місяць і Пакунок приходять на спеціальний рахунок Дія.Картки: ними платять у дитячих магазинах України, готівкою не зняти. По Пакунку для сімей за кордоном є ризик відмови.</p><p class="muted" style="margin-top:8px">Це попередній підрахунок. Документи ще перевіряє юрист, рішення про виплату ухвалює Пенсійний фонд.</p></div>
-  ${view.wants && !demoOn ? '<div class="ok">Записали ваш вибір. Юрист перевірить документи, і ми напишемо вам про оплату і час зустрічі.</div>' : `<div class="card warm"><h2>Оформлюємо?</h2>${packHtml()}
+  ${!o.payable ? `<div class="card warm"><h2>Лишився один документ</h2><p style="font-size:15.5px;line-height:1.5">Витяг про місце проживання. Без чинної прописки в Україні можуть відмовити, тому спершу перевіримо її, а тоді вже оплата. Витяг безкоштовний, замовляється в Дії.</p><button class="btn" id="addx">Додати витяг</button></div>` : view.wants && !demoOn ? '<div class="ok">Записали ваш вибір. Юрист перевірить документи, і ми напишемо вам про оплату і час зустрічі.</div>' : `<div class="card warm"><h2>Оформлюємо?</h2>${packHtml()}
     ${note ? `<div class="warn" role="alert" style="margin:14px 0 0">${esc(note)}</div>` : ''}
     <button class="btn" id="go"${busy ? ' disabled' : ''}>${demoOn ? `Оформити за ${uah(pack)} грн` : 'Так, хочу оформити'}</button>
     <p class="fine" style="text-align:center">${demoOn ? 'Якщо до початку роботи юрист побачить, що подавати не можна, повернемо всі гроші.' : 'Зараз нічого не платите. Спершу документи перевірить юрист.'}</p></div>`}
   <button class="btn light" id="more">Додати документи</button>${tgBtn}`;
 }
-// Оплата і запис поки лише в демонстрації: показуємо, як це виглядатиме.
+function signPad(c) {
+  const k = devicePixelRatio || 1, g = c.getContext('2d'); let on = false, len = 0, x = 0, y = 0;
+  const clear = () => { c.width = c.clientWidth * k; c.height = c.clientHeight * k; g.scale(k, k); g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#3D2C33'; len = 0; $('signed').disabled = true; };
+  clear(); $('unsign').onclick = clear;
+  c.onpointerdown = e => { on = true; x = e.offsetX; y = e.offsetY; c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (!on) return; g.beginPath(); g.moveTo(x, y); g.lineTo(e.offsetX, e.offsetY); g.stroke(); len += Math.hypot(e.offsetX - x, e.offsetY - y); x = e.offsetX; y = e.offsetY; if (len > 60) $('signed').disabled = false; };
+  c.onpointerup = c.onpointercancel = () => { on = false; };
+}
+// Договір, оплата і запис поки лише в демонстрації: показуємо, як це виглядатиме.
 function days() { const out = [], d = new Date(); while (out.length < 3) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) out.push(d.toLocaleDateString('uk-UA', {weekday:'long', day:'numeric', month:'long'})); } return out; }
 function checkoutHtml() {
   const p = PACKS.find(x => x[0] === pack), demoBar = '<div class="ok">Демонстрація. Справжньої оплати і запису тут немає, час вигаданий.</div>';
+  if (stage === 'deal') return `${stepsHtml(3)}<h1>Договір</h1>${demoBar}<p class="lead">Коротко, про що домовляємось. Повний текст за посиланням нижче.</p>
+    <div class="card"><ul class="oks"><li>Послуга: ${p[1].toLowerCase()}, ${uah(pack)} грн. Інших платежів за нашу роботу немає.</li><li>Юрист готує заяви, ви підписуєте і подаєте їх самі, він поруч онлайн.</li><li>Протягом 14 днів можна відмовитись. Якщо ще не почали готувати заяви, повертаємо 100%.</li><li>Ваші документи бачать лише ті, хто веде справу.</li><li class="q">Рішення про виплату ухвалює Пенсійний фонд. Гарантувати його не може ніхто.</li></ul>
+    <p class="fine"><a href="/umovy#oferta" target="_blank" rel="noopener">Повний текст договору</a></p></div>
+    <div class="card"><p class="cap">${esc(form.name || 'Ваше ім\'я')}, підпишіть пальцем</p><canvas id="sign" class="sign" aria-label="Поле для підпису"></canvas><button class="linkbtn" id="unsign">Стерти</button>
+    <button class="btn" id="signed" data-stage="pay" disabled>Підписати і перейти до оплати</button><p class="fine" style="text-align:center">Копію договору надішлемо вам у месенджер.</p></div><button class="linkbtn" data-stage="result">Назад до результату</button>`;
   if (stage === 'pay') return `${stepsHtml(3)}<h1>Оплата</h1>${demoBar}<div class="card"><div class="price"><span>${p[1]}</span><b>${uah(pack)} грн</b></div><p class="fine">Супровід: юрист готує заяви, разом подаєте онлайн, стежимо до рішення Пенсійного фонду.</p>
     <button class="btn" data-stage="book">Сплатити ${uah(pack)} грн</button><p class="fine" style="text-align:center">Картка, Apple Pay або Google Pay. Оплачуючи, погоджуєтесь з <a href="/umovy#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p></div><button class="linkbtn" data-stage="result">Назад до результату</button>`;
   if (stage === 'book') return `${stepsHtml(3)}<h1>Оплату отримали. Оберіть час</h1>${demoBar}<p class="lead">Юрист буде з вами онлайн і допоможе подати заяви. Час київський.</p>
@@ -487,7 +501,9 @@ function bind() {
   app.querySelectorAll('[name=born]').forEach(r => r.onchange = () => { form.born = r.value === '1'; $('bornf').hidden = !form.born; app.querySelectorAll('.pickb').forEach(l => l.classList.toggle('on', l.querySelector('input').checked)); });
   app.querySelectorAll('[name=messenger]').forEach(r => r.onchange = () => { grab(); form.messenger = r.value; note = ''; render(); app.querySelector(`[name=messenger][value=${r.value}]`).focus({preventScroll:true}); });
   app.querySelectorAll('[name=pack]').forEach(r => r.onchange = () => { pack = r.value; render(); app.querySelector(`[name=pack][value="${pack}"]`).focus({preventScroll:true}); });
-  if ($('go')) $('go').onclick = async () => { if (busy) return; if (demoOn) { stage = 'pay'; render(); window.scrollTo(0, 0); return; } busy = true; note = ''; render(); const r = await call({op:'want', service:pack}); busy = false; if (r.error) note = err(r.error); else view = r; render(); };
+  if ($('addx')) $('addx').onclick = () => { open.add('extract'); view.step = 'docs'; render(); $('s-extract').scrollIntoView({block:'center'}); };
+  if ($('sign')) signPad($('sign'));
+  if ($('go')) $('go').onclick = async () => { if (busy) return; if (demoOn) { stage = 'deal'; render(); window.scrollTo(0, 0); return; } busy = true; note = ''; render(); const r = await call({op:'want', service:pack}); busy = false; if (r.error) note = err(r.error); else view = r; render(); };
   app.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { stage = b.dataset.stage; render(); window.scrollTo(0, 0); });
   app.querySelectorAll('[data-slot-time]').forEach(b => b.onclick = () => { slot = b.dataset.slotTime; render(); });
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { open.add(b.dataset.open); render(); });
