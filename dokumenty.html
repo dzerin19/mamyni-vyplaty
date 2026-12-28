@@ -145,6 +145,15 @@ header{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px
 .slots button{min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font:700 16px 'e-Ukraine',system-ui,sans-serif;color:var(--ink);cursor:pointer}
 .slots button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .qr{text-align:center}.qr svg{width:210px;height:210px;margin:10px auto;display:block;border-radius:12px}
+.file{align-items:center}.file .th{flex:none;width:56px;height:56px;border:0;padding:0;border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;min-height:0}
+.file .th img{width:100%;height:100%;object-fit:cover;display:block}.file>div{flex:1;min-width:0}
+.sum3{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--peach);border-radius:18px;padding:14px 16px;margin:12px 0 0;font-size:15.5px}.sum3 b{font-size:20px;white-space:nowrap}.sum3 small{display:block;color:#6B4F48;font-size:13.5px}
+.price s{color:#85747A;white-space:nowrap}
+.oks li.said::before{background:#fff;border:2px solid #D9A441}
+.ring{display:block;width:190px;height:190px;margin:34px auto 22px}.ring text{font:700 40px 'e-Ukraine Head','e-Ukraine',sans-serif;fill:var(--ink)}
+.calc{text-align:center}.calc p{min-height:52px;font-size:17px;color:#5E4C52}
+#zoom{position:fixed;inset:0;z-index:60;background:rgba(18,12,14,.92);display:flex;align-items:center;justify-content:center;padding:16px;border:0;width:100%;cursor:zoom-out}#zoom img{max-width:100%;max-height:100%;border-radius:10px}
+.iban{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--blush);border-radius:16px;padding:12px 14px;margin:12px 0;font-size:14.5px;overflow-wrap:anywhere}
 .sign{display:block;width:100%;height:150px;border:1.5px dashed var(--line);border-radius:18px;background:#fff;touch-action:none;cursor:crosshair}
 .linkbtn{display:block;margin:10px auto 0;min-height:44px;border:0;background:none;color:var(--accent-d);font:700 15px 'e-Ukraine',system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .file.wait{position:relative;overflow:hidden}.file.wait::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform-origin:left;animation:run 1.6s ease-in-out infinite}
@@ -209,15 +218,15 @@ const demo = {n:0, view:null,
     const m=b.birth?(Date.now()-Date.parse(b.birth))/2629800000:0;this.view={step:'docs',tooOld:m>19,about:{birth:b.birth,pregnant:b.pregnant,country:b.country},slots:S.map(s=>({id:s[0],title:s[1],hint:s[2],confirm:['passport','code','extract'].includes(s[0]),have:false,done:false,more:'',files:[]}))}; return this.out(); },
   out(){ const v=this.view; for(const s of v.slots){s.done=s.files.some(f=>f.ok);if(s.done)delete s.later} v.missing=v.slots.filter(s=>!s.done&&s.later!=='have').map(s=>s.title); return JSON.parse(JSON.stringify(v)); },
   file(slot,name){ const s=this.view.slots.find(x=>x.id===slot), k=this.n++; this.view.step='docs'; const bad=k===1&&slot!=='extract'; s.files.push({id:'d'+k,name,ok:!bad,messages:bad?['Погано видно. Перезніміть, будь ласка, рівно і без відблисків.']:[]}); s.more=slot==='passport'&&s.files.filter(f=>f.ok).length===1?'Додайте ще зворотний бік ID-картки.':''; return this.out(); },
-  post(b){ if(b.op==='start')return this.start(b); if(b.op==='remove'){for(const s of this.view.slots){s.files=s.files.filter(f=>f.id!==b.id);if(!s.files.length)s.more=''}return this.out()} if(b.op==='later'){const s=this.view.slots.find(x=>x.id===b.slot);s.later=b.value||undefined;return this.out()} if(b.op==='want'){this.view.wants=b.service;return this.out()} if(b.op==='done'){const v=this.view,A=v.about,ok=id=>{const s=v.slots.find(x=>x.id===id);return s&&(s.done||s.later==='have')},m=A.birth?(Date.now()-Date.parse(A.birth))/2629800000:99,land=(A.country||'').trim().toLowerCase(),R=[],C=[];
+  post(b){ if(b.op==='start')return this.start(b); if(b.op==='remove'){for(const s of this.view.slots){s.files=s.files.filter(f=>f.id!==b.id);if(!s.files.length)s.more=''}return this.out()} if(b.op==='later'){const s=this.view.slots.find(x=>x.id===b.slot);s.later=b.value||undefined;return this.out()} if(b.op==='prep'){this.view.prep={...this.view.prep,[b.what]:b.value};return this.out()} if(b.op==='want'){this.view.wants=b.service;return this.out()} if(b.op==='done'){const v=this.view,A=v.about,ok=id=>{const s=v.slots.find(x=>x.id===id);return s&&(s.done||s.later==='have')},seen=id=>v.slots.find(x=>x.id===id)?.done,m=A.birth?(Date.now()-Date.parse(A.birth))/2629800000:99,land=(A.country||'').trim().toLowerCase(),R=[],C=[],W=[];
     if(A.pregnant)R.push('Ви ще вагітна: підкажемо, що можна оформити зараз, а що після пологів.');else{
     A.birth<'2026-01-01'?R.push('Малюк народився до 2026 року, для таких дітей інші суми.'):m>11?R.push('Строк подання вже близько або минув, тому рахує юрист.'):C.push('Строки ще не минули');
     if(ok('birth')){C.push('Свідоцтво про народження бачимо');if(['німеччина','бельгія','італія','іспанія','нідерланди'].includes(land))C.push('Апостиль є')}else R.push('Ще немає свідоцтва про народження.');
     ['україна','польща','чехія','німеччина','бельгія','італія','іспанія','нідерланди'].includes(land)||R.push('Вимоги для вашої країни уточнює юрист.');
-    v.slots.find(x=>x.id==='extract').done?C.push('Прописка в Україні чинна'):ok('extract')?C.push('Прописка в Україні, з ваших слів'):R.push('Треба уточнити адресу в Україні.');
-    ok('passport')&&ok('code')?C.push('Паспорт і код є'):R.push('Потрібні паспорт і код.');}
+    v.slots.find(x=>x.id==='extract').done?C.push('Прописка в Україні чинна'):ok('extract')?W.push('Прописка в Україні'):R.push('Треба уточнити адресу в Україні.');
+    if(ok('passport')&&ok('code')){const n=[['passport','Паспорт'],['code','Код']];for(const [k,t] of n)seen(k)?C.push(t+' бачимо'):W.push(t)}else R.push('Потрібні паспорт і код.');}
     const I=R.length?[]:[{id:'birth',title:'Допомога при народженні',amount:50000,note:'одноразово'},{id:'care',title:'Допомога до року',amount:84000,note:'7 000 на місяць, до року малюка'},{id:'box',title:'Пакунок малюка',amount:8451,note:'грошова компенсація'}];
-    v.offer={level:R.length?'lawyer':'clear',items:I,total:I.reduce((n,x)=>n+x.amount,0),payable:!R.length&&v.slots.find(x=>x.id==='extract').done,checks:C,reasons:R};v.step='done';return this.out()} return this.out(); }};
+    v.offer={level:R.length?'lawyer':'clear',items:I,total:I.reduce((n,x)=>n+x.amount,0),payable:!R.length&&v.slots.find(x=>x.id==='extract').done,checks:C,said:W,reasons:R};v.step='done';return this.out()} return this.out(); }};
 
 async function call(b) {
   if (demoOn) return demo.post(b);
@@ -280,14 +289,23 @@ function aboutHtml() {
     <li>${ico('<rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 018 0V10"/>')}<div><b>Паролі й коди не питаємо</b>Ні ключа підпису, ні кодів банку. Заяви підписуєте тільки ви.</div></li>
     <li>${ico('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>')}<div><b>Спершу перевірка, потім оплата</b>Подивитись документи нічого не коштує.</div></li>
     <li>${ico('<path d="M7 3.5h7l4 4V20a.5.5 0 01-.5.5h-10.500A.5.5 0 016.500 20V4a.5.5 0 01.5-.5z"/><path d="M9.500 12h6M9.500 15.500h6"/>')}<div><b>Усе за договором</b><a href="/umovy#oferta" target="_blank" rel="noopener">Публічна оферта</a> з реквізитами, цінами і правилами повернення коштів.</div></li></ul></div>
+  <div class="card"><h2 style="margin-bottom:16px">Як це відбувається</h2><ol class="way"><li>Завантажуєте свідоцтво і бачите, на що можна подавати.</li><li>Юрист перевіряє документи, ви підписуєте договір і оплачуєте.</li><li>Обираєте час і подаєте заяви разом з юристом онлайн. Потрібні комп'ютер з інтернетом і електронний підпис, наприклад Дія.Підпис. Немає підпису, допоможемо зробити.</li></ol></div>
   <div class="card"><h2 style="margin-bottom:8px">Скільки коштує</h2>
-    <div class="price"><span>Перевірка документів</span><b>0 грн</b></div><div class="price"><span>Супровід усіх трьох виплат</span><b>11 000 грн</b></div><div class="price"><span>Лише допомога при народженні</span><b>6 000 грн</b></div>
-    <p class="fine">Переклад свідоцтва, якщо потрібен, окремо.</p></div>
+    <div class="price"><span>Перевірка документів</span><b>0 грн</b></div>
+    <div class="price"><span>Допомога при народженні, 50 000 грн</span><b>6 000 грн</b></div>
+    <div class="price"><span>Допомога до року, по 7&nbsp;000 на місяць</span><b>5 000 грн</b></div>
+    <div class="price"><span>Пакунок малюка, 8 451 грн</span><b>2 500 грн</b></div>
+    <div class="price"><span>Якщо брати кожну окремо</span><s>13 500 грн</s></div>
+    <div class="sum3"><span><b>Усі три разом</b><small>економите 2 500 грн</small></span><b>11 000 грн</b></div>
+    <p class="fine">Нотаріальний переклад свідоцтва, якщо потрібен, рахуємо окремо і кажемо ціну заздалегідь.</p></div>
+  <div class="card warm"><h2>Ще вагітні? Є декретні</h2><p style="font-size:15.5px;line-height:1.5">Безкоштовно направимо вас до спеціалістів і допоможемо подати. Медичний висновок лікар дає лише за медичних підстав.</p></div>
   <p class="fine" style="text-align:center">Суми виплат на 2026 рік. Рішення про виплату ухвалює Пенсійний фонд України.</p>` : ''}`;
 }
 
+const thumbs = {};
+const nice = n => { const x = String(n).replace(/\.[a-z0-9]{2,5}$/i, ''); return /^(img|image|photo|screenshot|scan|dsc|pxl|signal|viber|whatsapp|telegram|\d)[\w .:()-]*$/i.test(x) ? 'Фото документа' : x; };
 function fileHtml(f) {
-  return `<div class="file${f.ok ? '' : ' bad'}"><div><b>${f.ok ? '✓ ' : ''}${esc(f.name)}</b>${f.messages.map(m => `<div>${esc(m)}</div>`).join('')}</div><button data-del="${esc(f.id)}" aria-label="Прибрати ${esc(f.name)}">Прибрати</button></div>`;
+  return `<div class="file${f.ok ? '' : ' bad'}">${thumbs[f.id] ? `<button class="th" data-zoom="${esc(f.id)}" aria-label="Переглянути ${esc(nice(f.name))}"><img src="${thumbs[f.id]}" alt=""></button>` : ''}<div><b>${f.ok ? '✓ ' : ''}${esc(nice(f.name))}</b>${f.messages.map(m => `<div>${esc(m)}</div>`).join('')}</div><button data-del="${esc(f.id)}" aria-label="Прибрати ${esc(nice(f.name))}">Прибрати</button></div>`;
 }
 const open = new Set(source.v === 'b' ? ['passport','code','extract'] : []);
 let phone = '', poll = 0;
@@ -298,22 +316,45 @@ async function drawQr() {
   if (!window.qrcode || !$('qr')) return void (box.textContent = 'Не вдалося показати код. Скопіюйте посилання внизу сторінки.');
   const c = qrcode(0, 'M'); c.addData(demoOn ? location.href : myLink()); c.make(); $('qr').innerHTML = c.createSvgTag({cellSize:4, margin:8, scalable:true});
 }
+const PREP = {sign:[['diia','Дія.Підпис'],['key','Файл КЕП'],['none','Ще не маю']], pc:[['yes','Є'],['no','Немає']]};
+function prepHtml() {
+  const p = view.prep || {}, row = k => `<div class="lat">${PREP[k].map(x => `<button data-prep="${k}" data-v="${x[0]}" aria-pressed="${p[k] === x[0]}">${x[1]}</button>`).join('')}</div>`;
+  return `<section class="card"><h2>Для подачі заяв</h2><p class="muted">Знадобиться на зустрічі з юристом. На результат зараз не впливає.</p>
+    <p class="cap" style="margin:16px 0 0">Електронний підпис</p>${row('sign')}${p.sign === 'none' ? '<p class="help">Допоможемо зробити. Найпростіше в застосунку Дія або monobank.</p>' : ''}
+    <p class="cap" style="margin:16px 0 0">Комп\'ютер з інтернетом</p>${row('pc')}${p.pc === 'no' ? '<p class="help">Він потрібен на одну зустріч, можна позичити в рідних чи друзів.</p>' : ''}</section>`;
+}
+const STAGES = [[0,'Читаємо документи'],[34,'Звіряємо імена і дати'],[62,'Перевіряємо строки подання'],[84,'Рахуємо суму']];
+let pct = 0;
+const calcHtml = () => `${stepsHtml(2)}<div class="calc" role="status" aria-live="polite"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#F6DDD6" stroke-width="9"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#E07A6B" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)"/><text id="pct" x="60" y="61" text-anchor="middle" dominant-baseline="middle" style="font-size:25px">0%</text></svg><h1 style="font-size:26px">Рахуємо вашу суму</h1><p id="what">Читаємо документи</p></div>`;
+// Кружечок іде, поки сервер справді звіряє документи; до 100 доходить лише з відповіддю.
+async function calculate(job) {
+  app.innerHTML = calcHtml(); window.scrollTo(0, 0); pct = 0;
+  const from = performance.now(), pace = demoOn ? 1700 : 7000; let end = 0, answer;
+  job.then(a => { answer = a; }, () => { answer = {error:'network'}; });
+  await new Promise(done => { const tick = now => {
+    if (answer && now - from > 2600 && !end) end = pct || .01;
+    pct = end ? Math.min(100, pct + 2.4) : 94 * (1 - Math.exp(-(now - from) / pace));
+    const arc = $('arc'); if (arc) { arc.style.strokeDashoffset = 326.7 * (1 - pct / 100); $('pct').textContent = Math.round(pct) + '%'; const w = STAGES.filter(x => pct >= x[0]).pop()[1]; if ($('what').textContent !== w) $('what').textContent = w; }
+    if (pct >= 100 || (answer && answer.error)) return done(); setTimeout(() => tick(performance.now()), 33); }; tick(performance.now()); });
+  return answer;
+}
 function docsHtml() {
   const left = view.missing.length, any = view.tooOld || view.slots.some(s => s.files.length || s.have || s.later);
   return `${stepsHtml(1)}<h1>${left ? 'Документи' : 'Усе на місці'}</h1>
-  <p class="lead">${left ? 'Щоб порахувати, досить свідоцтва. Паспорт і код можна не скидати, просто скажіть, чи вони є.' : 'Натисніть кнопку внизу і побачите результат.'}</p>
+  <p class="lead">${left ? 'Почніть зі свідоцтва. Чим більше завантажите, тим точніша відповідь. Паспорт, код і прописку можна поки лише позначити.' : 'Натисніть кнопку внизу і побачите результат.'}</p>
   ${demoOn ? '<div class="ok">Демонстрація. Файли нікуди не надсилаються.</div>' : ''}
   ${view.tooOld ? '<div class="warn">Малюку вже понад півтора року, тож строки на ці виплати, найімовірніше, минули. Документи можна не завантажувати: подивимось вашу заявку і напишемо.</div>' : ''}
-  ${view.slots.map(s => { const mine = queue.filter(x => x.slot === s.id); return `<section class="card slot" id="s-${s.id}"><div class="top"><h2>${esc(s.title)}</h2>${(s.done && !s.more) || s.later === 'have' ? '<span class="tag">Є</span>' : ''}</div>
+  ${view.slots.map(s => { const mine = queue.filter(x => x.slot === s.id); return `<section class="card slot" id="s-${s.id}"><div class="top"><h2>${esc(s.title)}</h2>${s.done && !s.more ? '<span class="tag">Є</span>' : ''}</div>
     <p class="muted">${esc(s.have && !s.files.length ? 'Ви вже надсилали в чат. Додавати ще раз не треба.' : s.hint)}</p>
     ${s.files.map(fileHtml).join('')}
-    ${mine.map(x => x.error ? `<div class="file bad" role="alert"><div><b>${esc(x.name)}</b><div>${esc(err(x.error))}</div></div><button data-drop="${x.key}">Прибрати</button></div>` : `<div class="file wait" aria-live="polite"><div><b>${esc(x.name)}</b><div>${x.state === 'check' ? 'Автоматично перевіряємо документ…' : x.state === 'up' ? 'Завантажуємо…' : 'У черзі'}</div></div></div>`).join('')}
+    ${mine.map(x => x.error ? `<div class="file bad" role="alert"><div><b>${esc(nice(x.name))}</b><div>${esc(err(x.error))}</div></div><button data-drop="${x.key}">Прибрати</button></div>` : `<div class="file wait" aria-live="polite"><div><b>${esc(nice(x.name))}</b><div>${x.state === 'check' ? 'Автоматично перевіряємо документ…' : x.state === 'up' ? 'Завантажуємо…' : 'У черзі'}</div></div></div>`).join('')}
     ${s.more ? `<p class="more">${esc(s.more)}</p>` : ''}
     ${s.confirm && !s.files.length && !mine.length && !s.have && !open.has(s.id) ? `<div class="lat"><button data-later="${s.id}" data-v="have" aria-pressed="${s.later === 'have'}">${s.id === 'extract' ? 'Прописана в Україні' : 'Є'}</button><button data-later="${s.id}" data-v="none" aria-pressed="${s.later === 'none'}">Немає</button></div>
-    ${s.later === 'none' ? `<p class="help">${esc(HELP[s.id])}</p>` : s.later === 'have' ? '<p class="help">Добре. Покажете юристу, коли будете готові.</p>' : ''}<button class="linkbtn" data-open="${s.id}">Завантажити зараз</button></section>` : `${CAN_SHOOT ? `<button class="btn shoot" data-shoot="${s.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>${s.files.length ? 'Сканувати ще' : 'Сканувати камерою'}</button>` : `<button class="btn shoot" data-phone="${s.id}">Сканувати телефоном</button>`}
+    ${s.later === 'none' ? `<p class="help">${esc(HELP[s.id])}</p>` : s.later === 'have' ? `<p class="help">Добре. Щоб порахувати точно, краще завантажити: ${s.id === 'extract' ? 'у витягу видно, чи прописка чинна' : 'без документа рахуємо з ваших слів'}.</p>` : ''}<button class="linkbtn" data-open="${s.id}">Завантажити зараз</button></section>` : `${CAN_SHOOT ? `<button class="btn shoot" data-shoot="${s.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>${s.files.length ? 'Сканувати ще' : 'Сканувати камерою'}</button>` : `<button class="btn shoot" data-phone="${s.id}">Сканувати телефоном</button>`}
     ${phone === s.id ? phoneHtml() : ''}
     <label class="add">${s.files.length ? 'Додати ще' : CAN_SHOOT ? 'Вибрати з телефону' : 'Завантажити файл'}<input type="file" multiple accept="image/*,application/pdf" data-slot="${s.id}" aria-label="${esc(s.title)}: вибрати фото або файл"></label>
     ${!s.done && !mine.length && !s.confirm ? `<div class="lat"><button data-later="${s.id}" data-v="later" aria-pressed="${s.later === 'later'}">Додам пізніше</button><button data-later="${s.id}" data-v="none" aria-pressed="${s.later === 'none'}">Ще не маю</button></div>${s.later === 'none' ? `<p class="help">${esc(HELP[s.id])}</p>` : ''}` : ''}</section>`}`; }).join('')}
+  ${view.about.pregnant ? '' : prepHtml()}
   ${any || queue.length ? `<div class="card warm"><label class="f">Хочете щось додати? Напишіть<textarea id="comment" maxlength="1000">${esc(comment)}</textarea></label>
     ${left ? `<p class="muted" style="color:#7A5A55">Ще немає: ${esc(view.missing.join(', '))}. Можна надіслати й так.</p>` : ''}
     ${note ? `<div class="warn" role="alert" style="margin:12px 0 0">${esc(note)}</div>` : ''}
@@ -326,19 +367,19 @@ function saveHtml() {
     <a class="btn dark" href="https://t.me/share/url?url=${encodeURIComponent(myLink())}&text=${encodeURIComponent('Мої документи для виплат, продовжити тут')}" target="_blank" rel="noopener">Надіслати собі в Telegram</a>
     <button class="btn light" id="copy">Скопіювати посилання</button><p class="fine">Посилання особисте, діє 30 днів. Не пересилайте його іншим.</p></div>`;
 }
-let pack = '11000', stage = 'result', slot = '', payOk = false;
+let pack = '11000', stage = 'result', slot = '', how = 'diia', way = 'iban';
 const PACKS = [['11000','Усі три виплати','вигідніше на 2 500 грн'],['6000','Допомога при народженні','50 000 грн'],['5000','Допомога до року','7 000 на місяць'],['2500','Пакунок малюка','8 451 грн']];
 const packHtml = () => PACKS.map(x => `<label class="opt${x[0] === pack ? ' on' : ''}"><input type="radio" name="pack" value="${x[0]}"${x[0] === pack ? ' checked' : ''}><span>${x[1]}<small>${x[2]}</small></span><b>${uah(x[0])} грн</b></label>`).join('');
 function doneHtml() {
   const o = view.offer || {level:'lawyer', items:[], checks:[], reasons:[]}, left = view.missing.length;
   if (o.level === 'clear' && demoOn && stage !== 'result') return checkoutHtml();
-  const checks = `<div class="card"><h2 style="margin-bottom:14px">Що ми побачили</h2><ul class="oks">${o.checks.map(x => `<li>${esc(x)}</li>`).join('')}${o.reasons.map(x => `<li class="q">${esc(x)}</li>`).join('')}</ul></div>`;
+  const checks = `<div class="card"><h2 style="margin-bottom:14px">Що ми побачили</h2><ul class="oks">${o.checks.map(x => `<li>${esc(x)}</li>`).join('')}${o.reasons.map(x => `<li class="q">${esc(x)}</li>`).join('')}</ul>${(o.said || []).length ? `<h2 style="margin:20px 0 6px">З ваших слів</h2><p class="muted" style="margin-bottom:12px">Цих документів ми ще не бачили, тому точно сказати не можемо. Завантажте, і відповідь буде точною.</p><ul class="oks">${o.said.map(x => `<li class="said">${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
   if (o.level !== 'clear') return `${stepsHtml(2)}<h1>Вашу справу подивиться юрист</h1><p class="lead">Є моменти, які не можна рахувати автоматично. Перевіримо і напишемо вам, на що можна подавати. Це безкоштовно.</p>${checks}
     ${left ? `<button class="btn" id="more">Додати документи</button>${saveHtml()}` : '<button class="btn light" id="more">Додати ще документи</button>'}${tgBtn}`;
-  return `${stepsHtml(2)}<h1>Попередньо все сходиться</h1>
+  return `${stepsHtml(2)}<h1>Вам є на що подавати</h1>
   <div class="total"><small>Можна подавати на суму до</small><strong>${uah(o.total)} грн</strong>${o.items.map(x => `<div class="price"><span>${esc(x.title)}, ${esc(x.note)}</span><b>${uah(x.amount)}</b></div>`).join('')}</div>
   ${checks}
-  <div class="card"><h2 style="margin-bottom:8px">Важливо знати</h2><p class="muted">7 000 на місяць і Пакунок приходять на спеціальний рахунок Дія.Картки: ними платять у дитячих магазинах України, готівкою не зняти. По Пакунку для сімей за кордоном є ризик відмови.</p><p class="muted" style="margin-top:8px">Це попередній підрахунок. Документи ще перевіряє юрист, рішення про виплату ухвалює Пенсійний фонд.</p></div>
+  <div class="card"><h2 style="margin-bottom:8px">Важливо знати</h2><p class="muted">7 000 на місяць і Пакунок приходять на спеціальний рахунок Дія.Картки: ними платять у дитячих магазинах України, готівкою не зняти. По Пакунку для сімей за кордоном є ризик відмови.</p><p class="muted" style="margin-top:8px">Перед поданням документи перевіряє юрист. Рішення про виплату ухвалює Пенсійний фонд.</p></div>
   ${!o.payable ? `<div class="card warm"><h2>Лишився один документ</h2><p style="font-size:15.5px;line-height:1.5">Витяг про місце проживання. Без чинної прописки в Україні можуть відмовити, тому спершу перевіримо її, а тоді вже оплата. Витяг безкоштовний, замовляється в Дії.</p><button class="btn" id="addx">Додати витяг</button></div>` : view.wants && !demoOn ? '<div class="ok">Записали ваш вибір. Юрист перевірить документи, і ми напишемо вам про оплату і час зустрічі.</div>' : `<div class="card warm"><h2>Оформлюємо?</h2>${packHtml()}
     ${note ? `<div class="warn" role="alert" style="margin:14px 0 0">${esc(note)}</div>` : ''}
     <button class="btn" id="go"${busy ? ' disabled' : ''}>${demoOn ? `Оформити за ${uah(pack)} грн` : 'Так, хочу оформити'}</button>
@@ -360,10 +401,14 @@ function checkoutHtml() {
   if (stage === 'deal') return `${stepsHtml(3)}<h1>Договір</h1>${demoBar}<p class="lead">Коротко, про що домовляємось. Повний текст за посиланням нижче.</p>
     <div class="card"><ul class="oks"><li>Послуга: ${p[1].toLowerCase()}, ${uah(pack)} грн. Інших платежів за нашу роботу немає.</li><li>Юрист готує заяви, ви підписуєте і подаєте їх самі, він поруч онлайн.</li><li>Протягом 14 днів можна відмовитись. Якщо ще не почали готувати заяви, повертаємо 100%.</li><li>Ваші документи бачать лише ті, хто веде справу.</li><li class="q">Рішення про виплату ухвалює Пенсійний фонд. Гарантувати його не може ніхто.</li></ul>
     <p class="fine"><a href="/umovy#oferta" target="_blank" rel="noopener">Повний текст договору</a></p></div>
-    <div class="card"><p class="cap">${esc(form.name || 'Ваше ім\'я')}, підпишіть пальцем</p><canvas id="sign" class="sign" aria-label="Поле для підпису"></canvas><button class="linkbtn" id="unsign">Стерти</button>
-    <button class="btn" id="signed" data-stage="pay" disabled>Підписати і перейти до оплати</button><p class="fine" style="text-align:center">Копію договору надішлемо вам у месенджер.</p></div><button class="linkbtn" data-stage="result">Назад до результату</button>`;
-  if (stage === 'pay') return `${stepsHtml(3)}<h1>Оплата</h1>${demoBar}<div class="card"><div class="price"><span>${p[1]}</span><b>${uah(pack)} грн</b></div><p class="fine">Супровід: юрист готує заяви, разом подаєте онлайн, стежимо до рішення Пенсійного фонду.</p>
-    <button class="btn" data-stage="book">Сплатити ${uah(pack)} грн</button><p class="fine" style="text-align:center">Картка, Apple Pay або Google Pay. Оплачуючи, погоджуєтесь з <a href="/umovy#oferta" target="_blank" rel="noopener">публічною офертою</a>.</p></div><button class="linkbtn" data-stage="result">Назад до результату</button>`;
+    <div class="card"><h2 style="margin-bottom:4px">Як підпишете?</h2><div class="lat"><button data-how="diia" aria-pressed="${how === 'diia'}">Дія.Підпис</button><button data-how="hand" aria-pressed="${how === 'hand'}">Пальцем на екрані</button></div>
+    ${how === 'diia' ? '<p class="help">Відкриється Дія, ви перевірите договір і підтвердите підпис. Ключі й паролі нам не потрібні.</p><button class="btn" data-stage="pay">Підписати в Дії</button>' : `<p class="cap" style="margin-top:16px">${esc(form.name || 'Ваше ім\'я')}, підпишіть тут</p><canvas id="sign" class="sign" aria-label="Поле для підпису"></canvas><button class="linkbtn" id="unsign">Стерти</button><button class="btn" id="signed" data-stage="pay" disabled>Підписати і перейти до оплати</button>`}
+    <p class="fine" style="text-align:center">Копію договору надішлемо вам у месенджер.</p></div><button class="linkbtn" data-stage="result">Назад до результату</button>`;
+  if (stage === 'pay') return `${stepsHtml(3)}<h1>Оплата</h1>${demoBar}<div class="card"><div class="price"><span>${p[1]}</span><b>${uah(pack)} грн</b></div>
+    <div class="lat"><button data-way="iban" aria-pressed="${way === 'iban'}">Український банк</button><button data-way="card" aria-pressed="${way === 'card'}">Картка іншої країни</button></div>
+    ${way === 'iban' ? `<p class="help">Натисніть, і відкриється ваш банк з готовою сумою. Лишиться підтвердити.</p><div class="iban"><span><b>UA00 0000 0000 0000</b><br>Призначення: справа 124</span></div><button class="btn" data-stage="wait">Відкрити застосунок банку</button>` : `<p class="help">Visa, Mastercard, Apple Pay або Google Pay будь-якої країни.</p><button class="btn" data-stage="wait">Сплатити ${uah(pack)} грн</button>`}
+    <p class="fine" style="text-align:center">Щойно гроші надійдуть, відкриється вибір часу.</p></div><button class="linkbtn" data-stage="deal">Назад до договору</button>`;
+  if (stage === 'wait') return `${stepsHtml(3)}<h1>Чекаємо на оплату</h1>${demoBar}<div class="card"><div class="skel"></div><p class="lead" style="margin:0">Сторінка оновиться сама. Можна закрити, ми напишемо вам, коли гроші надійдуть.</p></div>`;
   if (stage === 'book') return `${stepsHtml(3)}<h1>Оплату отримали. Оберіть час</h1>${demoBar}<p class="lead">Юрист буде з вами онлайн і допоможе подати заяви. Час київський.</p>
     <div class="card">${days().map(d => `<p class="cap">${d}</p><div class="slots">${['10:00','11:00','14:00','16:00'].map(t => `<button data-slot-time="${d}, ${t}" aria-pressed="${slot === `${d}, ${t}`}">${t}</button>`).join('')}</div>`).join('')}<button class="btn" data-stage="end"${slot ? '' : ' disabled'}>${slot ? 'Записатись' : 'Оберіть час'}</button></div>`;
   return `${stepsHtml(3)}<h1>Готово, ви записані</h1>${demoBar}<div class="total"><small>Зустріч з юристом</small><strong style="font-size:clamp(24px,7vw,32px)">${esc(slot)}</strong><span>Посилання на зустріч надішлемо вам у месенджер.</span></div>
@@ -476,7 +521,7 @@ async function openCam(slot) {
       <div class="bar two"><button class="btn ${soft ? '' : 'light'}" data-c="again">Перезняти</button><button class="btn ${soft ? 'light' : ''}" data-c="keep">Залишити</button></div>`;
     box.querySelector('.x').onclick = close;
     box.querySelector('[data-c=again]').onclick = live;
-    box.querySelector('[data-c=keep]').onclick = () => { const label = (SHOTS[slot][n] || `Сторінка ${n + 1}`) + '.jpg'; n++; enqueue(slot, [new File([blob], label, {type:'image/jpeg'})]); live(); };
+    box.querySelector('[data-c=keep]').onclick = () => { const label = `${SHOTS[slot][n] || `${SHOTS[slot][0].split(',')[0]}, сторінка ${n + 1}`}.jpg`; n++; enqueue(slot, [new File([blob], label, {type:'image/jpeg'})]); live(); };
     box.querySelector(soft ? '[data-c=again]' : '[data-c=keep]').focus({preventScroll:true});
   }
   live();
@@ -504,8 +549,12 @@ function bind() {
   if ($('addx')) $('addx').onclick = () => { open.add('extract'); view.step = 'docs'; render(); $('s-extract').scrollIntoView({block:'center'}); };
   if ($('sign')) signPad($('sign'));
   if ($('go')) $('go').onclick = async () => { if (busy) return; if (demoOn) { stage = 'deal'; render(); window.scrollTo(0, 0); return; } busy = true; note = ''; render(); const r = await call({op:'want', service:pack}); busy = false; if (r.error) note = err(r.error); else view = r; render(); };
-  app.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { stage = b.dataset.stage; render(); window.scrollTo(0, 0); });
+  app.querySelectorAll('[data-stage]').forEach(b => b.onclick = () => { stage = b.dataset.stage; render(); window.scrollTo(0, 0); if (stage === 'wait') setTimeout(() => { if (stage === 'wait') { stage = 'book'; render(); } }, 2500); });
+  app.querySelectorAll('[data-how]').forEach(b => b.onclick = () => { how = b.dataset.how; render(); });
+  app.querySelectorAll('[data-way]').forEach(b => b.onclick = () => { way = b.dataset.way; render(); });
   app.querySelectorAll('[data-slot-time]').forEach(b => b.onclick = () => { slot = b.dataset.slotTime; render(); });
+  app.querySelectorAll('[data-prep]').forEach(b => b.onclick = async () => { if (busy || working) return; const k = b.dataset.prep, was = view.prep, v = (was || {})[k] === b.dataset.v ? '' : b.dataset.v; view.prep = {...was, [k]:v}; render(); const r = await call({op:'prep', what:k, value:v}); if (r.error) { view.prep = was; note = err(r.error); } else if (!queue.length) view = r; render(); });
+  app.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { const z = document.createElement('button'); z.id = 'zoom'; z.setAttribute('aria-label', 'Закрити перегляд'); z.innerHTML = `<img src="${thumbs[b.dataset.zoom]}" alt="Ваш документ">`; z.onclick = () => { z.remove(); b.focus(); }; z.onkeydown = e => { if (e.key === 'Escape') z.click(); }; document.body.append(z); z.focus(); });
   app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => { open.add(b.dataset.open); render(); });
   app.querySelectorAll('[data-phone]').forEach(b => b.onclick = () => { phone = b.dataset.phone; render(); clearInterval(poll); if (phone && !demoOn) poll = setInterval(async () => { if (document.hidden || busy || working || !phone) return; const r = await call({op:'read'}); if (!r.error && JSON.stringify(r) !== JSON.stringify(view) && !busy && !working) { view = r; render(); } }, 5000); });
   drawQr();
@@ -523,7 +572,7 @@ function bind() {
   app.querySelectorAll('[data-shoot]').forEach(b => b.onclick = () => openCam(b.dataset.shoot));
   app.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => { queue = queue.filter(x => x.key !== b.dataset.drop); render(); });
   app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { if (working || busy) return; b.disabled = true; b.textContent = '…'; const r = await call({op:'remove', id:b.dataset.del}); if (r.error) note = err(r.error); else { note = ''; view = r; } render(); });
-  if ($('done')) $('done').onclick = async () => { if (busy || working) return; keep(); busy = true; note = ''; render(); const r = await call({op:'done', comment}); busy = false; if (r.error) note = err(r.error); else { px('SubmitApplication'); phone = ''; clearInterval(poll); stage = 'result'; view = r; queue = []; comment = ''; window.scrollTo(0, 0); } render(); };
+  if ($('done')) $('done').onclick = async () => { if (busy || working) return; keep(); busy = true; note = ''; const r = await calculate(call({op:'done', comment})); busy = false; if (r.error) note = err(r.error); else { px('SubmitApplication'); phone = ''; clearInterval(poll); stage = 'result'; view = r; queue = []; comment = ''; window.scrollTo(0, 0); } render(); };
   app.querySelectorAll('[data-later]').forEach(b => b.onclick = async () => { if (busy || working) return; const x = view.slots.find(y => y.id === b.dataset.later), v = x.later === b.dataset.v ? '' : b.dataset.v, was = x.later; x.later = v || undefined; render(); const r = await call({op:'later', slot:x.id, value:v}); if (r.error) { x.later = was; note = err(r.error); } else if (!queue.length) view = r; render(); });
   if ($('copy')) $('copy').onclick = async () => { const b = $('copy'); try { await navigator.clipboard.writeText(myLink()); b.textContent = 'Скопійовано'; } catch { prompt('Скопіюйте посилання', myLink()); } };
   if ($('more')) $('more').onclick = () => { stage = 'result'; view.step = 'docs'; render(); window.scrollTo(0, 0); };
@@ -543,12 +592,14 @@ async function shrink(file) {
   } catch { return file; }
 }
 async function one(x) {
+  const before = new Set((view.slots || []).flatMap(s => s.files.map(f => f.id)));
+  const remember = blob => { const f = view.slots.flatMap(s => s.files).find(f => !before.has(f.id)); if (f && blob.type.startsWith('image/') && !/hei[cf]/.test(blob.type)) thumbs[f.id] = URL.createObjectURL(blob); };
   const step = s => { x.state = s; render(); };
   step('up');
   const blob = await shrink(x.file), mime = blob.type || (/\.heic$/i.test(x.name) ? 'image/heic' : /\.pdf$/i.test(x.name) ? 'application/pdf' : '');
   if (!TYPES.includes(mime)) return 'bad_type';
   if (blob.size > MAX) return 'too_big';
-  if (demoOn) { await new Promise(r => setTimeout(r, 500)); step('check'); await new Promise(r => setTimeout(r, 900)); view = demo.file(x.slot, x.name); return ''; }
+  if (demoOn) { await new Promise(r => setTimeout(r, 500)); step('check'); await new Promise(r => setTimeout(r, 900)); view = demo.file(x.slot, x.name); remember(blob); return ''; }
   const u = await call({op:'url', mime, size:blob.size});
   if (u.error) return u.error;
   try { const r = await fetch(u.url, {method:'PUT', headers:{'Content-Type':mime}, body:blob, referrerPolicy:'no-referrer'}); if (!r.ok) return 'upload_failed'; } catch { return 'upload_failed'; }
@@ -557,7 +608,7 @@ async function one(x) {
   // Зв'язок обірвався під час перевірки: той самий файл удруге не збережеться.
   if (r.error === 'network') { await new Promise(d => setTimeout(d, 2500)); r = await call({op:'file', slot:x.slot, path:u.path, name:x.name}); }
   if (r.error) return r.error;
-  view = {...r, step:'docs'};
+  view = {...r, step:'docs'}; remember(blob);
   return '';
 }
 async function work() {
