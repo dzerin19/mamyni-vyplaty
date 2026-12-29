@@ -195,6 +195,11 @@ header{position:relative}
 .back{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 2px;padding:0 10px 0 0;border:0;background:none;color:#5E4C52;font:700 15px 'e-Ukraine',system-ui,sans-serif;cursor:pointer}
 .count{font-size:14.5px;font-weight:700;color:var(--accent-d);margin:0 0 2px}
 .big{display:grid;gap:10px;margin:20px 0 6px}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+h1.q{font-size:clamp(23px,5.8vw,32px);line-height:1.18}
+#nickf[hidden]{display:none}
+.fact{border-top:1px solid var(--line);padding:12px 0}.fact:first-of-type{border-top:0}.fact b{display:block;font-size:15.5px;line-height:1.35}.fact p{font-size:15px;line-height:1.5;color:#5E4C52;margin-top:4px}
+.ready{height:10px;border-radius:5px;background:rgba(255,255,255,.75);overflow:hidden;margin:10px 0 12px}.ready i{display:block;height:100%;background:#2F7D62;border-radius:5px}
 .big button{display:flex;align-items:center;min-height:62px;width:100%;padding:12px 22px;border:1.5px solid #F3C3B1;border-radius:22px;background:#FFE1D2;color:var(--ink);font:700 17px/1.3 'e-Ukraine',system-ui,sans-serif;text-align:left;cursor:pointer}
 .big.two{grid-template-columns:1fr 1fr}.big.two button{justify-content:center;text-align:center}
 .big button:hover{border-color:var(--accent)}.big button[aria-pressed=true]{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
@@ -282,13 +287,13 @@ const $ = id => document.getElementById(id);
 const DEMO_CONSULT = {state:'consult', pay:[{price:990, full:990, url:'https://ibanoplata.com/iban-qr/ab39320dcc9a4e1cbbdcbb5255fc78de'}]}, DEMO_REST = [[11000,'019002e5aebc4f8586ca643417e41226'],[6000,'68ac7f85f9f644d7aa77055c7585443f'],[5000,'eac1405146bb4806955d489d57571522'],[2500,'17143c40617945dc8245d3917b6062ea']];
 const demo = {n:0, view:null,
   start(b){ const abroad = !/^\s*укра/i.test(b.country||''); const S=[['birth','Свідоцтво про народження дитини','Усі сторінки. Якщо є апостиль, його теж.'],['translation','Переклад свідоцтва українською','Якщо ще немає, організуємо.'],['extract','Адреса в Україні','Витяг про місце проживання, його можна безкоштовно замовити в Дії.'],['passport','Ваш паспорт','Фото ID-картки з двох боків або сторінок книжечки. Прострочена теж підходить.'],['code','Ваш код (РНОКПП)','Фото картки або довідки з кодом.']].filter(s=>s[0]==='birth'?!b.pregnant:s[0]==='translation'?!b.pregnant&&abroad:true);
-    const m=b.birth?(Date.now()-Date.parse(b.birth))/2629800000:0;this.view={step:'docs',questions:b.pregnant?[]:[{id:'got',options:['none','birth','care','box','refused']},{id:'extra',options:['none','twins','disabled','many']}],answers:{},tooOld:m>19,about:{birth:b.birth,pregnant:b.pregnant,country:b.country},slots:S.map(s=>({id:s[0],title:s[1],hint:s[2],confirm:['passport','code','extract'].includes(s[0]),have:false,done:false,more:'',files:[]}))}; return this.out(); },
+    const m=b.birth?(Date.now()-Date.parse(b.birth))/2629800000:0;this.view={step:'docs',questions:b.pregnant?[]:Object.keys(ASK).filter(k=>abroad||k!=='trans').map(id=>({id,options:id==='cert'?(/польщ/i.test(b.country)?['full','short','unsure','none']:!abroad||/чех/i.test(b.country)?['have','none']:['apo','plain','unsure','none']):Object.keys(ASK[id][2])})),answers:{},tooOld:m>19,about:{birth:b.birth,pregnant:b.pregnant,country:b.country},slots:S.map(s=>({id:s[0],title:s[1],hint:s[2],confirm:['passport','code','extract'].includes(s[0]),have:false,done:false,more:'',files:[]}))}; return this.out(); },
   // Консультацію пропонуємо, як сервер: малюк 2026 року, рік ще не минув, є що оформлювати.
-  sell(){ const v=this.view,g=(v.answers||{}).got||[],b=v.about.birth; if(['talk','pay','book'].includes((v.flow||{}).state))return; v.flow=!v.about.pregnant&&b>='2026-01-01'&&g.length&&g.filter(x=>x!=='refused').length<3?{...DEMO_CONSULT}:{state:'none',pay:[]}; },
+  sell(){ const v=this.view,g=(v.answers||{}).got||[],b=v.about.birth; if(['talk','pay','book'].includes((v.flow||{}).state))return; v.flow=!v.about.pregnant&&b>='2026-01-01'&&g.length&&g.filter(x=>x!=='refused').length<3&&!((v.answers||{}).pass||[]).includes('none')?{...DEMO_CONSULT}:{state:'none',pay:[]}; },
   rest(){ const g=this.view.answers.got||[],has=k=>!g.includes(k); this.view.flow={state:'pay',credit:990,pay:DEMO_REST.filter(x=>({6000:has('birth'),5000:has('care'),2500:has('box')})[x[0]]??(has('birth')&&has('care')&&has('box'))).map(x=>({full:x[0],price:x[0]-990,url:'https://ibanoplata.com/iban-qr/'+x[1]}))}; },
   out(){ const v=this.view; const P=v.slots.find(s=>s.id==='passport'),K=v.slots.find(s=>s.id==='code');K.auto=P.files.filter(f=>f.ok).length>1&&!K.files.length; for(const s of v.slots){s.done=s.auto||s.files.some(f=>f.ok);if(s.done)delete s.later} v.missing=v.slots.filter(s=>!s.done&&s.later!=='have').map(s=>s.title); return JSON.parse(JSON.stringify({...v, chat:this.chat || []})); },
   file(slot,name){ const s=this.view.slots.find(x=>x.id===slot), k=this.n++; this.view.step='docs'; const bad=k===1&&slot!=='extract'; s.files.push({id:'d'+k,name,ok:!bad,messages:bad?['Погано видно. Перезніміть, будь ласка, рівно і без відблисків.']:[]}); s.more=slot==='passport'&&s.files.filter(f=>f.ok).length===1?'Додайте ще зворотний бік ID-картки.':''; return this.out(); },
-  post(b){ if(b.op==='start')return this.start(b); if(b.op==='remove'){for(const s of this.view.slots){s.files=s.files.filter(f=>f.id!==b.id);if(!s.files.length)s.more=''}return this.out()} if(b.op==='later'){const s=this.view.slots.find(x=>x.id===b.slot);s.later=b.value||undefined;return this.out()} if(b.op==='prep'){this.view.prep={...this.view.prep,[b.what]:b.value};return this.out()} if(b.op==='answer'){const A=this.view.answers={...(this.view.answers||{})};const w=A[b.what]||[];A[b.what]=b.value==='none'?['none']:w.includes(b.value)?w.filter(x=>x!==b.value):[...w.filter(x=>x!=='none'),b.value];this.sell();return this.out()} if(b.op==='want'){this.view.wants=b.service;return this.out()} if(b.op==='ask'){const m=this.chat=[...(this.chat||[]),{id:'q'+this.n++,me:true,text:b.text}];return {chat:m}} if(b.op==='paid'&&b.service==='990'){this.view.flow={state:'talk',pending:true,pay:[]};return this.out()} if(b.op==='paid'){this.view.flow={state:'book',pending:true,watching:false,pay:[],book:'/booking?demo=1',claimed:b.service+' грн'};return this.out()} if(b.op==='done'){const v=this.view,A=v.about,ok=id=>{const s=v.slots.find(x=>x.id===id);return s&&(s.done||s.later==='have')},seen=id=>v.slots.find(x=>x.id===id)?.done,m=A.birth?(Date.now()-Date.parse(A.birth))/2629800000:99,land=(A.country||'').trim().toLowerCase(),R=[],C=[],W=[];
+  post(b){ if(b.op==='start')return this.start(b); if(b.op==='remove'){for(const s of this.view.slots){s.files=s.files.filter(f=>f.id!==b.id);if(!s.files.length)s.more=''}return this.out()} if(b.op==='later'){const s=this.view.slots.find(x=>x.id===b.slot);s.later=b.value||undefined;return this.out()} if(b.op==='prep'){this.view.prep={...this.view.prep,[b.what]:b.value};return this.out()} if(b.op==='answer'){const A=this.view.answers={...(this.view.answers||{})};const w=A[b.what]||[];A[b.what]=b.value==='none'||!['got','extra'].includes(b.what)?[b.value]:w.includes(b.value)?w.filter(x=>x!==b.value):[...w.filter(x=>x!=='none'),b.value];this.sell();return this.out()} if(b.op==='want'){this.view.wants=b.service;return this.out()} if(b.op==='ask'){const m=this.chat=[...(this.chat||[]),{id:'q'+this.n++,me:true,text:b.text}];return {chat:m}} if(b.op==='paid'&&b.service==='990'){this.view.flow={state:'talk',pending:true,pay:[]};return this.out()} if(b.op==='paid'){this.view.flow={state:'book',pending:true,watching:false,pay:[],book:'/booking?demo=1',claimed:b.service+' грн'};return this.out()} if(b.op==='done'){const v=this.view,A=v.about,ok=id=>{const s=v.slots.find(x=>x.id===id);return s&&(s.done||s.later==='have')},seen=id=>v.slots.find(x=>x.id===id)?.done,m=A.birth?(Date.now()-Date.parse(A.birth))/2629800000:99,land=(A.country||'').trim().toLowerCase(),R=[],C=[],W=[];
     if(A.pregnant)R.push('Ви ще вагітна: підкажемо, що можна оформити зараз, а що після пологів.');else{
     A.birth<'2026-01-01'?R.push('Малюк народився до 2026 року, для таких дітей інші суми.'):m>11?R.push('Строк подання вже близько або минув, тому рахує юрист.'):C.push('Строки ще не минули');
     if(ok('birth')){C.push('Свідоцтво про народження бачимо');if(['німеччина','бельгія','італія','іспанія','нідерланди'].includes(land))C.push('Апостиль є')}else R.push('Свідоцтво про народження малюка.');
@@ -332,7 +337,7 @@ async function load() {
   if (demoOn && q.get('all') === '1') {
     try { localStorage.removeItem('mv-booking-demo'); } catch {}
     demo.n = 10; demo.start({birth:new Date(Date.now() - 150 * 86400000).toISOString().slice(0, 10), country:'Польща', pregnant:false});
-    demo.view.answers = {got:['none'], extra:['none']}; if (q.get('paid') === '1') demo.view.flow = {state:'talk', pay:[]}; else demo.sell();
+    demo.view.answers = {got:['none'], extra:['none'], stay:['temp'], reg:['yes'], pass:['id'], code:['yes'], name:['diff'], cert:['full'], trans:['none'], leave:['none'], bank:['yes'], sign:['none']}; if (q.get('paid') === '1') demo.view.flow = {state:'talk', pay:[]}; else demo.sell();
     for (const [k, n] of [['birth','Свідоцтво'],['translation','Переклад'],['extract','Витяг'],['passport','ID-картка, лицьовий бік'],['passport','ID-картка, зворотний бік']]) demo.file(k, n);
     view = demo.out(); at = 'all'; bridge('all', finish); return render();
   }
@@ -353,7 +358,7 @@ async function load() {
 
 const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const uah = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
-const stepsHtml = n => `<ol class="steps" aria-label="Кроки">${['Про вас','Консультація','Документи','Подача'].map((x, i) => `<li class="${i === n ? 'on' : i < n ? 'was' : ''}"${i === n ? ' aria-current="step"' : ''}>${x}</li>`).join('')}</ol>`;
+const stepsHtml = n => `<ol class="steps" aria-label="Кроки">${['Про вас','Розбір','Документи','Подача'].map((x, i) => `<li class="${i === n ? 'on' : i < n ? 'was' : ''}"${i === n ? ' aria-current="step"' : ''}>${x}</li>`).join('')}</ol>`;
 // Кожен екран: одне питання і одна головна дія. Телефон просимо, коли мама вже бачить суму.
 let start = q.get('b') === '1' ? 'date' : q.get('b') === '0' ? 'sum' : 'born';
 if (q.get('b') === '0') form.born = false;
@@ -397,7 +402,7 @@ function aboutHtml() {
       <div class="price"><span>Оформити Пакунок малюка</span><b>2 500 грн</b></div>
       <div class="sum3"><span><b>Усі три разом</b><small>економите 2 500 грн</small></span><b>11 000 грн</b></div>
       <p class="fine">Переклад свідоцтва, якщо потрібен, рахуємо окремо і кажемо ціну заздалегідь.</p></div></details>
-    <details class="fold"><summary>Як це відбувається?</summary><div><ol class="way"><li>Відповідаєте на кілька питань і бачите приблизну суму.</li><li>Оплачуєте консультацію 990 грн. Персональний менеджер пише вам, розбирає вашу ситуацію і документи.</li><li>Вирішили продовжити: доплачуєте решту, 990 грн уже враховано.</li><li>Юрист готує заяви, і ви подаєте їх онлайн разом.</li></ol></div></details>
+    <details class="fold"><summary>Як це відбувається?</summary><div><ol class="way"><li>Відповідаєте на короткі питання і бачите суму та розбір вашої ситуації. Це безкоштовно.</li><li>Оплачуєте консультацію 990 грн і одразу отримуєте свій план. Далі вам пише персональний менеджер.</li><li>Вирішили продовжити: доплачуєте решту, 990 грн уже враховано.</li><li>Юрист готує заяви, і ви подаєте їх онлайн разом.</li></ol></div></details>
     <details class="fold"><summary>Чи безпечно надсилати документи?</summary><div><ul class="oks"><li>Їх бачать лише ті, хто веде вашу справу.</li><li>Паролів, кодів банку і ключа підпису не просимо ніколи. Заяви підписуєте тільки ви.</li><li>Працюємо за <a href="/umovy#oferta" target="_blank" rel="noopener">публічним договором</a> з реквізитами і правилами повернення коштів.</li></ul></div></details>
     <p class="fine" style="text-align:center">Суми на 2026 рік. Рішення про виплату ухвалює Пенсійний фонд України.</p></div>` : ''}`;
   if (form.birth && !when.y) { const [a, b, c] = form.birth.split('-'); when = {d:c, m:b, y:a}; }
@@ -418,11 +423,11 @@ function aboutHtml() {
   <form id="about" novalidate><div class="card">
     ${isNew ? `<h2>${form.born ? 'Де вам зручно спілкуватись?' : 'Куди вам написати?'}</h2><label class="f">Ваш телефон<input id="contact" type="tel" inputmode="tel" maxlength="60" autocomplete="tel" placeholder="+49…" value="${esc(form.contact)}"></label>
     <p class="help" style="margin:-4px 0 16px">${form.born ? 'За ним вас знайде ваш менеджер. Дзвонити без потреби не будемо.' : 'З кодом країни.'}</p>` : ''}
-    ${isNew ? `<p class="f" style="margin-bottom:8px">Куди вам писати?</p><div class="msgr" role="group" aria-label="Месенджер">${[['telegram','Telegram'],['whatsapp','WhatsApp'],['viber','Viber']].map(x => `<button type="button" data-msgr="${x[0]}" aria-pressed="${form.messenger === x[0]}">${x[1]}</button>`).join('')}</div>` : ''}
+    ${isNew ? `<p class="f" style="margin-bottom:8px">Куди вам писати?</p><div class="msgr" role="group" aria-label="Месенджер">${[['telegram','Telegram'],['whatsapp','WhatsApp'],['viber','Viber']].map(x => `<button type="button" data-msgr="${x[0]}" aria-pressed="${form.messenger === x[0]}">${x[1]}</button>`).join('')}</div><label class="f" id="nickf"${form.messenger === 'telegram' ? '' : ' hidden'}>Ваш нік у Telegram, якщо є<input id="nick" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@nik" value="${esc(form.nick || '')}"><span class="help" style="display:block;font-weight:400;margin-top:6px">Дивіться в Telegram: Налаштування, «Ім'я користувача». Якщо номер прихований, за ніком ми вас точно знайдемо.</span></label>` : ''}
     <label class="agree"><input type="checkbox" id="consent"${form.consent ? ' checked' : ''}><span>Погоджуюсь на <a href="/umovy#zgoda" target="_blank" rel="noopener">обробку моїх даних і даних дитини</a></span></label>
     ${warnHtml()}
     <button class="btn" style="margin-top:16px"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : form.born ? 'Далі' : 'Надіслати'}</button>
-    ${form.born ? '<p class="nextup">Лишилось два короткі питання.</p>' : ''}
+    ${form.born ? '<p class="nextup">Далі короткі питання, лише натискати. Наприкінці безкоштовний розбір вашої ситуації.</p>' : ''}
   </div></form>`;
 }
 
@@ -444,9 +449,20 @@ function prepHtml() {
   const p = view.prep || {}, row = k => `<div class="lat">${PREP[k].map(x => `<button data-prep="${k}" data-v="${x[0]}" aria-pressed="${p[k] === x[0]}">${x[1]}</button>`).join('')}</div>`;
   return `<section class="card"><h2>Який у вас електронний підпис?</h2><p class="muted">Щоб юрист підготувався до зустрічі.</p>${row('sign')}${p.sign === 'none' ? '<p class="help">Допоможемо зробити. Найпростіше в застосунку Дія або monobank.</p>' : ''}</section>`;
 }
+// Кожне питання: заголовок, навіщо питаємо, назви відповідей, блок.
 const ASK = {
-  got:['Чи ви або батько дитини вже отримували щось із цього?', 'Щоб не подавати двічі на те саме. Можна обрати кілька.', {none:'Ні, нічого', birth:'50 000 при народженні', care:'Допомогу до року', box:'Пакунок малюка', refused:'Подавали, але відмовили'}],
-  extra:['Є щось із цього?', 'Від цього може залежати сума. Можна обрати кілька.', {none:'Ні, нічого', twins:'Двійня або більше', disabled:'У дитини є або оформлюємо інвалідність', many:'Маю троє або більше дітей до 18 років'}],
+  got:['Щось із цього ви або батько малюка вже отримали?', 'Щоб не подавати вдруге на те саме. Можна обрати кілька.', {none:'Ні, ще нічого', birth:'50 000 при народженні', care:'Допомогу до року', box:'Пакунок малюка', refused:'Подавали, але відмовили'}, 'Про вашу родину'],
+  extra:['Що з цього про вашу родину?', 'У таких родин сума може бути більшою. Можна обрати кілька.', {none:'Нічого з цього', twins:'Народилась двійня чи трійня', disabled:'У малюка інвалідність або оформлюємо її', many:'У мене троє чи більше дітей до 18 років'}, 'Про вашу родину'],
+  stay:['На яких умовах ви живете за кордоном?', 'Від цього залежить, які пояснення додати до заяви.', {temp:'Тимчасовий захист', visa:'Робота, навчання або віза', perm:'Постійне проживання', citizen:'Маю ще інше громадянство', home:'Я зараз в Україні'}, 'Про вашу родину'],
+  reg:['Ви зараз прописані в Україні?', 'Питаємо про адресу реєстрації, а не де живете. Її Пенсійний фонд перевіряє однією з перших.', {yes:'Так, прописка є', off:'Ні, мене зняли або я знялась', occupied:'Так, але місто в окупації', unsure:'Не впевнена'}, 'Про ваші документи'],
+  pass:['Який у вас український паспорт?', 'Прострочена ID-картка теж підходить.', {id:'ID-картка', book:'Книжечка', foreign:'Лише закордонний', none:'Українського паспорта немає'}, 'Про ваші документи'],
+  code:['Чи є у вас український код?', 'РНОКПП, його ще називають ідентифікаційним: десять цифр. Часто він є на звороті ID-картки.', {yes:'Так, є', none:'Ні, немає', unsure:'Не впевнена'}, 'Про ваші документи'],
+  name:['Прізвище та ім\'я однакові у вашому паспорті й у свідоцтві малюка?', 'Наприклад, після заміжжя прізвище могло змінитись. Через таку різницю заяву можуть повернути.', {same:'Так, однакові', diff:'Ні, відрізняються', unsure:'Не впевнена'}, 'Про ваші документи'],
+  cert:['Що зі свідоцтвом про народження малюка?', 'Апостиль це штамп або сторінка, що підтверджує документ для інших країн.', {apo:'Є, з апостилем', plain:'Є, але без апостиля', full:'Є повний витяг, odpis zupełny', short:'Є скорочений, odpis skrócony', have:'Уже є', unsure:'Є, але не знаю, чи воно підходить', none:'Ще не отримали'}, 'Про свідоцтво малюка'],
+  trans:['Свідоцтво вже переклали українською?', 'Немає перекладу? Організуємо, оригінал нікуди надсилати не треба.', {notary:'Так, з українським нотаріусом', local:'Так, у перекладача за кордоном', none:'Ще ні'}, 'Про свідоцтво малюка'],
+  leave:['Ви оформлювали українські декретні на цього малюка?', 'Від цього залежить, з якого місяця рахують допомогу до року.', {yes:'Так', none:'Ні', unsure:'Не впевнена'}, 'Про подачу'],
+  bank:['Чи є український рахунок або картка на ваше ім\'я?', 'Туди приходять виплати. Номер картки не питаємо.', {yes:'Так, є', none:'Ні, немає'}, 'Про подачу'],
+  sign:['Чим можете підписати заяву онлайн?', 'Підписуєте тільки ви. Ключ і пароль нам не потрібні.', {diia:'Дія.Підпис', key:'Підпис monobank, Приват24 чи іншого банку', none:'Ще нічим'}, 'Про подачу'],
 };
 const DOC = {
   birth:['Свідоцтво про народження малюка', 'Відскануйте всі сторінки. Є апостиль? Його теж.', 'Ще не маю свідоцтва'],
@@ -472,13 +488,26 @@ function firstOpen(again) {
   if (viaConsult()) return 'consult';
   const d = shown().find(x => !ready(x) && !(again ? x.later === 'none' : x.later) && !(again && x.id === 'translation')); return d ? 'd:' + d.id : 'all';
 }
+// Черга збереження: мама відповідає швидше, ніж сервер встигає.
+let saving = Promise.resolve(), unsaved = 0, saveErr = '';
+function save(id, v) {
+  unsaved++;
+  saving = saving.then(async () => { let r = await call({op:'answer', what:id, value:v}); if (r.error === 'network') { await new Promise(ok => setTimeout(ok, 1500)); r = await call({op:'answer', what:id, value:v}); } unsaved--; if (r.error) { saveErr = r.error; return; } if (!unsaved) view = {...view, answers:r.answers, flow:r.flow, slots:r.slots, missing:r.missing}; });
+}
+// Після останнього питання чекаємо, поки все збережеться, тоді показуємо розбір.
+async function afterAsk() {
+  await saving;
+  if (saveErr) { note = err(saveErr); saveErr = ''; const r = await call({op:'read'}); if (!r.error) view = {...r, step:'docs'}; at = firstOpen(); pause = ''; bridged.delete('consult'); }
+  else at = stopWhy() ? 'stop' : firstOpen();
+  render();
+}
 const go = x => { at = x; note = ''; info = ''; phone = ''; render(); window.scrollTo(0, 0); };
-const next = () => { const t = track(), was = at; at = t[Math.min(t.length - 1, t.indexOf(at) + 1)]; if (at === 'consult') bridge('consult'); if (was[0] === 'q' && at[0] === 'd' && shown().some(x => !ready(x))) bridge('docs'); if (at === 'all' && allIn()) bridge('all', finish); go(at); };
+const next = () => { const t = track(), was = at; if (was[0] === 'q' && (view.questions || []).every(x => answered(x.id)) && was.slice(2) === view.questions[view.questions.length - 1].id) { at = 'wait'; note = ''; bridge('consult'); render(); window.scrollTo(0, 0); return afterAsk(); } at = t[Math.min(t.length - 1, t.indexOf(at) + 1)]; if (at === 'consult') bridge('consult'); if (was[0] === 'q' && at[0] === 'd' && shown().some(x => !ready(x))) bridge('docs'); if (at === 'all' && allIn()) bridge('all', finish); go(at); };
 const allIn = () => !view.tooOld && !queue.length && !working && (view.questions || []).every(x => answered(x.id)) && view.slots.every(x => fine(x) && !lacks(x));
 // Перехід між блоками: сам показує, що зроблено і що лишилось, і сам іде далі. Кожен лише раз.
 const BRIDGE = {
-  ask:[0, 'Дякуємо, зберегли!', () => view.questions.length === 1 ? 'Тепер лише одне питання.' : view.questions.length === 2 ? 'Тепер два короткі питання.' : 'Тепер кілька коротких питань.', [['done','Приблизна сума'],['now','Короткі питання'],['','Консультація з менеджером'],['','Подача заяв']]],
-  consult:[1, 'Дякуємо, цього досить!', () => 'Далі з вами працюватиме персональний менеджер.', [['done','Приблизна сума'],['done','Короткі питання'],['now','Консультація з менеджером'],['','Подача заяв']]],
+  ask:[0, 'Дякуємо, зберегли!', () => 'Тепер про вас. Лише натискаєте відповідь, це десь дві хвилини. Наприкінці покажемо, що у вас уже добре, а що треба закрити.', [['done','Приблизна сума'],['now','Короткі питання'],['','Розбір вашої ситуації'],['','Подача заяв']]],
+  consult:[1, 'Розбираємо ваші відповіді', () => 'Звіряємо їх з вимогами до заяви, щоб показати, що вже добре, а що треба закрити.', [['done','Строки подання'],['done','Документи мами'],['now','Свідоцтво малюка'],['','Рахунок і підпис']]],
   docs:[2, 'Чудово, лишилось небагато!', () => 'Лишились документи. Не хвилюйтеся, перевірка безкоштовна: без них ми не побачимо, чи можете ви подавати і на яку суму.', [['done','Приблизна сума'],['done','Короткі питання'],['now','Документи'],['','Точна сума']]],
   all:[2, 'Усе додали, дякуємо!', () => 'Зараз усе перевіримо і порахуємо точну суму. Нічого натискати не треба.', [['done','Документи'],['now','Точна сума'],['','Подача заяв']]],
 };
@@ -488,15 +517,17 @@ function bridge(k, then) {
   if (bridged.has(k)) return; bridged.add(k); pause = k;
   setTimeout(() => { if (pause !== k) return; pause = ''; render(); window.scrollTo(0, 0); if (then) then(); }, k === 'docs' ? DOCS_MS : BRIDGE_MS);
 }
-function bridgeHtml() {
-  const [step, title, text, rows] = BRIDGE[pause];
+const bridgeHtml = () => bridgeOf(pause);
+function bridgeOf(k) {
+  const [step, title, text, rows] = BRIDGE[k];
   return `${stepsHtml(step)}<div class="bridge" role="status"><div class="okc" aria-hidden="true">✓</div><h1>${title}</h1><p class="lead">${text()}</p><ul class="ticks">${rows.map(x => tickHtml(x[0], x[1])).join('')}</ul><div class="load" aria-hidden="true"><i${pause === 'docs' ? ' style="animation-duration:5.4s"' : ''}></i></div></div>`;
 }
 const prev = () => { const t = track(), i = t.indexOf(at); return i > 0 ? back(t[i - 1]) : ''; };
 function askHtml(id) {
-  const [t, hint, names] = ASK[id], x = view.questions.find(y => y.id === id), v = (view.answers || {})[id], n = view.questions.findIndex(y => y.id === id);
-  return `${stepsHtml(0)}${prev()}${view.questions.length > 1 ? `<p class="count">Питання ${n + 1} з ${view.questions.length}</p>` : ''}<h1>${esc(t)}</h1>${hint ? `<p class="lead">${esc(hint)}</p>` : ''}
-    <div class="big${names ? '' : ' two'}">${(names && x.options.length > 2 ? x.options : ['no', 'yes']).map(o => `<button type="button" data-ans="${id}" data-v="${o}" aria-pressed="${Array.isArray(v) ? v.includes(o) : v === o}">${names ? names[o] : o === 'yes' ? 'Так' : 'Ні'}</button>`).join('')}</div>
+  const [t, why, names, part] = ASK[id], all = view.questions, x = all.find(y => y.id === id), v = (view.answers || {})[id] || [], n = all.indexOf(x), land = (view.about.country || '').toLowerCase();
+  const hint = id === 'cert' && !x.options.includes('apo') ? (land === 'польща' ? 'Для подання потрібен саме повний витяг: у скороченому немає вашої дати народження.' : 'Копія чи фото теж рахується, оригінал надсилати не треба.') : why;
+  return `${stepsHtml(0)}${prev()}<div class="prog" role="progressbar" aria-label="Питання" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${n + 1}"><i style="width:${Math.round((n + 1) / all.length * 100)}%"></i></div><p class="count">${part}, ${n + 1} з ${all.length}</p><h1 class="q">${esc(t)}</h1><p class="lead">${esc(hint)}</p>
+    <div class="big">${x.options.map(o => `<button type="button" data-ans="${id}" data-v="${o}" aria-pressed="${v.includes(o)}">${names[o]}</button>`).join('')}</div>
     ${warnHtml()}${answered(id) ? '<button type="button" class="btn" id="next" style="margin-top:14px">Далі</button>' : ''}`;
 }
 const STAGES = [[0,'Читаємо документи'],[34,'Звіряємо імена і дати'],[62,'Перевіряємо строки подання'],[84,'Рахуємо суму']];
@@ -558,7 +589,10 @@ function allHtml() {
     ${left.length ? `<p class="nextup">Можна і зараз: покажемо, чого саме бракує. Решту додасте, коли буде під рукою.</p><div style="margin-top:22px">${saveHtml()}</div>` : ''}`;
 }
 function docsHtml() {
-  if (!track().includes(at)) at = firstOpen();
+  if (at === 'wait') return bridgeOf('consult');
+  if (at === 'stop') return stopHtml();
+  if (!track().includes(at)) at = stopWhy() ? 'stop' : firstOpen();
+  if (at === 'stop') return stopHtml();
   return at === 'consult' ? consultHtml() : at === 'all' ? allHtml() : at[0] === 'q' ? askHtml(at.slice(2)) : docHtml(at.slice(2));
 }
 const myLink = () => location.origin + '/dokumenty?t=' + (token || 'demo');
@@ -576,7 +610,7 @@ const packHtml = () => packsOf().map(x => `<label class="opt${x[0] === pack ? ' 
 const STATES = ['talk','pay','book','booked','stop','missing','question','refund'];
 function doneHtml() {
   const o = view.offer || {level:'lawyer', items:[], checks:[], reasons:[]}, left = view.missing.length;
-  const f = view.flow || {state:'none', pay:[]}, sell = f.state === 'consult' ? `<h2 style="font-size:22px;margin:26px 4px 14px">Далі з вами попрацює менеджер</h2>${f.notSeen ? notSeenHtml : ''}${consultCard()}` : '';
+  const f = view.flow || {state:'none', pay:[]}, sell = f.state === 'consult' ? `${f.notSeen ? notSeenHtml : ''}${consultCard()}` : '';
   if (f.state === 'consult' && opened) return stateHtml(f);
   if (STATES.includes(f.state)) return stateHtml(f);
   const list = (xs, c) => xs.map(x => `<li${c ? ` class="${c}"` : ''}>${esc(x)}</li>`).join('');
@@ -595,18 +629,80 @@ function doneHtml() {
 // Консультація з менеджером: перший і недорогий крок. Повну ціну кажемо одразу.
 const CONSULT = 990;
 const fullPrice = () => { const g = (view.answers || {}).got || []; return PACKS.filter(x => ({6000:'birth',5000:'care',2500:'box'})[x[0]] ? !g.includes({6000:'birth',5000:'care',2500:'box'}[x[0]]) : !['birth','care','box'].some(y => g.includes(y))); };
-const consultCard = () => `<div class="card"><h2 style="margin-bottom:14px">Що ви отримаєте</h2><ul class="oks"><li><b>Свого менеджера.</b> Напише вам ${form.messenger || (view.flow || {}).messenger ? ' у ' + ({telegram:'Telegram',whatsapp:'WhatsApp',viber:'Viber'}[form.messenger || view.flow.messenger] || 'месенджер') : ' особисто'}. Питання ставите одній людині.</li><li><b>Розбір вашої ситуації.</b> На що можете подати і на яку суму.</li><li><b>Перевірку документів.</b> Що вже підходить, чого бракує і де це взяти.</li></ul></div>
-  <div class="card warm"><h2>990 грн входять у ціну</h2><p style="line-height:1.5;margin-top:6px">Вирішите оформлювати з нами, і ми віднімемо їх від вартості:</p>${fullPrice().map(x => `<div class="price"><span>${x[1]}</span><span style="white-space:nowrap;text-align:right"><s style="opacity:.6">${uah(x[0])}</s> <b>${uah(x[0] - CONSULT)} грн</b></span></div>`).join('')}<p class="fine" style="margin-top:10px">Продовжувати не обов'язково. Переклад свідоцтва, якщо потрібен, рахуємо окремо.</p></div>
-  <div class="card"><h2 style="margin-bottom:12px">Важливо знати</h2><ul class="oks"><li>Якщо на консультації побачимо, що подати не можна, повернемо 990&nbsp;грн.</li><li>Паролів, кодів банку і ключа підпису не просимо ніколи.</li><li class="q">Рішення про виплату ухвалює Пенсійний фонд, гарантувати його не може ніхто.</li></ul>
-    <label class="agree" style="margin-top:16px"><input type="checkbox" id="agreed"${agreed ? ' checked' : ''}><span>Погоджуюсь з <a href="/umovy#oferta" target="_blank" rel="noopener">договором</a>.</span></label>${warnHtml()}
+const has = (id, ...xs) => xs.some(x => ((view.answers || {})[id] || []).includes(x));
+const dmy = d => `${d.getUTCDate()} ${MONTHS_OF[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+// Строки, як їх рахують юристки: 50 000 і Пакунок рік від народження, до року ще шість місяців після.
+function terms() {
+  const [y, m, d] = (view.about.birth || '2000-01-01').split('-').map(Number), left = t => Math.floor((t - Date.parse(today)) / 86400000), out = [];
+  const year = Date.UTC(y + 1, m - 1, d), care = Date.UTC(y + 1, m + 6, 0);
+  if (!has('got', 'birth') || !has('got', 'box')) out.push([has('got', 'birth') ? 'Пакунок малюка' : has('got', 'box') ? '50 000 при народженні' : '50 000 і Пакунок', new Date(year), left(year)]);
+  if (!has('got', 'care')) out.push(['Допомога до року', new Date(care), left(care)]);
+  return out;
+}
+const daysOf = n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? 'дні' : 'днів'}`;
+// Де точно не допоможемо, грошей не беремо і кажемо чому.
+function stopWhy() {
+  if (view.about.pregnant || !(view.questions || []).length || adding || STATES.includes(flowState())) return '';
+  if (has('pass', 'none')) return 'Без українського паспорта подати заяву не можна.';
+  if (['birth','care','box'].every(x => has('got', x))) return 'Усі три виплати ви вже отримали.';
+  return '';
+}
+const stopHtml = () => `${stepsHtml(1)}${back('q:' + (has('pass', 'none') ? 'pass' : 'got'))}<h1>Тут ми зараз не допоможемо</h1><p class="lead">${stopWhy()} Тому оплату не беремо.</p><p class="lead">Якщо у вас інша ситуація або щось зміниться, напишіть нам, відповідь безкоштовна.</p>${helpBtn('Написати нам')}`;
+/** Розбір відповідей: що добре і що закрити. Лише те, що є в базі знань юристок. */
+function facts() {
+  const good = [], fix = [], ok = (c, t) => c && good.push(t), no = (c, t, how) => c && fix.push([t, how]);
+  ok(has('reg', 'yes'), 'Прописка в Україні є'); ok(has('pass', 'id', 'book'), 'Український паспорт підходить'); ok(has('code', 'yes'), 'Код є');
+  ok(has('name', 'same'), 'Імена в документах збігаються'); ok(has('cert', 'apo'), 'Свідоцтво вже з апостилем'); ok(has('cert', 'full'), 'Повний витяг із Польщі є'); ok(has('cert', 'have'), 'Свідоцтво малюка є');
+  ok(has('trans', 'notary'), 'Переклад готовий'); ok(has('bank', 'yes'), 'Є рахунок для виплат'); ok(has('sign', 'diia', 'key'), 'Є чим підписати заяву онлайн');
+  no(has('reg', 'off'), 'Немає чинної прописки в Україні', 'Без неї заяву подати не можна. Оформити прописку можна онлайн у Дії за згодою власника житла. Починати треба саме з цього.');
+  no(has('reg', 'occupied'), 'Прописка на окупованій території', 'Юрист підбере спосіб подання саме для такої адреси.');
+  no(has('reg', 'unsure'), 'Перевірити прописку', 'Замовте безкоштовний витяг про місце проживання в Дії: у ньому видно, чи адреса чинна.');
+  no(has('pass', 'foreign'), 'Лише закордонний паспорт', 'Юрист скаже, чи його досить у вашому випадку і що додати.');
+  no(has('code', 'none'), 'Немає українського коду', 'Без нього заяву подати не можна. Його оформлюють онлайн через «е-Консул».');
+  no(has('code', 'unsure'), 'Знайти свій код', 'Подивіться зворот ID-картки: там зазвичай є РНОКПП, десять цифр.');
+  no(has('name', 'diff'), 'Різні імена в документах', 'Юрист скаже, яким документом підтвердити зміну імені, щоб заяву не повернули.');
+  no(has('name', 'unsure'), 'Звірити імена в документах', 'Порівняємо кожну літеру в паспорті, свідоцтві й перекладі.');
+  no(has('cert', 'plain'), 'Немає апостиля на свідоцтві', 'Для більшості країн він потрібен. Його ставлять там, де видали свідоцтво, а переклад роблять уже після нього.');
+  no(has('cert', 'short'), 'Потрібен повний польський витяг', 'Замовте odpis zupełny: у скороченому немає вашої дати народження.');
+  no(has('cert', 'unsure'), 'Перевірити свідоцтво малюка', 'Менеджер подивиться фото і скаже, чи воно підходить і чи потрібен апостиль.');
+  no(has('cert', 'none'), 'Ще немає свідоцтва малюка', 'Його видає країна, де народився малюк. Підкажемо, який саме документ просити, щоб не переробляти.');
+  no(has('trans', 'none'), 'Потрібен переклад українською', 'Організуємо з копії, оригінал надсилати не треба. Ціну скажемо заздалегідь.');
+  no(has('trans', 'local'), 'Переклад зроблено не в Україні', 'Подати з ним можна спробувати, але Пенсійний фонд може попросити український. Менеджер скаже, як краще вам.');
+  no(has('got', 'refused'), 'Вам уже відмовляли', 'Подивимось лист із відмовою і скажемо, що змінити перед новою заявою.');
+  no(has('stay', 'perm', 'citizen'), 'Статус за кордоном', 'Його треба звірити з юристом до подання, щоб не отримати відмову.');
+  no(has('bank', 'none'), 'Немає українського рахунку', 'Виплати приходять лише на рахунок в Україні. Менеджер підкаже, з чого почати.');
+  no(has('sign', 'none'), 'Немає електронного підпису', 'Його роблять у застосунку Дія або monobank. Ключ лишається тільки у вас.');
+  return {good, fix};
+}
+const pointsOf = n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'пункт' : n % 10 > 1 && n % 10 < 5 && (n < 10 || n > 20) ? 'пункти' : 'пунктів'}`;
+const factHtml = x => `<div class="fact"><b>${x[0]}</b><p>${x[1]}</p></div>`;
+const termsHtml = () => { const t = terms().filter(x => x[2] >= 0); return t.length ? `<div class="card"><h2>До якого дня можна подати</h2>${t.map(x => `<div class="price"><span>${x[0]}<small style="display:block;color:var(--muted)">до ${dmy(x[1])}</small></span><b>${daysOf(x[2])}</b></div>`).join('')}<p class="fine" style="margin-top:8px">Заява має надійти до цього дня, а апостиль і переклад теж забирають час.</p></div>` : ''; };
+/** Безкоштовний розбір: сума, що добре, що закрити. Перший пункт показуємо повністю. */
+function reportHtml() {
+  const g = guess(view.about.birth, ((view.answers || {}).got || []).filter(x => x !== 'refused')), {good, fix} = facts();
+  return `${g ? sumHtml(g, 'Сума, на яку можна подати, до') : ''}
+    ${good.length ? `<div class="card"><h2 style="margin-bottom:12px">Що у вас уже добре</h2><ul class="oks">${good.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
+    ${fix.length ? `<div class="card"><h2>Що закрити до подання: ${pointsOf(fix.length)}</h2>${factHtml(fix[0])}${fix.slice(1).map(x => `<div class="fact"><b>${x[0]}</b></div>`).join('')}${fix.length > 1 ? '<p class="fine" style="margin-top:4px">Що робити з кожним пунктом, буде у вашому плані.</p>' : ''}</div>` : '<div class="ok">За вашими відповідями перешкод не бачимо. Лишилось звірити самі документи.</div>'}${termsHtml()}`;
+}
+function consultCard() {
+  const g = guess(view.about.birth, ((view.answers || {}).got || []).filter(x => x !== 'refused')), {fix} = facts(), app1 = ({telegram:'Telegram',whatsapp:'WhatsApp',viber:'Viber'})[form.messenger || (view.flow || {}).messenger], part = g ? Math.ceil(CONSULT / g.total * 100) : 99;
+  return `<div class="card warm" id="offer"><h2 style="font-size:22px">Далі розберетесь не самі</h2><p style="line-height:1.5;margin:6px 0 14px">Вимоги Пенсійного фонду за вас розбере персональний менеджер. За 990&nbsp;грн ви отримуєте:</p>
+    <ul class="oks"><li><b>Ваш письмовий план.</b> ${fix.length ? `Що робити вам і що беремо на себе ми, ${fix.length > 1 ? 'по кожному пункту' : 'щоб закрити цей пункт'}.` : 'Кроки до подання по черзі.'} Відкриється одразу після оплати.</li><li><b>Консультацію у ${app1 || 'месенджері'}.</b> Питаєте все, що незрозуміло, в однієї людини.</li><li><b>Перевірку кожного документа</b> до того, як його побачить Пенсійний фонд.</li><li><b>Залік 990&nbsp;грн.</b> Продовжите з нами, і ми віднімемо їх від ціни.</li></ul>
+    <div class="price" style="margin-top:14px;font-size:18px"><span><b>Разом</b>${part <= 2 ? `<small style="display:block;font-size:14px">${part === 1 ? 'менше' : 'до'} ${part}% від суми, на яку ви можете подати</small>` : ''}</span><b style="white-space:nowrap">990 грн</b></div>
+    <p style="line-height:1.45;margin:10px 0 14px"><b>Не зможете подати, повернемо 990&nbsp;грн.</b> Вирішите продовжити, лишиться доплатити ${(p => p.length > 1 ? `від ${uah(Math.min(...p))} до ${uah(Math.max(...p))}` : uah(p[0]))(fullPrice().map(x => x[0] - CONSULT))}&nbsp;грн, залежно від виплат.</p>
+    <label class="agree"><input type="checkbox" id="agreed"${agreed ? ' checked' : ''}><span>Погоджуюсь з <a href="/umovy#oferta" target="_blank" rel="noopener">договором</a>.</span></label>${warnHtml()}
     <button class="btn" id="pay" style="margin-top:14px">Оплатити 990&nbsp;грн</button>
     <p class="fine" style="text-align:center">Сторінка оплати відкриється в новій вкладці, сума вже вписана. Оплатіть і поверніться сюди.</p>
-    <button class="linkbtn" id="already">Я вже оплатила</button><button class="linkbtn" data-help>Немає українського банку?</button></div>`;
+    <button class="linkbtn" id="already">Я вже оплатила</button><button class="linkbtn" data-help>Немає українського банку?</button></div>
+  <div class="card"><h2 style="margin-bottom:12px">Чому це безпечно</h2><ul class="oks"><li>Платите за публічним договором на рахунок підприємця, а не на чиюсь картку. Реквізити й правила повернення <a href="/umovy#oferta" target="_blank" rel="noopener">відкриті</a>.</li><li>Паролів, кодів банку і ключа підпису не просимо ніколи.</li><li>Заяви готують юристи. Вони ж відповідають на запити Пенсійного фонду, поки той не ухвалить рішення.</li><li>Що мами за кордоном можуть подати на ці виплати, <a href="https://tsn.ua/ukrayina/iak-otrymaty-50-000-hrn-za-dytynu-poiasnennia-pensiynoho-fondu-3237523.html" target="_blank" rel="noopener">пояснює сам Пенсійний фонд</a>.</li><li class="q">Рішення ухвалює Пенсійний фонд, тому гарантувати виплату не може ніхто. Не вірте тим, хто її обіцяє.</li></ul></div>
+  <details class="fold"><summary>Ціна кожної виплати</summary><div><p>Продовжувати не обов'язково. Якщо вирішите оформлювати з нами, 990&nbsp;грн віднімемо:</p>${fullPrice().map(x => `<div class="price"><span>${x[1]}</span><span style="white-space:nowrap;text-align:right"><s style="opacity:.6">${uah(x[0])}</s> <b>${uah(x[0] - CONSULT)} грн</b></span></div>`).join('')}<p class="fine" style="margin-top:10px">Переклад свідоцтва, якщо потрібен, рахуємо окремо.</p></div></details>`;
+}
 function consultHtml() {
   const f = view.flow;
   if (opened) return stateHtml(f);
-  return `${stepsHtml(1)}${prev()}<h1>Консультація з персональним менеджером</h1><p class="lead">Одна людина, яка розбереться саме у вашій справі. 990 грн, і вони входять у подальшу ціну.</p>${demoBar()}${f.notSeen ? notSeenHtml : ''}${consultCard()}
-    <button type="button" class="linkbtn" id="free">Спершу безкоштовно перевірити документи самій</button>`;
+  const n = (view.questions || []).length;
+  return `${stepsHtml(1)}${prev()}<h1>Ваш безкоштовний розбір</h1><p class="lead">Звірили ${n} ваших відповідей з вимогами до заяви.</p>${demoBar()}${f.notSeen ? notSeenHtml : ''}${reportHtml()}${consultCard()}
+    <div class="card"><h2>Документи під рукою?</h2><p style="line-height:1.5;margin:6px 0 4px">Додайте їх тут, це безкоштовно. Програма за хвилину скаже, чи вони підходять. А менеджер почне одразу з рішень, а не зі збору паперів.</p><button type="button" class="btn light" id="free" style="margin-top:12px">Перевірити мої документи</button></div>`;
 }
 const notSeenHtml = '<div class="warn" role="alert">Вашого платежу ми не знайшли. Якщо гроші списались, не платіть удруге: напишіть у підтримку.</div>';
 const owed = () => (view.slots || []).filter(x => !fine(x) || lacks(x)).map(x => DOC[x.id][0]);
@@ -652,10 +748,13 @@ function stateHtml(f) {
     <p class="lead">Платежу ще не бачимо. Так буває: деякі банки проводять переказ довше. ${talk ? 'Натисніть кнопку, і менеджер вам напише, а платіж дошукаємо самі.' : 'Чекати не треба, час можна обрати вже зараз.'}</p>
     <div class="card"><button class="btn" id="paid"${busy ? ' disabled' : ''}>${busy ? 'Зберігаємо…' : 'Так, я оплатила'}</button>${warn}
       <button class="btn light" id="pay" style="margin-top:10px">Ще ні, відкрити оплату</button></div>${helpBtn('Щось не виходить')}`;
-  if (f.state === 'talk') return `${stepsHtml(1)}<div class="bridge" style="padding-bottom:0"><div class="okc" aria-hidden="true">✓</div></div><h1 style="text-align:center">${f.pending ? 'Дякуємо! Менеджер вам напише' : 'Оплату отримали. Менеджер вам напише'}</h1>${bar}
-    <p class="lead" style="text-align:center">${f.messenger ? `Напише у ${{telegram:'Telegram',whatsapp:'WhatsApp',viber:'Viber'}[f.messenger] || 'месенджер'}` : 'Напише вам'} у робочий час, щоб домовитись про консультацію.${f.pending ? ' Платіж ще звіряємо, натискати нічого не треба.' : ''}</p>
-    ${owed().length ? `<div class="card warm"><h2>Поки чекаєте</h2><p style="line-height:1.5;margin:6px 0 12px">Додайте документи, які є під рукою. Тоді менеджер прийде на консультацію вже підготовленим.</p><ul class="oks">${owed().map(y => `<li class="q">${esc(y)}</li>`).join('')}</ul><button class="btn" id="more" style="margin-top:14px">Додати документи</button><p class="fine" style="text-align:center">Немає зараз? Нічого страшного, розберете разом.</p></div>` : '<div class="ok">Усі документи вже на місці.</div>'}
-    <div class="card"><h2>Що далі</h2><ol class="way" style="margin-top:12px"><li>Менеджер розбирає вашу ситуацію і документи.</li><li>Вирішуєте, чи продовжувати. 990 грн уже входять у ціну.</li><li>Юрист готує заяви, і ви подаєте їх онлайн разом.</li></ol></div>${helpBtn('Написати нам самій')}`;
+  if (f.state === 'talk') {
+    const {good, fix} = facts(), papers = (view.slots || []).filter(x => !(x.id === 'translation' && x.later === 'none')), got = papers.filter(x => ready(x) && !lacks(x)).length, app1 = ({telegram:'Telegram',whatsapp:'WhatsApp',viber:'Viber'})[f.messenger];
+    return `${stepsHtml(1)}<div class="bridge" style="padding-bottom:0"><div class="okc" aria-hidden="true">✓</div></div><h1 style="text-align:center">${f.pending ? 'Дякуємо! Ваш план готовий' : 'Оплату отримали. Ваш план готовий'}</h1>${bar}
+    <p class="lead" style="text-align:center">Менеджер напише вам${app1 ? ` у ${app1}` : ''} в робочий час.${f.pending ? ' Платіж ще звіряємо, натискати нічого не треба.' : ''}</p>
+    <div class="card"><h2>Ваш план</h2>${fix.length ? fix.map((x, i) => factHtml([`${i + 1}. ${x[0]}`, x[1]])).join('') : '<p style="line-height:1.5;margin-top:8px">За вашими відповідями перешкод не бачимо. Додайте документи, менеджер їх звірить, і можна переходити до заяв.</p>'}${good.length ? `<h2 style="margin:18px 0 12px;font-size:17px">Уже закрито</h2><ul class="oks">${good.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div>${termsHtml()}
+    ${papers.length && got < papers.length ? `<div class="card warm"><h2>Документи: ${got} з ${papers.length}</h2><div class="ready" aria-hidden="true"><i style="width:${Math.round(got / papers.length * 100)}%"></i></div><p style="line-height:1.5">Додайте їх до розмови. Тоді менеджер подивиться все заздалегідь, і на консультації ви отримаєте відповіді, а не список, що принести.</p><button class="btn" id="more" style="margin-top:14px">${got ? 'Додати решту' : 'Додати документи'}</button><p class="fine" style="text-align:center">Сканер є прямо на сторінці. Чогось немає? Пропустіть, розберете разом.</p></div>` : '<div class="ok">Усі документи на місці. Менеджер подивиться їх до розмови.</div>'}${helpBtn('Написати нам самій')}`;
+  }
   if (f.state === 'pay') return `${stepsHtml(3)}<h1>${f.credit ? 'Продовжуємо разом' : 'Юрист перевірив, можна оформлювати'}</h1>${bar}${f.notSeen ? '<div class="warn" role="alert">Вашого платежу ми не знайшли, тому час зустрічі звільнили. Якщо гроші списались, не платіть удруге: напишіть у підтримку.</div>' : ''}${f.credit ? '<div class="ok">Ваші 990 грн за консультацію вже враховано. Нижче лише решта.</div>' : ''}${sum}
     <div class="card"><h2>Що далі</h2><ol class="way" style="margin-top:12px"><li>Обираєте виплати й оплачуєте.</li><li>Одразу обираєте зручний час із юристом.</li><li>Юрист готує заяви. На зустрічі онлайн ви їх підписуєте і подаєте.</li></ol></div>
     <div class="card"><h2 style="margin-bottom:4px">Оберіть, що оформити</h2>${packHtml()}</div>
@@ -725,7 +824,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-help]')) o
 const wantHelp = location.hash === '#pidtrymka';
 // Відповідь підтримки, рішення юриста і оплату підтягуємо самі, поки сторінка відкрита.
 setInterval(async () => {
-  if (demoOn || !token || !view || document.hidden || busy || working || queue.length || helpBusy || phone) return;
+  if (demoOn || !token || !view || document.hidden || busy || working || queue.length || unsaved || helpBusy || phone) return;
   if (!helpBox.open && view.step !== 'done' && !flowState() && !chatOf().length) return;
   const was = view, x = await call({op:'read'});
   if (x.error || view !== was || busy || working || queue.length) return;
@@ -862,7 +961,7 @@ function render() {
   if (typing && $('comment')) { $('comment').focus(); $('comment').setSelectionRange(comment.length, comment.length); }
   bind(); dot();
 }
-function grab() { if ($('contact')) form.contact = $('contact').value.trim(); if ($('consent')) form.consent = $('consent').checked; }
+function grab() { if ($('contact')) form.contact = $('contact').value.trim(); if ($('consent')) form.consent = $('consent').checked; if ($('nick')) form.nick = $('nick').value.trim(); }
 // Барабан дати. «Далі» оживає, коли мама справді покрутила: випадкову дату не беремо.
 function wheels() {
   const w = [...app.querySelectorAll('[data-w]')]; if (!w.length) return;
@@ -884,7 +983,7 @@ function bind() {
   app.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { const x = b.dataset.back; if (view.step === 'about') { grabSafe(); start = x; note = ''; render(); window.scrollTo(0, 0); } else go(x); });
   app.querySelectorAll('[data-born]').forEach(b => b.onclick = () => { form.born = b.dataset.born === '1'; start = form.born ? 'date' : 'sum'; note = ''; render(); window.scrollTo(0, 0); });
   wheels();
-  app.querySelectorAll('[data-msgr]').forEach(b => b.onclick = () => { form.messenger = b.dataset.msgr; app.querySelectorAll('[data-msgr]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  app.querySelectorAll('[data-msgr]').forEach(b => b.onclick = () => { form.messenger = b.dataset.msgr; app.querySelectorAll('[data-msgr]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('nickf').hidden = form.messenger !== 'telegram'; });
   app.querySelectorAll('[data-land]').forEach(b => b.onclick = () => { note = ''; if (!b.dataset.land) { otherLand = true; render(); $('country').focus(); return; } otherLand = false; form.country = b.dataset.land; count(); });
   if ($('lnext')) $('lnext').onclick = () => { form.country = $('country').value.trim(); if (form.country.length < 2) { note = err('bad_country'); return render(); } note = ''; count(); };
   if ($('next')) $('next').onclick = next;
@@ -906,7 +1005,13 @@ function bind() {
   };
   if ($('paid')) $('paid').onclick = async () => { if (busy) return; busy = true; note = ''; render(); const x = await call({op:'paid', service:String(inConsult() ? CONSULT : payPrice()), agreed}); busy = false; if (x.error) note = err(x.error); else { view = x; opened = false; agreed = false; window.scrollTo(0, 0); } render(); };
   app.querySelectorAll('[data-prep]').forEach(b => b.onclick = async () => { if (busy || working) return; const k = b.dataset.prep, was = view.prep, v = (was || {})[k] === b.dataset.v ? '' : b.dataset.v; view.prep = {...was, [k]:v}; render(); const r = await call({op:'prep', what:k, value:v}); if (r.error) { view.prep = was; note = err(r.error); } else if (!queue.length) view = r; render(); });
-  app.querySelectorAll('[data-ans]').forEach(b => b.onclick = async () => { if (busy || working) return; busy = true; b.setAttribute('aria-pressed', 'true'); const x = await call({op:'answer', what:b.dataset.ans, value:b.dataset.v}); busy = false; if (x.error) note = err(x.error); else { note = ''; view = {...x, step:'docs'}; if (b.dataset.v === 'none') return next(); } render(); });
+  app.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => {
+    if (busy || working) return;
+    const id = b.dataset.ans, v = b.dataset.v, multi = ['got','extra'].includes(id), was = (view.answers || {})[id] || [];
+    const now = !multi || v === 'none' ? [v] : was.includes(v) ? was.filter(x => x !== v) : [...was.filter(x => x !== 'none'), v];
+    view = {...view, step:'docs', answers:{...view.answers, [id]:now}}; note = ''; save(id, v);
+    if (!multi || v === 'none') next(); else render();
+  });
   app.querySelectorAll('[data-zoom]').forEach(b => b.onclick = () => { const z = document.createElement('button'); z.id = 'zoom'; z.setAttribute('aria-label', 'Закрити перегляд'); z.innerHTML = `<img src="${thumbs[b.dataset.zoom]}" alt="Ваш документ">`; z.onclick = () => { z.remove(); b.focus(); }; z.onkeydown = e => { if (e.key === 'Escape') z.click(); }; document.body.append(z); z.focus(); });
   app.querySelectorAll('[data-phone]').forEach(b => b.onclick = () => { phone = b.dataset.phone; render(); clearInterval(poll); if (phone && !demoOn) poll = setInterval(async () => { if (document.hidden || busy || working || !phone) return; const r = await call({op:'read'}); if (!r.error && JSON.stringify(r) !== JSON.stringify(view) && !busy && !working) { view = r; render(); } }, 5000); });
   drawQr();
@@ -915,7 +1020,7 @@ function bind() {
     const wrong = form.born && !form.birth ? 'bad_birth' : form.born && form.country.length < 2 ? 'bad_country' : !token && !/^\s*(\+|00)[\d\s()-]{9,}$|^\s*0[\d\s()-]{9,}$|^\s*380[\d\s()-]{9,}$/.test(form.contact) ? 'bad_contact' : !form.consent ? 'no_consent' : '';
     if (wrong) { note = err(wrong); return render(); }
     busy = true; note = ''; render();
-    const r = await call({op:'start', contact:form.contact, messenger:form.messenger || '', birth:form.born ? form.birth : '', pregnant:!form.born, country:form.born ? form.country : '', consent:true, source});
+    const r = await call({op:'start', contact:form.contact, messenger:form.messenger || '', nick:form.nick || '', birth:form.born ? form.birth : '', pregnant:!form.born, country:form.born ? form.country : '', consent:true, source});
     if (!r.error && !form.born) { if (r.t) { token = r.t; store.set(token); } const d = await call({op:'done', comment:''}); if (!d.error) Object.assign(r, d); }
     busy = false;
     if (r.error) note = err(r.error); else { px('Lead'); at = ''; memo.set('mv-draft', null); if (r.step === 'docs' && (r.questions || []).length && !Object.keys(r.answers || {}).length) bridge('ask'); apply(r); window.scrollTo(0, 0); }
