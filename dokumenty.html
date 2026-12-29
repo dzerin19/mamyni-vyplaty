@@ -205,6 +205,7 @@ header{position:relative}
 .wh::before{content:'';position:absolute;left:10px;right:10px;top:99px;height:50px;border-radius:16px;background:#FFE1D2}
 .w{position:relative;height:248px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding:99px 0;overscroll-behavior:contain;touch-action:pan-y;-webkit-mask:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask:linear-gradient(transparent,#000 35%,#000 65%,transparent)}.w::-webkit-scrollbar{display:none}
 .w div{height:50px;line-height:50px;text-align:center;font-size:19px;font-weight:700;scroll-snap-align:center;cursor:pointer;user-select:none;-webkit-user-select:none}.w:focus-visible{outline:3px solid #8DB4FF;outline-offset:-3px;border-radius:16px}
+.why{margin-top:22px}.why p{font-size:15.5px;line-height:1.5;color:#5E4C52}.why p+p{margin-top:8px}
 .picked{min-height:26px;margin:16px 0;text-align:center;font-size:17px;font-weight:700;color:#2F7D5B}.picked.er{color:var(--accent-d)}
 #dnext:disabled{opacity:1;background:#F0CFC4;color:#7A5A54;box-shadow:none;cursor:default}
 .list{list-style:none;margin-bottom:16px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:6px 20px}
@@ -472,19 +473,19 @@ const allIn = () => !view.tooOld && !queue.length && !working && (view.questions
 // Перехід між блоками: сам показує, що зроблено і що лишилось, і сам іде далі. Кожен лише раз.
 const BRIDGE = {
   ask:[0, 'Дякуємо, зберегли!', () => `Тепер ${view.questions.length} коротких питань. Просто натискайте відповідь.`, [['done','Приблизна сума'],['now','Короткі питання'],['','Документи'],['','Точна сума']]],
-  docs:[1, 'Чудово, лишилось небагато!', () => 'Прикріпіть документи, і будете точно знати свою суму. Чогось немає під рукою? Додасте пізніше.', [['done','Приблизна сума'],['done','Короткі питання'],['now','Документи'],['','Точна сума']]],
+  docs:[1, 'Чудово, лишилось небагато!', () => 'Лишились документи. Не хвилюйтеся, це безкоштовна перевірка: без них ми не побачимо, чи можете ви подавати і на яку суму.', [['done','Приблизна сума'],['done','Короткі питання'],['now','Документи'],['','Точна сума']]],
   all:[1, 'Усе додали, дякуємо!', () => 'Зараз усе перевіримо і порахуємо точну суму. Нічого натискати не треба.', [['done','Короткі питання'],['done','Документи'],['now','Точна сума'],['','Оплата'],['','Час із юристом']]],
   pay:[2, 'Добре, домовились!', () => 'Лишилось оплатити й обрати зручний час із юристом. Документи додасте до зустрічі.', [['done','Прописку перевірено'],['now','Оплата'],['','Час із юристом']]],
 };
 const finish = async () => { if (busy || working) return; keep(); busy = true; note = ''; const r = await calculate(call({op:'done', comment})); busy = false; if (r.error) note = err(r.error); else { px('SubmitApplication'); phone = ''; clearInterval(poll); view = r; queue = []; comment = ''; window.scrollTo(0, 0); } render(); };
-const BRIDGE_MS = 3400, bridged = new Set(); let pause = '';
+const BRIDGE_MS = 3400, DOCS_MS = 5500, bridged = new Set(); let pause = '';
 function bridge(k, then) {
   if (bridged.has(k)) return; bridged.add(k); pause = k;
-  setTimeout(() => { if (pause !== k) return; pause = ''; render(); window.scrollTo(0, 0); if (then) then(); }, BRIDGE_MS);
+  setTimeout(() => { if (pause !== k) return; pause = ''; render(); window.scrollTo(0, 0); if (then) then(); }, k === 'docs' ? DOCS_MS : BRIDGE_MS);
 }
 function bridgeHtml() {
   const [step, title, text, rows] = BRIDGE[pause];
-  return `${stepsHtml(step)}<div class="bridge" role="status"><div class="okc" aria-hidden="true">✓</div><h1>${title}</h1><p class="lead">${text()}</p><ul class="ticks">${rows.map(x => tickHtml(x[0], x[1])).join('')}</ul><div class="load" aria-hidden="true"><i></i></div></div>`;
+  return `${stepsHtml(step)}<div class="bridge" role="status"><div class="okc" aria-hidden="true">✓</div><h1>${title}</h1><p class="lead">${text()}</p><ul class="ticks">${rows.map(x => tickHtml(x[0], x[1])).join('')}</ul><div class="load" aria-hidden="true"><i${pause === 'docs' ? ' style="animation-duration:5.4s"' : ''}></i></div></div>`;
 }
 const prev = () => { const t = track(), i = t.indexOf(at); return i > 0 ? back(t[i - 1]) : ''; };
 function askHtml(id) {
@@ -510,6 +511,15 @@ async function calculate(job) {
 }
 const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>';
 const demoBar = () => demoOn ? '<div class="ok">Демонстрація. Файли нікуди не надсилаються.</div>' : '';
+// Навіщо саме цей документ. На першому відкрито, далі одним натисканням.
+const WHY = {
+  birth:'За ним бачимо дату народження і що мама саме ви. Від дати залежать строки й сума.',
+  translation:'Пенсійний фонд розглядає документи українською, тому свідоцтво з-за кордону потребує перекладу.',
+  extract:'За ним бачимо вашу прописку в Україні. Від неї залежить, чи можна подавати на допомогу при народженні.',
+  passport:'Звіряємо ваше ім\'я зі свідоцтвом малюка. Ці ж дані підуть у заяву.',
+  code:'Без нього заяву не заповнити: Пенсійний фонд знаходить вас саме за цим кодом.',
+};
+const whyHtml = (id, open) => `<details class="fold why"${open ? ' open' : ''}><summary>Навіщо цей документ?</summary><div>${open ? '<p>Не хвилюйтеся, це безкоштовна перевірка. Без ваших документів ми не зможемо сказати, чи можете ви подавати і на яку суму.</p>' : ''}<p>${esc(WHY[id])}</p><p>Бачать його лише ті, хто веде вашу справу.</p></div></details>`;
 let info = '';
 function docHtml(id) {
   const s = view.slots.find(x => x.id === id), [title, hint, none] = DOC[id], all = shown(), n = all.indexOf(s), mine = queue.filter(x => x.slot === id), going = mine.some(x => !x.error), some = s.files.length > 0 || mine.length > 0;
@@ -531,7 +541,7 @@ function docHtml(id) {
     ${mine.map(x => x.error ? `<div class="file bad" role="alert"><div><b>${esc(nice(x.name))}</b><div>${esc(err(x.error))}</div></div><button data-drop="${x.key}">Прибрати</button></div>` : `<div class="file wait" aria-live="polite"><div><b>${esc(nice(x.name))}</b><div>${x.state === 'check' ? 'Дивимось, чи той це документ і чи все видно…' : x.state === 'up' ? 'Завантажуємо…' : 'Чекає на перевірку'}</div></div></div>`).join('')}
     ${id === 'passport' && view.slots.some(x => x.auto) && !going ? '<div class="ok" style="margin-top:10px">Код (РНОКПП) теж бачимо на картці. Окремо його додавати не треба.</div>' : ''}
     ${s.more && !going ? `<p class="more"${lacks(s) ? ' style="font-size:17px;font-weight:700"' : ''}>${esc(s.more)}</p>` : ''}
-    ${act}${warnHtml()}`;
+    ${act}${going || some || s.have ? '' : whyHtml(id, n === 0)}${warnHtml()}`;
 }
 function allHtml() {
   const left = view.slots.filter(s => !fine(s)), qs = view.questions || [], asked = qs.every(x => answered(x.id));
