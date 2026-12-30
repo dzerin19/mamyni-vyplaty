@@ -372,11 +372,12 @@ const back = to => `<button type="button" class="back" data-back="${to}">← Н�
 function guess(birth, got = []) {
   const days = birth ? Math.floor((Date.parse(today) - Date.parse(birth)) / 86400000) : 9999;
   if (birth < '2026-01-01' || days > 335) return null;
-  const items = [['birth','При народженні, одноразово',50000],['care','До року, по 7\u00a0000 на місяць',84000],['box','Пакунок малюка',8451]].filter(x => !got.includes(x[0]));
+  const items = [['birth','При народженні, одноразово',50000],['care','До року, по 7\u00a0000 на місяць, до 12 місяців',84000],['box','Пакунок малюка',8451]].filter(x => !got.includes(x[0]));
   return items.length && !got.includes('refused') ? {items, total:items.reduce((n, x) => n + x[2], 0)} : null;
 }
 // Вагітна: декретні за 126 днів по 7 000 на місяць, для тих, хто офіційно не працює. Решта після пологів.
-const pregSum = job => { const items = [...(job === 'yes' ? [] : [['need','Декретні, орієнтовно',29000]]), ['birth','При народженні, одноразово',50000], ['care','До року, по 7\u00a0000 на місяць',84000], ['box','Пакунок малюка',8451]]; return {items, total:items.reduce((n, x) => n + x[2], 0)}; };
+// Допомога до року починається після декретних (FAQ, 8.3), тож у вагітних рахуємо 10 місяців, не 12. Точний місяць початку підтверджують юристки.
+const pregSum = job => { const items = [...(job === 'yes' ? [] : [['need','Декретні, орієнтовно',29000]]), ['birth','При народженні, одноразово',50000], ['care','До року, по 7\u00a0000 на місяць, десь 10 місяців',70000], ['box','Пакунок малюка',8451]]; return {items, total:items.reduce((n, x) => n + x[2], 0)}; };
 // Декретні після пологів: за свідоцтвом, якщо заява надійде протягом 6 місяців від народження (pfu.gov.ua, перевірено 29.12.2026).
 const PFU = 'https://www.pfu.gov.ua/cv/422926-yak-otrymaty-dopomogu-u-zv-yazku-z-vagitnistyu-ta-pologamy/';
 function decret(birth, a) {
