@@ -264,7 +264,7 @@ const px = (() => {
   if (demoOn || invited || !/(^|\.)mamynivyplaty\.com\.ua$/.test(location.hostname)) return () => {};
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('set', 'autoConfig', false, '2254270628827616'); fbq('init', '2254270628827616'); fbq('track', 'PageView');
-  return name => { try { fbq('track', name); } catch {} };
+  return (name, data) => { try { data ? fbq('track', name, data) : fbq('track', name); } catch {} };
 })();
 let form = {name:'', contact:'', born:true, birth:'', country:'', consent:false};
 const ERR = {
@@ -770,6 +770,8 @@ const reviewHtml = '<div class="ok">Документи вже в юриста. �
 // Після рішення юриста мама закінчує все тут: договір, оплата, вибір часу.
 let agreed = false, opened = false;
 // Після «Я оплатила»: дві хвилини чекаємо на платіж з виписки. Не прийшов, мама йде далі, дошукуємо самі.
+// Оплату консультації підтвердив банк: один раз кажемо рекламі, що покупка була. Лише сума, без даних мами.
+const bought = () => { const id = token.slice(-8), f = view.flow || {}; if (demoOn || !opened || f.state !== 'talk' || f.pending || memo.get('mv-bought') === id) return; memo.set('mv-bought', id); px('Purchase', {value:1000, currency:'UAH'}); };
 // payAt: натиснула «Оплатити», платіж шукаємо самі.
 let payAt = 0;
 const PAY_WAIT = 300, since = (from, all) => from ? Math.max(0, all - Math.floor((Date.now() - from) / 1000)) : 0;
@@ -1016,7 +1018,7 @@ function nativeCam(slot) {
 
 function keep() { const c = $('comment'); if (c) comment = c.value; }
 function render() {
-  keep();
+  keep(); bought();
   const typing = document.activeElement === $('comment');
   app.innerHTML = pause ? bridgeHtml() : view.step === 'about' ? aboutHtml() : view.step === 'done' ? doneHtml() : !adding && STATES.includes(flowState()) ? stateHtml(view.flow) : docsHtml();
   if (typing && $('comment')) { $('comment').focus(); $('comment').setSelectionRange(comment.length, comment.length); }
